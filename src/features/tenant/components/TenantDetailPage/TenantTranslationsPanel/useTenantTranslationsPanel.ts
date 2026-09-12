@@ -16,6 +16,17 @@ function isDictionary(value: unknown): value is TranslationDictionary {
   return typeof value === "object" && value !== null;
 }
 
+/**
+ * `GET /auth/tenants/{id}` returns every language's merged translations in one payload — no
+ * per-language fetch endpoint exists (same backend gap as Configuration, see
+ * TenantConfigurationPanel's doc comment; verified against Auth.Application's
+ * GetTenantHandler / TenantTranslationMerger.BuildEffective, which always builds every
+ * supported language). Nothing here needs to change to get the lazy *rendering* win though:
+ * `dictionary`/`rows` are already derived from only the single selected `language`, and the
+ * DataTable below mounts once for that language, not once per supported language — adding
+ * more languages doesn't add render/DOM cost, only more entries in the (cheap) language
+ * Select.
+ */
 export function useTenantTranslationsPanel(tenant: TenantDetailDto) {
   const [language, setLanguage] = useState(tenant.supportedLanguages[0] ?? "en");
   const [search, setSearch] = useState("");
