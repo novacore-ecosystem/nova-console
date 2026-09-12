@@ -1,4 +1,4 @@
-import { getTenantPermissionScope } from "@/services/tenant-permission";
+import { getTenantPermissionScope, getTenantPermissionBoundaryEnabled } from "@/services/tenant-permission";
 
 /**
  * Read-only — writes now go through `tenantPermissionAssignmentService`
@@ -10,5 +10,8 @@ import { getTenantPermissionScope } from "@/services/tenant-permission";
 export const tenantPermissionService = {
   async getScope(tenantId: string): Promise<string[]> {
     return getTenantPermissionScope(tenantId);
+  },
+  async getBoundaryEnabled(tenantId: string): Promise<boolean> {
+    return getTenantPermissionBoundaryEnabled(tenantId);
   },
 };

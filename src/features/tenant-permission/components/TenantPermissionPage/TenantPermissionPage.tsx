@@ -10,11 +10,16 @@ import {
   PageHeader,
   PermissionAssignment,
   ContentPanel,
+  Switch,
 } from "@novacore/frontend-next-shadcn";
 
 import { useAppTranslation } from "@/shared/i18n";
 import { useTenantQuery } from "@/features/tenant";
-import { tenantPermissionKeys } from "@/features/tenant-permission/api/tenant-permission.queries";
+import {
+  tenantPermissionKeys,
+  useTenantPermissionBoundaryEnabledQuery,
+  useSetTenantPermissionBoundaryEnabledMutation,
+} from "@/features/tenant-permission/api/tenant-permission.queries";
 import { tenantPermissionAssignmentService } from "@/features/tenant-permission/api/tenant-permission-assignment.service";
 import { rootPermissionCatalog } from "@/features/tenant-permission/root-permission-catalog";
 
@@ -37,6 +42,8 @@ export function TenantPermissionPage({ tenantId }: TenantPermissionPageProps) {
   const { t } = useAppTranslation();
   const queryClient = useQueryClient();
   const tenantQuery = useTenantQuery(tenantId);
+  const boundaryEnabledQuery = useTenantPermissionBoundaryEnabledQuery(tenantId);
+  const setBoundaryEnabled = useSetTenantPermissionBoundaryEnabledMutation(tenantId);
 
   if (tenantQuery.isLoading) return <LoadingState />;
   if (tenantQuery.isError || !tenantQuery.data) {
@@ -63,6 +70,25 @@ export function TenantPermissionPage({ tenantId }: TenantPermissionPageProps) {
           />
         }
       />
+      <ContentPanel className="mb-4 flex items-center justify-between gap-4">
+        <div>
+          <p className="text-sm font-medium text-foreground">
+            {t("tenantPermission.boundary.title", "Enforce this boundary")}
+          </p>
+          <p className="text-sm text-muted-foreground">
+            {t(
+              "tenantPermission.boundary.description",
+              "While off, {name}'s roles and users can be granted any platform permission — the scope below is saved but not yet enforced.",
+              { name: tenant.name },
+            )}
+          </p>
+        </div>
+        <Switch
+          checked={boundaryEnabledQuery.data ?? false}
+          disabled={boundaryEnabledQuery.isLoading || setBoundaryEnabled.isPending}
+          onCheckedChange={(enabled) => setBoundaryEnabled.mutate(enabled)}
+        />
+      </ContentPanel>
       <ContentPanel>
         <AccessControlProvider services={{ assignments: tenantPermissionAssignmentService }}>
           <PermissionAssignment
