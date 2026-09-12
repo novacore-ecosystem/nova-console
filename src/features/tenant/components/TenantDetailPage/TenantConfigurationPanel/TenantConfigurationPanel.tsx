@@ -1,16 +1,28 @@
 "use client";
 
-import { Button, PageSection, Textarea } from "@novacore/frontend-next-shadcn";
+import { PageSection, Tabs, TabsContent, TabsList, TabsTrigger } from "@novacore/frontend-next-shadcn";
 
 import { useAppTranslation } from "@/shared/i18n";
 import { useTenantConfigurationPanel } from "@/features/tenant/components/TenantDetailPage/TenantConfigurationPanel/useTenantConfigurationPanel";
+import { TenantConfigSlotEditor } from "@/features/tenant/components/TenantDetailPage/TenantConfigurationPanel/TenantConfigSlotEditor";
 import type { TenantDetailDto } from "@/services/tenant";
 
 export interface TenantConfigurationPanelProps {
   tenant: TenantDetailDto;
 }
 
-/** Configuration is a genuinely opaque JSON blob server-side (see docs/reference/domain-mapping.md) — a raw per-locale editor is the correct fit, not a fabricated schema-driven form. */
+/**
+ * Configuration is a genuinely opaque JSON blob server-side (see docs/reference/domain-mapping.md) —
+ * a raw per-locale editor is the correct fit (now with an additional shallow Fields lens, see
+ * TenantConfigSlotEditor), not a fabricated schema-driven form.
+ *
+ * `GET /auth/tenants/{id}` returns every locale's config/dictionary in one payload — no
+ * per-locale fetch endpoint exists on the backend to switch to (checked
+ * Auth.Application/Features/Tenants/Queries/GetTenant). Rather than inventing one, each
+ * language's editor is only *mounted* while its tab is active: Radix's `TabsContent` doesn't
+ * render inactive panels, so adding many languages doesn't add editor/DOM cost up front — only
+ * the initial fetch itself stays a single eager call (acceptable for this ROOT-only tool).
+ */
 export function TenantConfigurationPanel({ tenant }: TenantConfigurationPanelProps) {
   const { t } = useAppTranslation();
   const slots = useTenantConfigurationPanel(tenant);
@@ -23,35 +35,20 @@ export function TenantConfigurationPanel({ tenant }: TenantConfigurationPanelPro
         "Raw per-locale configuration served to this tenant's own application. The default (fallback) configuration applies wherever a language has no override.",
       )}
     >
-      <div className="grid gap-6 lg:grid-cols-3">
+      <Tabs defaultValue={slots[0]?.key}>
+        <TabsList>
+          {slots.map((slot) => (
+            <TabsTrigger key={slot.key} value={slot.key}>
+              {slot.label}
+            </TabsTrigger>
+          ))}
+        </TabsList>
         {slots.map((slot) => (
-          <div key={slot.key} className="flex flex-col gap-2 rounded-lg border border-border p-4">
-            <div className="flex items-center justify-between">
-              <h3 className="text-sm font-medium">{slot.label}</h3>
-              <Button size="sm" onClick={slot.onSave} loading={slot.isSaving}>
-                {t("common.actions.save", "Save")}
-              </Button>
-            </div>
-            <Textarea
-              value={slot.text}
-              onChange={(event) => slot.onChangeText(event.target.value)}
-              rows={12}
-              className="font-mono text-xs"
-              spellCheck={false}
-            />
-            {slot.parseError ? (
-              <p role="alert" className="text-sm text-destructive">
-                {slot.parseError}
-              </p>
-            ) : null}
-            {slot.saveError ? (
-              <p role="alert" className="text-sm text-destructive">
-                {slot.saveError}
-              </p>
-            ) : null}
-          </div>
+          <TabsContent key={slot.key} value={slot.key}>
+            <TenantConfigSlotEditor slot={slot} />
+          </TabsContent>
         ))}
-      </div>
+      </Tabs>
     </PageSection>
   );
 }

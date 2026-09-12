@@ -23,7 +23,17 @@ function stringifyJson(value: unknown): string {
   return JSON.stringify(value ?? {}, null, 2);
 }
 
-/** One fallback slot + one per supported language — matches `UpdateTenantConfig`'s "omit language = fallback" contract. */
+/**
+ * One fallback slot + one per supported language — matches `UpdateTenantConfig`'s "omit
+ * language = fallback" contract.
+ *
+ * All locale text is derived from the single `GET /auth/tenants/{id}` payload already on
+ * `tenant` — no backend endpoint exists to fetch one locale at a time (verified against
+ * Auth.Application's GetTenantHandler, which always returns every `TenantLocale`). Building
+ * this per-key state up front is cheap (plain strings already in memory); the actual
+ * lazy-loading win is on the render side — see TenantConfigurationPanel, which only mounts
+ * the active language's editor.
+ */
 export function useTenantConfigurationPanel(tenant: TenantDetailDto): TenantConfigSlot[] {
   const { t } = useAppTranslation();
   const languages: (string | null)[] = [null, ...tenant.supportedLanguages];
