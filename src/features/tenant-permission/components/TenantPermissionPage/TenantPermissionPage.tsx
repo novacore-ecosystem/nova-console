@@ -1,42 +1,48 @@
 "use client";
 
+import { useQueryClient } from "@tanstack/react-query";
 import {
+  AccessControlProvider,
   AdminBreadcrumb,
-  Button,
-  ContentPanel,
   ErrorState,
   LoadingState,
   PageContainer,
   PageHeader,
+  PermissionAssignment,
+  ContentPanel,
 } from "@novacore/frontend-next-shadcn";
 
 import { useAppTranslation } from "@/shared/i18n";
-import { PermissionScopeSelector } from "@/shared/authorization";
-import { useTenantPermissionPage } from "@/features/tenant-permission/components/TenantPermissionPage/useTenantPermissionPage";
+import { useTenantQuery } from "@/features/tenant";
+import { tenantPermissionKeys } from "@/features/tenant-permission/api/tenant-permission.queries";
+import { tenantPermissionAssignmentService } from "@/features/tenant-permission/api/tenant-permission-assignment.service";
+import { rootPermissionCatalog } from "@/features/tenant-permission/root-permission-catalog";
 
 export interface TenantPermissionPageProps {
   tenantId: string;
 }
 
-/** The Root → Tenant link of the permission model (see docs brief) — Tenant → its own roles/users has no UI yet, nova-console has no Role/User management screens to constrain. */
+/**
+ * The Root → Tenant link of the permission model (see docs brief) — Tenant → its own roles/users
+ * has no UI yet, nova-console has no Role/User management screens to constrain.
+ *
+ * Built on the shared Access Control module's `PermissionAssignment` (the same component
+ * Role/Position/User permission editing uses elsewhere in NovaCore) rather than a local
+ * reimplementation — this page's only job is to supply Root's full permission catalog and the
+ * subject id; loading, dirty-state tracking, search, select-all/deselect-all, and the explicit
+ * grant/revoke save contract all come from the shared component. Its `AccessControlProvider` is
+ * mounted locally (not app-wide in `providers.tsx`) — this page is the only current consumer.
+ */
 export function TenantPermissionPage({ tenantId }: TenantPermissionPageProps) {
   const { t } = useAppTranslation();
-  const {
-    tenant,
-    availablePermissions,
-    grantedKeys,
-    onChange,
-    isLoading,
-    isError,
-    saving,
-    dirty,
-    error,
-    save,
-    discard,
-  } = useTenantPermissionPage(tenantId);
+  const queryClient = useQueryClient();
+  const tenantQuery = useTenantQuery(tenantId);
 
-  if (isLoading) return <LoadingState />;
-  if (isError || !tenant) return <ErrorState title={t("tenant.detail.notFound", "Tenant not found.")} />;
+  if (tenantQuery.isLoading) return <LoadingState />;
+  if (tenantQuery.isError || !tenantQuery.data) {
+    return <ErrorState title={t("tenant.detail.notFound", "Tenant not found.")} />;
+  }
+  const tenant = tenantQuery.data;
 
   return (
     <PageContainer>
@@ -56,26 +62,16 @@ export function TenantPermissionPage({ tenantId }: TenantPermissionPageProps) {
             ]}
           />
         }
-        actions={
-          <div className="flex items-center gap-2">
-            <Button variant="outline" size="sm" onClick={discard} disabled={!dirty || saving}>
-              {t("common.actions.discard", "Discard")}
-            </Button>
-            <Button size="sm" onClick={() => save()} loading={saving} disabled={!dirty}>
-              {t("common.actions.save", "Save")}
-            </Button>
-          </div>
-        }
       />
       <ContentPanel>
-        <PermissionScopeSelector
-          availablePermissions={availablePermissions}
-          grantedKeys={grantedKeys}
-          onChange={onChange}
-          saving={saving}
-          dirty={dirty}
-          error={error}
-        />
+        <AccessControlProvider services={{ assignments: tenantPermissionAssignmentService }}>
+          <PermissionAssignment
+            permissions={rootPermissionCatalog}
+            subjectType="tenant"
+            subjectId={tenantId}
+            onSaved={(permissionIds) => queryClient.setQueryData(tenantPermissionKeys.scope(tenantId), permissionIds)}
+          />
+        </AccessControlProvider>
       </ContentPanel>
     </PageContainer>
   );

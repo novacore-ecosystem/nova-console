@@ -2,21 +2,32 @@
 
 import { useState, type ReactNode } from "react";
 import { QueryClientProvider } from "@tanstack/react-query";
-import { AdminProvider, NOVACORE_ADMIN_THEME } from "@novacore/frontend-next-shadcn";
+import { AdminProvider, I18nProvider, NOVACORE_ADMIN_THEME } from "@novacore/frontend-next-shadcn";
 
 import { createQueryClient } from "@/shared/lib/query/client";
-import { AppTranslationProvider } from "@/shared/i18n";
+import { AppTranslationProvider, APP_DICTIONARY } from "@/shared/i18n";
+import { useLocaleStore } from "@/shared/stores/locale.store";
 
 export function Providers({ children }: { children: ReactNode }) {
   const [queryClient] = useState(createQueryClient);
+  const locale = useLocaleStore((state) => state.locale);
 
   return (
     <QueryClientProvider client={queryClient}>
       <AppTranslationProvider>
-        {/* NovaCore Admin design baseline — see docs/reference/design-system.md.
-            nova-console is the Root/Core Administration product; a future admin
-            product overrides only `color` (e.g. `{ ...NOVACORE_ADMIN_THEME, color: "blue" }`). */}
-        <AdminProvider theme={{ ...NOVACORE_ADMIN_THEME, mode: "system" }}>{children}</AdminProvider>
+        {/*
+          Synced to the same `useLocaleStore` that drives `AppTranslationProvider`/`useLocale()` —
+          shared-package components (currently just `PermissionAssignment` on the Tenant Permission
+          page) get the same built-in EN/VI/zh-CN copy the rest of the app uses, not a hardcoded
+          English default. `translations={APP_DICTIONARY}` lets nova-console override a built-in key
+          if it ever needs to; nothing does yet.
+        */}
+        <I18nProvider locale={locale} translations={APP_DICTIONARY}>
+          {/* NovaCore Admin design baseline — see docs/reference/design-system.md.
+              nova-console is the Root/Core Administration product; a future admin
+              product overrides only `color` (e.g. `{ ...NOVACORE_ADMIN_THEME, color: "blue" }`). */}
+          <AdminProvider theme={{ ...NOVACORE_ADMIN_THEME, mode: "system" }}>{children}</AdminProvider>
+        </I18nProvider>
       </AppTranslationProvider>
     </QueryClientProvider>
   );

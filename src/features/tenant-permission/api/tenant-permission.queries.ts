@@ -1,6 +1,6 @@
 "use client";
 
-import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { useQuery } from "@tanstack/react-query";
 
 import { tenantPermissionService } from "@/features/tenant-permission/api/tenant-permission.service";
 
@@ -9,20 +9,10 @@ export const tenantPermissionKeys = {
   scope: (tenantId: string) => [...tenantPermissionKeys.all, tenantId] as const,
 };
 
+/** Backs `PermissionScopePanel`'s read-only summary. Writes happen via `PermissionAssignment` directly against `tenantPermissionAssignmentService` — see `TenantPermissionPage`'s `onSaved`, which invalidates this query key so the summary panel stays in sync. */
 export function useTenantPermissionScopeQuery(tenantId: string) {
   return useQuery({
     queryKey: tenantPermissionKeys.scope(tenantId),
     queryFn: () => tenantPermissionService.getScope(tenantId),
-  });
-}
-
-export function useUpdateTenantPermissionScopeMutation(tenantId: string) {
-  const queryClient = useQueryClient();
-
-  return useMutation({
-    mutationFn: (keys: string[]) => tenantPermissionService.setScope(tenantId, keys),
-    onSuccess: (keys) => {
-      queryClient.setQueryData(tenantPermissionKeys.scope(tenantId), keys);
-    },
   });
 }
