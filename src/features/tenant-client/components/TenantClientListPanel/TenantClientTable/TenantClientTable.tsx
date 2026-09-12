@@ -2,6 +2,7 @@ import { formatDateTime } from "@novacore/frontend-foundation";
 import { DataTable, type DataTableColumn, StatusBadge, type StatusTone } from "@novacore/frontend-next-shadcn";
 
 import { useAppTranslation } from "@/shared/i18n";
+import { TenantClientKeyCell } from "@/features/tenant-client/components/TenantClientListPanel/TenantClientTable/TenantClientKeyCell";
 import type { TenantClientSummaryDto } from "@/services/tenant";
 
 const STATUS_TONE: Record<string, StatusTone> = {
@@ -9,10 +10,6 @@ const STATUS_TONE: Record<string, StatusTone> = {
   Revoked: "destructive",
   Expired: "neutral",
 };
-
-function maskKey(key: string): string {
-  return `••••••••${key.slice(-4)}`;
-}
 
 export interface TenantClientTableProps {
   clients: TenantClientSummaryDto[];
@@ -27,7 +24,7 @@ export function TenantClientTable({ clients }: TenantClientTableProps) {
     {
       id: "publicKey",
       header: t("tenantClient.table.key", "Key"),
-      cell: (client) => <span className="font-mono text-xs">{maskKey(client.publicKey)}</span>,
+      cell: (client) => <TenantClientKeyCell name={client.name} publicKey={client.publicKey} />,
     },
     {
       id: "status",
