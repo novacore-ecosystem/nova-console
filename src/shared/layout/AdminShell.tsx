@@ -2,7 +2,7 @@
 
 import { useRouter, usePathname } from "next/navigation";
 import { useState, type ReactNode } from "react";
-import { Bell, HelpCircle, Search, Settings as SettingsIcon, Sparkles } from "lucide-react";
+import { HelpCircle, Search, Settings as SettingsIcon, Sparkles } from "lucide-react";
 import {
   AboutDialog,
   AdminLayout,
@@ -11,12 +11,10 @@ import {
   AdminHeader,
   CommandPalette,
   LocaleSwitcher,
+  NotificationBell,
   UserProfile,
   useAdminLayout,
   useCommandPalette,
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuTrigger,
 } from "@novacore/frontend-next-shadcn";
 
 import type { Locale } from "@novacore/frontend-foundation";
@@ -26,6 +24,11 @@ import { navigationConfig } from "@/shared/layout/navigation";
 import { useSidebarPreferences } from "@/shared/layout/useSidebarPreferences";
 import { useSessionStore } from "@/shared/stores/session.store";
 import { useLogoutMutation } from "@/features/auth";
+import {
+  useMarkAllNotificationsAsReadMutation,
+  useMarkNotificationAsReadMutation,
+  useNotificationsQuery,
+} from "@/features/notification";
 import { useAppTranslation, useLocale } from "@/shared/i18n";
 
 function ShellLogo() {
@@ -104,23 +107,30 @@ function ShellSidebar({
   );
 }
 
+/**
+ * Backed by `services/notification`'s dev adapter (no Notification backend exists yet — see that
+ * adapter's doc comment). `onSelect` marks a row read on open rather than navigating anywhere: this
+ * module has no built-in detail view (per its own docs, a real backend's detail shape varies too
+ * much to guess at), and nova-console has nothing of its own to route a notification to yet.
+ */
 function ShellNotifications() {
-  const { t } = useAppTranslation();
+  const { data, isLoading, isError, refetch } = useNotificationsQuery();
+  const markAsReadMutation = useMarkNotificationAsReadMutation();
+  const markAllAsReadMutation = useMarkAllNotificationsAsReadMutation();
+
   return (
-    <DropdownMenu>
-      <DropdownMenuTrigger asChild>
-        <button
-          type="button"
-          aria-label={t("nav.notifications", "Notifications")}
-          className="inline-flex h-9 w-9 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-accent hover:text-accent-foreground"
-        >
-          <Bell className="h-4 w-4" />
-        </button>
-      </DropdownMenuTrigger>
-      <DropdownMenuContent align="end" className="w-72 p-4 text-center text-sm text-muted-foreground">
-        {t("nav.notificationsEmpty", "No notifications yet.")}
-      </DropdownMenuContent>
-    </DropdownMenu>
+    <NotificationBell
+      items={data?.items ?? []}
+      unreadCount={data?.unreadCount ?? 0}
+      loading={isLoading}
+      error={isError ? "Could not load notifications." : null}
+      onRetry={() => refetch()}
+      onSelect={(notification) => {
+        if (notification.status === "unread") markAsReadMutation.mutate(notification.id);
+      }}
+      onMarkAsRead={(notification) => markAsReadMutation.mutate(notification.id)}
+      onMarkAllAsRead={() => markAllAsReadMutation.mutate()}
+    />
   );
 }
 
