@@ -11,7 +11,7 @@ export { upsertTenantTranslation, type UpsertTenantTranslationInput } from "@/se
 export type {
   TenantSummaryDto,
   TenantDetailDto,
-  TenantLocaleDto,
+  TenantTranslationDto,
   EffectiveTranslationDto,
   TenantClientSummaryDto,
   TenantClientRotationDto,

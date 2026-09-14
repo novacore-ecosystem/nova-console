@@ -35,7 +35,7 @@ export function useTenantTranslationsPanel(tenant: TenantDetailDto) {
 
   const upsertMutation = useUpsertTenantTranslationMutation(tenant.id);
 
-  const dictionary = tenant.translations[language]?.dictionary;
+  const dictionary = tenant.effectiveTranslations[language]?.dictionary;
 
   const rows = useMemo<TenantTranslationRow[]>(() => {
     const flat = isDictionary(dictionary) ? flattenDictionary(dictionary) : {};

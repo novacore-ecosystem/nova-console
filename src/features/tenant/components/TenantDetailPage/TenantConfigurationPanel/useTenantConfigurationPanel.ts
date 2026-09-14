@@ -29,7 +29,7 @@ function stringifyJson(value: unknown): string {
  *
  * All locale text is derived from the single `GET /auth/tenants/{id}` payload already on
  * `tenant` — no backend endpoint exists to fetch one locale at a time (verified against
- * Auth.Application's GetTenantHandler, which always returns every `TenantLocale`). Building
+ * Auth.Application's GetTenantHandler, which always returns every `TenantTranslation`). Building
  * this per-key state up front is cheap (plain strings already in memory); the actual
  * lazy-loading win is on the render side — see TenantConfigurationPanel, which only mounts
  * the active language's editor.
@@ -39,8 +39,8 @@ export function useTenantConfigurationPanel(tenant: TenantDetailDto): TenantConf
   const languages: (string | null)[] = [null, ...tenant.supportedLanguages];
   const initialText: Record<string, string> = {};
   for (const language of languages) {
-    const locale = tenant.locales.find((l) => l.languageCode === language);
-    initialText[language ?? "__fallback__"] = stringifyJson(locale?.configuration);
+    const translation = tenant.translations.find((t) => t.languageCode === language);
+    initialText[language ?? "__fallback__"] = stringifyJson(translation?.configuration);
   }
 
   const [textByKey, setTextByKey] = useState(initialText);

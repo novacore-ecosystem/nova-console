@@ -17,8 +17,8 @@ export interface TenantClientSummaryDto {
   revokedAt: string | null;
 }
 
-/** Mirrors Auth.API's `TenantLocaleResponse` — raw, unmerged per-locale content. `languageCode: null` is the fallback/default resource. */
-export interface TenantLocaleDto {
+/** Mirrors Auth.API's `TenantTranslationResponse` — raw, unmerged per-language content. `languageCode: null` is the fallback/default resource. */
+export interface TenantTranslationDto {
   languageCode: string | null;
   configuration: unknown;
   dictionary: unknown;
@@ -39,8 +39,8 @@ export interface TenantDetailDto {
   faviconUrl: string | null;
   isActive: boolean;
   version: number;
-  locales: TenantLocaleDto[];
-  translations: Record<string, EffectiveTranslationDto>;
+  translations: TenantTranslationDto[];
+  effectiveTranslations: Record<string, EffectiveTranslationDto>;
   supportedLanguages: string[];
   clients: TenantClientSummaryDto[];
   createdAt: string;
