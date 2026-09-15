@@ -1,4 +1,4 @@
-import { AppWindow, Building2, LayoutDashboard, Package, Plus, Settings, Languages } from "lucide-react";
+import { AppWindow, Building2, Inbox, LayoutDashboard, Package, Plus, Settings, Languages } from "lucide-react";
 import { Permissions } from "@novacore/frontend-foundation";
 import type { NavigationGroup } from "@novacore/frontend-next-shadcn";
 
@@ -12,11 +12,12 @@ export type NavigationConfig = NavigationGroup[];
  * permission. There is no Security nav entry: TenantClient has no standalone management
  * surface — its one real capability (rotate) lives on the Tenant detail page's Security tab.
  * There is no Permission Management entry either — it's only reachable from Tenant Detail
- * (contextual to one tenant, not a global list). `system` now holds Applications
- * (`app:view`, the new Auth-service App Management CRUD) alongside Settings (the one
- * real system-settings capability, Appearance, wired to `AdminProvider`'s theme mode; see
- * docs/reference/design-system.md) — don't add Bootstrap/internal-API entries here just
- * because the group exists.
+ * (contextual to one tenant, not a global list). `system` holds Applications (`app:view`,
+ * the new Auth-service App Management CRUD), Dead Letters (`system:messaging-view`, the
+ * generic cross-service dead-letter-queue endpoint mounted identically in 10 backend
+ * services), and Settings (Appearance, wired to `AdminProvider`'s theme mode; see
+ * docs/reference/design-system.md) — don't add further entries here just because the
+ * group exists; each one above gates on a real backend permission, not an invented one.
  *
  * Every titled group is `collapsible` — open/closed state is persisted per group id via
  * `useSidebarPreferences` (`AdminShell.tsx`), so `id` here is a storage key: never rename
@@ -90,6 +91,13 @@ export const navigationConfig: NavigationConfig = [
         href: "/apps",
         permission: Permissions.App.View,
         icon: <AppWindow className="h-4 w-4" />,
+      },
+      {
+        id: "dead-letters",
+        label: "Dead Letters",
+        href: "/dead-letters",
+        permission: Permissions.System.MessagingView,
+        icon: <Inbox className="h-4 w-4" />,
       },
       {
         id: "settings",
