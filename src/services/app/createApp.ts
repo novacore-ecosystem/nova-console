@@ -1,0 +1,15 @@
+import type { ApiResponse } from "@novacore/frontend-foundation";
+
+import { httpClient, unwrapApiResponse } from "@/shared/lib/api/client";
+import { BASE_PATH } from "@/services/app/_base";
+
+export interface CreateAppInput {
+  code: string;
+  name: string;
+}
+
+/** `POST /auth/apps` — real endpoint, `app:manage`. Code is immutable once created. */
+export async function createApp(input: CreateAppInput): Promise<string> {
+  const response = await httpClient.post<ApiResponse<string>>(BASE_PATH, input);
+  return unwrapApiResponse(response);
+}

@@ -1,4 +1,4 @@
-import { Building2, LayoutDashboard, Package, Plus, Settings, Languages } from "lucide-react";
+import { AppWindow, Building2, LayoutDashboard, Package, Plus, Settings, Languages } from "lucide-react";
 import { Permissions } from "@novacore/frontend-foundation";
 import type { NavigationGroup } from "@novacore/frontend-next-shadcn";
 
@@ -12,8 +12,9 @@ export type NavigationConfig = NavigationGroup[];
  * permission. There is no Security nav entry: TenantClient has no standalone management
  * surface — its one real capability (rotate) lives on the Tenant detail page's Security tab.
  * There is no Permission Management entry either — it's only reachable from Tenant Detail
- * (contextual to one tenant, not a global list). `system` now holds Settings — the one
- * real system-settings capability (Appearance, wired to `AdminProvider`'s theme mode; see
+ * (contextual to one tenant, not a global list). `system` now holds Applications
+ * (`app:view`, the new Auth-service App Management CRUD) alongside Settings (the one
+ * real system-settings capability, Appearance, wired to `AdminProvider`'s theme mode; see
  * docs/reference/design-system.md) — don't add Bootstrap/internal-API entries here just
  * because the group exists.
  *
@@ -83,6 +84,13 @@ export const navigationConfig: NavigationConfig = [
     title: "System",
     collapsible: true,
     items: [
+      {
+        id: "apps",
+        label: "Applications",
+        href: "/apps",
+        permission: Permissions.App.View,
+        icon: <AppWindow className="h-4 w-4" />,
+      },
       {
         id: "settings",
         label: "Settings",
