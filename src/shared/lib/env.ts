@@ -10,4 +10,11 @@ export const env = {
    * per-user secret; safe to embed client-side.
    */
   rootClientKey: process.env.NEXT_PUBLIC_ROOT_CLIENT_KEY ?? "",
+  /**
+   * The App's stable Code (sent as the `X-App-Key` login header, see Auth's
+   * `LoginHandler`/`IAppCollectionCache`) — NOT the App's Guid `Id`. Optional/nullable:
+   * leave unset until an App is actually registered for this console; login then omits
+   * the header entirely, matching pre-App-feature behavior.
+   */
+  appCode: process.env.NEXT_PUBLIC_APP_CODE || null,
 } as const;
