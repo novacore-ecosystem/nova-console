@@ -2,13 +2,14 @@
 
 import { useEffect } from "react";
 import { useRouter } from "next/navigation";
+import type { InitialAuthState } from "@novacore/frontend-next-shadcn";
 
 import { useSessionBootstrapQuery } from "@/features/auth/api/auth.queries";
 import { useSessionStore } from "@/shared/stores/session.store";
 
-export function useRequireAuth() {
+export function useRequireAuth(initialAuthState: InitialAuthState) {
   const router = useRouter();
-  const { isLoading } = useSessionBootstrapQuery();
+  const { isLoading } = useSessionBootstrapQuery(initialAuthState);
   const status = useSessionStore((state) => state.status);
 
   useEffect(() => {

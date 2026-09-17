@@ -1,3 +1,5 @@
+import type { InitialAuthState } from "@novacore/frontend-next-shadcn";
+
 import { getCurrentUser, login, logout, refreshToken, type LoginRequestDto } from "@/services/auth";
 import type { LoginFormValues } from "@/features/auth/auth.schema";
 
@@ -10,10 +12,21 @@ export const authService = {
   async logout() {
     await logout();
   },
-  /** Resolves the current session, or null if none exists. Never throws. */
-  async bootstrapSession() {
+  /**
+   * Resolves the current session, or null if none exists. Never throws.
+   *
+   * Only calls refresh-token when `initialAuthState.needsRefresh` says so (built server-side
+   * from the request's cookies, see `(admin)/layout.tsx`) - replaces the old unconditional
+   * "refresh-probe on every app load" (see docs/decisions/README.md's now-outdated "Session
+   * bootstrap probes refresh-token" note), which called `/auth/refresh-token` on every page
+   * load even when the access token cookie was already valid. A true guest (neither cookie
+   * present) resolves to `null` immediately, with no network call at all.
+   */
+  async bootstrapSession(initialAuthState: InitialAuthState) {
+    if (!initialAuthState.hasAccessToken && !initialAuthState.hasRefreshToken) return null;
+
     try {
-      await refreshToken();
+      if (initialAuthState.needsRefresh) await refreshToken();
       return await getCurrentUser();
     } catch {
       return null;

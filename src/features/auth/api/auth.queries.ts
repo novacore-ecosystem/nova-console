@@ -1,6 +1,7 @@
 "use client";
 
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import type { InitialAuthState } from "@novacore/frontend-next-shadcn";
 
 import { authService } from "@/features/auth/api/auth.service";
 import { useSessionStore } from "@/shared/stores/session.store";
@@ -11,15 +12,19 @@ export const sessionKeys = {
   bootstrap: () => [...sessionKeys.all, "bootstrap"] as const,
 };
 
-/** Runs once per app load — see docs/decisions/README.md ("Session bootstrap probes refresh-token"). */
-export function useSessionBootstrapQuery() {
+/**
+ * Runs once per app load, gated by `initialAuthState` (computed server-side from request
+ * cookies — see `(admin)/layout.tsx`) so it only calls `/auth/refresh-token` when actually
+ * needed, not on every F5. See `authService.bootstrapSession`'s doc comment.
+ */
+export function useSessionBootstrapQuery(initialAuthState: InitialAuthState) {
   const setAuthenticated = useSessionStore((state) => state.setAuthenticated);
   const setUnauthenticated = useSessionStore((state) => state.setUnauthenticated);
 
   return useQuery({
     queryKey: sessionKeys.bootstrap(),
     queryFn: async () => {
-      const user = await authService.bootstrapSession();
+      const user = await authService.bootstrapSession(initialAuthState);
       if (user) setAuthenticated(user);
       else setUnauthenticated();
       return user;
