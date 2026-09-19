@@ -1,7 +1,20 @@
-const DEFAULT_API_BASE_URL = "http://localhost:5000/api";
+/** Local gateway origin, used only when the server-only `API_BASE_URL` is unset outside production. */
+const DEV_GATEWAY_ORIGIN = "http://localhost:5000";
+
+/**
+ * Backend gateway origin (no path) from the server-only `API_BASE_URL`, read at call time so it
+ * follows the runtime environment. Server code only — the browser reaches the backend through the
+ * `/api/*` proxy and never sees this value. Empty when unconfigured in production.
+ */
+export function serverApiOrigin(): string {
+  const configured = process.env.API_BASE_URL?.trim();
+  if (configured) return configured.replace(/\/+$/, "");
+  return process.env.NODE_ENV === "production" ? "" : DEV_GATEWAY_ORIGIN;
+}
 
 export const env = {
-  apiBaseUrl: process.env.NEXT_PUBLIC_API_BASE_URL ?? DEFAULT_API_BASE_URL,
+  /** Browser: the same-origin `/api` proxy. Server: the gateway directly (server-to-server, no self-hop). */
+  apiBaseUrl: typeof window === "undefined" ? `${serverApiOrigin()}/api` : "/api",
   /**
    * The Root TenantClient's public key (X-Tenant-Client-Key header, see
    * docs/reference/domain-mapping.md). Identifies "this is the Root console," not a
