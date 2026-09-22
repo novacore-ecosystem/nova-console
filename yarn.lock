@@ -897,31 +897,31 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@novacore/frontend-foundation@file:../../../frontend-foundation::locator=%40novacore%2Ffrontend-next-shadcn%40file%3A..%2Fcommon%2Ffrontend-nextjs%2Fpackages%2Fshadcn%23..%2Fcommon%2Ffrontend-nextjs%2Fpackages%2Fshadcn%3A%3Ahash%3D9f9fd3%26locator%3D%2540novacore%252Fnova-console%2540workspace%253A.":
+"@novacore/frontend-foundation@file:../../../frontend-foundation::locator=%40novacore%2Ffrontend-next-shadcn%40file%3A..%2Fcommon%2Ffrontend-nextjs%2Fpackages%2Fshadcn%23..%2Fcommon%2Ffrontend-nextjs%2Fpackages%2Fshadcn%3A%3Ahash%3Dba97f7%26locator%3D%2540novacore%252Fnova-console%2540workspace%253A.":
   version: 0.1.0
-  resolution: "@novacore/frontend-foundation@file:../../../frontend-foundation#../../../frontend-foundation::hash=6a6be9&locator=%40novacore%2Ffrontend-next-shadcn%40file%3A..%2Fcommon%2Ffrontend-nextjs%2Fpackages%2Fshadcn%23..%2Fcommon%2Ffrontend-nextjs%2Fpackages%2Fshadcn%3A%3Ahash%3D9f9fd3%26locator%3D%2540novacore%252Fnova-console%2540workspace%253A."
+  resolution: "@novacore/frontend-foundation@file:../../../frontend-foundation#../../../frontend-foundation::hash=e636ec&locator=%40novacore%2Ffrontend-next-shadcn%40file%3A..%2Fcommon%2Ffrontend-nextjs%2Fpackages%2Fshadcn%23..%2Fcommon%2Ffrontend-nextjs%2Fpackages%2Fshadcn%3A%3Ahash%3Dba97f7%26locator%3D%2540novacore%252Fnova-console%2540workspace%253A."
   dependencies:
     "@microsoft/signalr": "npm:^8.0.7"
     axios: "npm:^1.7.9"
     libphonenumber-js: "npm:^1.13.10"
-  checksum: 10c0/e4ce62f1f465f5bf49b645460042767e47dcc7274ede12ec8e560cc193511a509ab82222b8e150e1a0d2dc35d67d172c5d62977fd08aa4aabb53ab4c1cdadc30
+  checksum: 10c0/8ac4e3a1a227034de0eecbaa2b7831be5b9acef1d0bb87e728297e2dbd47f300ee4f5f080afe8fbfe3a67392e37e69e9c21b05e7fa248620bbd36c200ca1323f
   languageName: node
   linkType: hard
 
 "@novacore/frontend-foundation@file:../common/frontend-foundation::locator=%40novacore%2Fnova-console%40workspace%3A.":
   version: 0.1.0
-  resolution: "@novacore/frontend-foundation@file:../common/frontend-foundation#../common/frontend-foundation::hash=6a6be9&locator=%40novacore%2Fnova-console%40workspace%3A."
+  resolution: "@novacore/frontend-foundation@file:../common/frontend-foundation#../common/frontend-foundation::hash=e636ec&locator=%40novacore%2Fnova-console%40workspace%3A."
   dependencies:
     "@microsoft/signalr": "npm:^8.0.7"
     axios: "npm:^1.7.9"
     libphonenumber-js: "npm:^1.13.10"
-  checksum: 10c0/e4ce62f1f465f5bf49b645460042767e47dcc7274ede12ec8e560cc193511a509ab82222b8e150e1a0d2dc35d67d172c5d62977fd08aa4aabb53ab4c1cdadc30
+  checksum: 10c0/8ac4e3a1a227034de0eecbaa2b7831be5b9acef1d0bb87e728297e2dbd47f300ee4f5f080afe8fbfe3a67392e37e69e9c21b05e7fa248620bbd36c200ca1323f
   languageName: node
   linkType: hard
 
 "@novacore/frontend-next-shadcn@file:../common/frontend-nextjs/packages/shadcn::locator=%40novacore%2Fnova-console%40workspace%3A.":
   version: 0.1.0
-  resolution: "@novacore/frontend-next-shadcn@file:../common/frontend-nextjs/packages/shadcn#../common/frontend-nextjs/packages/shadcn::hash=9f9fd3&locator=%40novacore%2Fnova-console%40workspace%3A."
+  resolution: "@novacore/frontend-next-shadcn@file:../common/frontend-nextjs/packages/shadcn#../common/frontend-nextjs/packages/shadcn::hash=ba97f7&locator=%40novacore%2Fnova-console%40workspace%3A."
   dependencies:
     "@novacore/frontend-foundation": "file:../../../frontend-foundation"
     "@radix-ui/react-avatar": "npm:^1.1.2"
@@ -947,7 +947,7 @@ __metadata:
     next: ^14.0.0 || ^15.0.0
     react: ^18.3.0 || ^19.0.0
     react-dom: ^18.3.0 || ^19.0.0
-  checksum: 10c0/116b0b2c4a4ec606141f73e113e71f3e9851e84df5da1c4c27bad60e6f267e0879c1232eb86e50f75f8892584170050b2f80aa8a5e266b26c2fb1a3d637edbe7
+  checksum: 10c0/04e810e02adff53d82d62a570b23093ae08d4c7a830d063947d3c2795b3884ab34b7b7d854002e64c461b99b22d1fcf366219fa703859d4917a70f76b037990d
   languageName: node
   linkType: hard
 

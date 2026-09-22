@@ -1,20 +1,25 @@
-import type { ApiResponse } from "@novacore/frontend-foundation";
+import { NotificationEndpoints, type ApiResponse } from "@novacore/frontend-foundation";
 
 import { httpClient, unwrapApiResponse } from "@/shared/lib/api/client";
-import { BASE_PATH } from "@/services/notification/_base";
 import {
   mapNotificationSummary,
   type RawNotificationSummary,
 } from "@/services/notification/notification.mappers";
 import type { CursorPage, NotificationDto } from "@/services/notification/types";
 
-/** `GET /user-notifications/me` — newest first; pass the previous page's `nextCursor` (omit for the first page). */
+/**
+ * `NotificationEndpoints.list` (`@novacore/frontend-foundation`) — newest first; pass the previous
+ * page's `nextCursor` (omit for the first page). Uses `httpClient.get` + this app's own
+ * `unwrapApiResponse`/mapper (not `httpClient.execute`): the backend's `status`/`priority` enums
+ * arrive as ordinals or names depending on serializer config, which `NotificationSummary`'s typed
+ * `execute()` contract doesn't model — `notification.mappers.ts` tolerates both defensively.
+ */
 export async function listMyNotifications(params: {
   cursor: string | null;
   limit: number;
 }): Promise<CursorPage<NotificationDto>> {
   const response = await httpClient.get<ApiResponse<CursorPage<RawNotificationSummary>>>(
-    `${BASE_PATH}/me`,
+    NotificationEndpoints.list.path,
     {
       query: { cursor: params.cursor ?? undefined, limit: params.limit },
     },
