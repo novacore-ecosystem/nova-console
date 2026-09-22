@@ -11,6 +11,7 @@ import {
 } from "@/features/subscription/api/subscription.queries";
 import { packageSchema, type PackageFormValues } from "@/features/subscription/subscription.schema";
 import type { PackageDetailDto, PackageStatus } from "@/services/subscription";
+import { useErrorText } from "@/shared/i18n";
 
 export type PackageIdentityFormMode = "insert" | "update";
 
@@ -21,6 +22,7 @@ export interface UsePackageIdentityFormArgs {
 }
 
 export function usePackageIdentityForm({ mode, pkg, onSuccess }: UsePackageIdentityFormArgs) {
+  const errorText = useErrorText();
   const createMutation = useCreatePackageMutation();
   const updateMutation = useUpdatePackageMutation(pkg?.id ?? "");
   const groupsQuery = useGroupsQuery();
@@ -76,6 +78,6 @@ export function usePackageIdentityForm({ mode, pkg, onSuccess }: UsePackageIdent
     status,
     setStatus,
     isSubmitting: mutation.isPending,
-    errorMessage: mutation.error instanceof Error ? mutation.error.message : null,
+    errorMessage: errorText(mutation.error),
   };
 }

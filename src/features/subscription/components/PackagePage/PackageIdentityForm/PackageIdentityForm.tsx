@@ -2,7 +2,7 @@
 
 import { Button, Checkbox, FormActions, FormField, Input, Select, Textarea } from "@novacore/frontend-next-shadcn";
 
-import { Form } from "@/shared/forms";
+import { Form, useFormErrorText } from "@/shared/forms";
 import { useAppTranslation } from "@/shared/i18n";
 import {
   usePackageIdentityForm,
@@ -21,6 +21,7 @@ export interface PackageIdentityFormProps {
 
 export function PackageIdentityForm({ mode, pkg, onSuccess, onCancel }: PackageIdentityFormProps) {
   const { t } = useAppTranslation();
+  const fieldError = useFormErrorText();
   const {
     form,
     onSubmit,
@@ -42,7 +43,7 @@ export function PackageIdentityForm({ mode, pkg, onSuccess, onCancel }: PackageI
 
   return (
     <Form form={form} onSubmit={onSubmit} className="grid max-w-xl gap-4">
-      <FormField label={t("subscription.form.name", "Name")} htmlFor="name" error={errors.name?.message}>
+      <FormField label={t("subscription.form.name", "Name")} htmlFor="name" error={fieldError(errors.name?.message)}>
         <Input id="name" invalid={!!errors.name} {...register("name")} />
       </FormField>
       <FormField label={t("subscription.form.group", "Group")} htmlFor="groupId">
@@ -83,7 +84,7 @@ export function PackageIdentityForm({ mode, pkg, onSuccess, onCancel }: PackageI
       <FormField
         label={t("subscription.form.description", "Description")}
         htmlFor="description"
-        error={errors.description?.message}
+        error={fieldError(errors.description?.message)}
       >
         <Textarea id="description" {...register("description")} />
       </FormField>

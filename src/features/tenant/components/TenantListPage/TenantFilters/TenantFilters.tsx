@@ -1,10 +1,11 @@
 import type { CriteriaFilter, CriteriaSort } from "@novacore/frontend-foundation";
+import { useMemo } from "react";
 import { AdvancedFilter, AdvancedSort, ColumnVisibility, FilterToolbar, SearchInput } from "@novacore/frontend-next-shadcn";
 
 import {
-  TENANT_COLUMNS,
-  TENANT_FILTER_FIELDS,
-  TENANT_SORT_FIELDS,
+  buildTenantColumns,
+  buildTenantFilterFields,
+  buildTenantSortFields,
 } from "@/features/tenant/components/TenantListPage/tenant-list.config";
 import { useAppTranslation } from "@/shared/i18n";
 
@@ -36,6 +37,9 @@ export function TenantFilters({
   onClearHiddenColumns,
 }: TenantFiltersProps) {
   const { t } = useAppTranslation();
+  const filterFields = useMemo(() => buildTenantFilterFields(t), [t]);
+  const sortFields = useMemo(() => buildTenantSortFields(t), [t]);
+  const columns = useMemo(() => buildTenantColumns(t), [t]);
 
   return (
     <FilterToolbar
@@ -51,19 +55,19 @@ export function TenantFilters({
       filters={
         <>
           <AdvancedFilter
-            fields={TENANT_FILTER_FIELDS}
+            fields={filterFields}
             value={filters}
             onApply={onFiltersChange}
             triggerLabel={t("common.filters.advanced", "Filter")}
           />
           <AdvancedSort
-            fields={TENANT_SORT_FIELDS}
+            fields={sortFields}
             value={sorts}
             onApply={onSortsChange}
             triggerLabel={t("common.sort.advanced", "Sort")}
           />
           <ColumnVisibility
-            columns={TENANT_COLUMNS}
+            columns={columns}
             hidden={hiddenColumns}
             onHiddenChange={onHiddenColumnsChange}
             onClear={onClearHiddenColumns}

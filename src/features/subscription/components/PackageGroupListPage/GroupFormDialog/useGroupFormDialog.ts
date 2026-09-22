@@ -4,9 +4,11 @@ import { useAppForm } from "@/shared/forms";
 import { useCreateGroupMutation, useUpdateGroupMutation } from "@/features/subscription/api/subscription.queries";
 import { groupSchema, type GroupFormValues } from "@/features/subscription/subscription.schema";
 import type { PackageGroupDto } from "@/services/subscription";
+import { useErrorText } from "@/shared/i18n";
 
 /** `group` absent ⇒ create. Present ⇒ update — same single-dialog-both-modes shape as the rest of this secondary CRUD surface (Groups/Tags are lightweight lookup data, not warranting the full action-param page pattern — see docs brief section 4/plan Phase 5). */
 export function useGroupFormDialog(group: PackageGroupDto | undefined, onClose: () => void) {
+  const errorText = useErrorText();
   const form = useAppForm(groupSchema, {
     defaultValues: { name: group?.name ?? "", description: group?.description ?? "" },
   });
@@ -30,6 +32,6 @@ export function useGroupFormDialog(group: PackageGroupDto | undefined, onClose: 
     form,
     onSubmit,
     isSubmitting: mutation.isPending,
-    errorMessage: mutation.error instanceof Error ? mutation.error.message : null,
+    errorMessage: errorText(mutation.error),
   };
 }

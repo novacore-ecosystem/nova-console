@@ -4,6 +4,7 @@ import { useAppForm } from "@/shared/forms";
 import { useCreateTenantMutation, useUpdateTenantMutation } from "@/features/tenant/api/tenant.queries";
 import { createTenantSchema, type CreateTenantFormValues } from "@/features/tenant/tenant.schema";
 import type { TenantDetailDto } from "@/services/tenant";
+import { useErrorText } from "@/shared/i18n";
 
 export type TenantIdentityFormMode = "insert" | "update";
 
@@ -24,6 +25,7 @@ export interface UseTenantIdentityFormArgs {
  * that would make `register("code")` unsound to call at all in update mode.
  */
 export function useTenantIdentityForm({ mode, tenant, onSuccess }: UseTenantIdentityFormArgs) {
+  const errorText = useErrorText();
   const createMutation = useCreateTenantMutation();
   const updateMutation = useUpdateTenantMutation(tenant?.id ?? "");
 
@@ -65,6 +67,6 @@ export function useTenantIdentityForm({ mode, tenant, onSuccess }: UseTenantIden
     form,
     onSubmit,
     isSubmitting: mutation.isPending,
-    errorMessage: mutation.error instanceof Error ? mutation.error.message : null,
+    errorMessage: errorText(mutation.error),
   };
 }

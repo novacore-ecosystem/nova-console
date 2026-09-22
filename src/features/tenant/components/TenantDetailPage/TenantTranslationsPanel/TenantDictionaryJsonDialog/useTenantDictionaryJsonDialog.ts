@@ -2,10 +2,11 @@
 
 import { useState } from "react";
 
-import { useAppTranslation } from "@/shared/i18n";
+import { useAppTranslation, useErrorText } from "@/shared/i18n";
 import { useUpdateTenantDictionaryMutation } from "@/features/tenant/api/tenant.queries";
 
 export function useTenantDictionaryJsonDialog(tenantId: string, language: string, dictionary: unknown, onClose: () => void) {
+  const errorText = useErrorText();
   const { t } = useAppTranslation();
   const [text, setText] = useState(JSON.stringify(dictionary ?? {}, null, 2));
   const [parseError, setParseError] = useState<string | null>(null);
@@ -34,6 +35,6 @@ export function useTenantDictionaryJsonDialog(tenantId: string, language: string
     parseError,
     onSave,
     isSaving: mutation.isPending,
-    saveError: mutation.error instanceof Error ? mutation.error.message : null,
+    saveError: errorText(mutation.error),
   };
 }

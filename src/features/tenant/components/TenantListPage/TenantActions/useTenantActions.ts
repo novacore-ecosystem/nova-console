@@ -4,8 +4,10 @@ import { useState } from "react";
 
 import { useDeleteTenantMutation, useDisableTenantMutation } from "@/features/tenant/api/tenant.queries";
 import type { TenantSummaryDto } from "@/services/tenant";
+import { useErrorText } from "@/shared/i18n";
 
 export function useTenantActions(tenant: TenantSummaryDto) {
+  const errorText = useErrorText();
   const [isDisableConfirmOpen, setDisableConfirmOpen] = useState(false);
   const [isDeleteConfirmOpen, setDeleteConfirmOpen] = useState(false);
   const disableMutation = useDisableTenantMutation(tenant.id);
@@ -27,13 +29,13 @@ export function useTenantActions(tenant: TenantSummaryDto) {
     setDisableConfirmOpen,
     confirmDisable,
     isDisabling: disableMutation.isPending,
-    disableError: disableMutation.error instanceof Error ? disableMutation.error.message : null,
+    disableError: errorText(disableMutation.error),
 
     isDeleteConfirmOpen,
     openDeleteConfirm: () => setDeleteConfirmOpen(true),
     setDeleteConfirmOpen,
     confirmDelete,
     isDeleting: deleteMutation.isPending,
-    deleteError: deleteMutation.error instanceof Error ? deleteMutation.error.message : null,
+    deleteError: errorText(deleteMutation.error),
   };
 }

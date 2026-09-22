@@ -2,6 +2,7 @@
 
 import { useDeadLetterQuery, useRetryDeadLetterMutation } from "@/features/dead-letter/api/dead-letter.queries";
 import type { DeadLetterService } from "@/services/dead-letter";
+import { useErrorText } from "@/shared/i18n";
 
 /** Pretty-prints a raw JSON string; falls back to the original text if it doesn't parse. */
 function prettyPrint(raw: string): string {
@@ -13,6 +14,7 @@ function prettyPrint(raw: string): string {
 }
 
 export function useDeadLetterDetailDialog(service: DeadLetterService, id: string) {
+  const errorText = useErrorText();
   const detailQuery = useDeadLetterQuery(service, id);
   const retryMutation = useRetryDeadLetterMutation(service);
 
@@ -26,6 +28,6 @@ export function useDeadLetterDetailDialog(service: DeadLetterService, id: string
     headersText: detail ? prettyPrint(detail.headersJson) : "",
     retry: () => retryMutation.mutate(id),
     isRetrying: retryMutation.isPending,
-    retryError: retryMutation.error instanceof Error ? retryMutation.error.message : null,
+    retryError: errorText(retryMutation.error),
   };
 }

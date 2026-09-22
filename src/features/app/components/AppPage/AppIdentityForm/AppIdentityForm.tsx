@@ -2,7 +2,7 @@
 
 import { Button, FormActions, FormField, Input, Select } from "@novacore/frontend-next-shadcn";
 
-import { Form } from "@/shared/forms";
+import { Form, useFormErrorText } from "@/shared/forms";
 import { useAppTranslation } from "@/shared/i18n";
 import {
   useAppIdentityForm,
@@ -20,6 +20,7 @@ export interface AppIdentityFormProps {
 /** The one component whose fields/API call change with `AppPage`'s action — see useAppIdentityForm. */
 export function AppIdentityForm({ mode, app, onSuccess, onCancel }: AppIdentityFormProps) {
   const { t } = useAppTranslation();
+  const fieldError = useFormErrorText();
   const { form, onSubmit, isActive, setIsActive, isSubmitting, errorMessage } = useAppIdentityForm({
     mode,
     app,
@@ -35,7 +36,7 @@ export function AppIdentityForm({ mode, app, onSuccess, onCancel }: AppIdentityF
       <FormField
         label={t("app.form.code", "Code")}
         htmlFor="code"
-        error={mode === "insert" ? errors.code?.message : undefined}
+        error={mode === "insert" ? fieldError(errors.code?.message) : undefined}
         description={
           mode === "insert"
             ? t("app.form.codeHint", 'Lowercase snake_case, e.g. "storefront_web". Cannot be changed after creation.')
@@ -48,7 +49,7 @@ export function AppIdentityForm({ mode, app, onSuccess, onCancel }: AppIdentityF
           <Input id="code" value={app?.code} disabled readOnly />
         )}
       </FormField>
-      <FormField label={t("app.form.name", "Name")} htmlFor="name" error={errors.name?.message}>
+      <FormField label={t("app.form.name", "Name")} htmlFor="name" error={fieldError(errors.name?.message)}>
         <Input id="name" invalid={!!errors.name} {...register("name")} />
       </FormField>
       {mode === "update" ? (

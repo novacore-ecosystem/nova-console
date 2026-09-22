@@ -4,8 +4,10 @@ import { useState } from "react";
 
 import { useDeleteGroupMutation, useGroupsQuery } from "@/features/subscription/api/subscription.queries";
 import type { PackageGroupDto } from "@/services/subscription";
+import { useErrorText } from "@/shared/i18n";
 
 export function usePackageGroupListPage() {
+  const errorText = useErrorText();
   const groupsQuery = useGroupsQuery();
   const deleteMutation = useDeleteGroupMutation();
 
@@ -36,6 +38,6 @@ export function usePackageGroupListPage() {
     closeDelete: () => setDeletingGroup(null),
     confirmDelete,
     isDeleting: deleteMutation.isPending,
-    deleteError: deleteMutation.error instanceof Error ? deleteMutation.error.message : null,
+    deleteError: errorText(deleteMutation.error),
   };
 }

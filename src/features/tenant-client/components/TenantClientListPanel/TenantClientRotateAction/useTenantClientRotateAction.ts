@@ -4,8 +4,10 @@ import { useState } from "react";
 
 import { useRotateTenantClientMutation } from "@/features/tenant/api/tenant.queries";
 import type { TenantClientRotationDto } from "@/services/tenant";
+import { useErrorText } from "@/shared/i18n";
 
 export function useTenantClientRotateAction(tenantId: string) {
+  const errorText = useErrorText();
   const [isConfirmOpen, setConfirmOpen] = useState(false);
   const [rotated, setRotated] = useState<TenantClientRotationDto | null>(null);
   const rotateMutation = useRotateTenantClientMutation(tenantId);
@@ -22,7 +24,7 @@ export function useTenantClientRotateAction(tenantId: string) {
     setConfirmOpen,
     confirmRotate,
     isRotating: rotateMutation.isPending,
-    rotateError: rotateMutation.error instanceof Error ? rotateMutation.error.message : null,
+    rotateError: errorText(rotateMutation.error),
     rotated,
     closeReveal: () => setRotated(null),
   };

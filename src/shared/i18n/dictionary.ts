@@ -1,27 +1,17 @@
 import type { TranslationDictionary } from "@novacore/frontend-foundation";
 
+import { en } from "@/shared/i18n/locales/en";
+import { vi } from "@/shared/i18n/locales/vi";
+import { zhCN } from "@/shared/i18n/locales/zh-CN";
+
 /**
  * nova-console's own application dictionary, layered above frontend-foundation's
- * TRANSLATION_RESOURCES fallback. Namespaced per feature as features are added
- * (see rules/localization.md). Values here take priority over the fallback bundle.
+ * TRANSLATION_RESOURCES fallback (see rules/localization.md). Every locale is type-checked against
+ * `locales/en.ts`, so a key added there without its `vi`/`zh-CN` translation fails to compile.
+ * Values here take priority over the fallback bundle.
  */
 export const APP_DICTIONARY: Record<string, TranslationDictionary> = {
-  en: {
-    app: {
-      name: "Nova Console",
-      description: "NovaCore's central administration console",
-    },
-  },
-  vi: {
-    app: {
-      name: "Nova Console",
-      description: "Trung tâm quản trị của NovaCore",
-    },
-  },
-  "zh-CN": {
-    app: {
-      name: "Nova Console",
-      description: "NovaCore 中央管理控制台",
-    },
-  },
+  en,
+  vi,
+  "zh-CN": zhCN,
 };

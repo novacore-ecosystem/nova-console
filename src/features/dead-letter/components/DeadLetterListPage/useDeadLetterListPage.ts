@@ -15,10 +15,12 @@ import {
   useRetryDeadLettersMutation,
 } from "@/features/dead-letter/api/dead-letter.queries";
 import { DEAD_LETTER_SERVICES, type DeadLetterService, type RetryDeadLettersSummaryDto } from "@/services/dead-letter";
+import { useErrorText } from "@/shared/i18n";
 
 const PAGE_SIZE = 20;
 
 export function useDeadLetterListPage() {
+  const errorText = useErrorText();
   const [service, setService] = useState<DeadLetterService>(DEAD_LETTER_SERVICES[0]);
   const [search, setSearch] = useState("");
   const [page, setPage] = useState(1);
@@ -104,7 +106,7 @@ export function useDeadLetterListPage() {
     setSelectedIds,
     retryOne,
     isRetryingOne: retryOneMutation.isPending,
-    retryOneError: retryOneMutation.error instanceof Error ? retryOneMutation.error.message : null,
+    retryOneError: errorText(retryOneMutation.error),
     retrySelected,
     isRetryingSelected: retryManyMutation.isPending,
     isRetryAllConfirmOpen,
@@ -112,7 +114,7 @@ export function useDeadLetterListPage() {
     setRetryAllConfirmOpen,
     confirmRetryAll,
     isRetryingAll: retryAllMutation.isPending,
-    retryAllError: retryAllMutation.error instanceof Error ? retryAllMutation.error.message : null,
+    retryAllError: errorText(retryAllMutation.error),
     lastSummary,
     dismissSummary: () => setLastSummary(null),
     detailId,

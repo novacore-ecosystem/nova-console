@@ -57,7 +57,7 @@ export function TenantPermissionPage({ tenantId }: TenantPermissionPageProps) {
         title={t("tenantPermission.page.title", "Permission scope")}
         description={t(
           "tenantPermission.page.description",
-          "Permissions Root has granted to {name} — its own roles and users can only ever be assigned from this set.",
+          `Permissions Root has granted to ${tenant.name} — its own roles and users can only ever be assigned from this set.`,
           { name: tenant.name },
         )}
         breadcrumb={
@@ -78,7 +78,7 @@ export function TenantPermissionPage({ tenantId }: TenantPermissionPageProps) {
           <p className="text-sm text-muted-foreground">
             {t(
               "tenantPermission.boundary.description",
-              "While off, {name}'s roles and users can be granted any platform permission — the scope below is saved but not yet enforced.",
+              `While off, ${tenant.name}'s roles and users can be granted any platform permission — the scope below is saved but not yet enforced.`,
               { name: tenant.name },
             )}
           </p>

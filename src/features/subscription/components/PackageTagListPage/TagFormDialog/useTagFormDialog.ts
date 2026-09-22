@@ -4,9 +4,11 @@ import { useAppForm } from "@/shared/forms";
 import { useCreateTagMutation, useUpdateTagMutation } from "@/features/subscription/api/subscription.queries";
 import { tagSchema, type TagFormValues } from "@/features/subscription/subscription.schema";
 import type { PackageTagDto } from "@/services/subscription";
+import { useErrorText } from "@/shared/i18n";
 
 /** `tag` absent ⇒ create. Present ⇒ update — same shape as `useGroupFormDialog`. */
 export function useTagFormDialog(tag: PackageTagDto | undefined, onClose: () => void) {
+  const errorText = useErrorText();
   const form = useAppForm(tagSchema, { defaultValues: { name: tag?.name ?? "" } });
   const createMutation = useCreateTagMutation();
   const updateMutation = useUpdateTagMutation(tag?.id ?? "");
@@ -27,6 +29,6 @@ export function useTagFormDialog(tag: PackageTagDto | undefined, onClose: () => 
     form,
     onSubmit,
     isSubmitting: mutation.isPending,
-    errorMessage: mutation.error instanceof Error ? mutation.error.message : null,
+    errorMessage: errorText(mutation.error),
   };
 }

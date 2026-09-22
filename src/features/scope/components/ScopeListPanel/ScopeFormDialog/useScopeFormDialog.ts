@@ -5,8 +5,10 @@ import { useState } from "react";
 import { useAppForm } from "@/shared/forms";
 import { useCreateScopeMutation } from "@/features/scope/api/scope.queries";
 import { createScopeSchema, type CreateScopeFormValues } from "@/features/scope/scope.schema";
+import { useErrorText } from "@/shared/i18n";
 
 export function useScopeFormDialog(tenantId: string, onOpenChange: (open: boolean) => void) {
+  const errorText = useErrorText();
   const form = useAppForm(createScopeSchema, {
     defaultValues: { code: "", name: "", description: "" },
   });
@@ -29,8 +31,7 @@ export function useScopeFormDialog(tenantId: string, onOpenChange: (open: boolea
     }
   };
 
-  const errorMessage =
-    createScopeMutation.error instanceof Error ? createScopeMutation.error.message : null;
+  const errorMessage = errorText(createScopeMutation.error);
 
   return {
     form,

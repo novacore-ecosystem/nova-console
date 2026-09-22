@@ -12,7 +12,7 @@ import {
   Select,
 } from "@novacore/frontend-next-shadcn";
 
-import { Form } from "@/shared/forms";
+import { Form, useFormErrorText } from "@/shared/forms";
 import { useAppTranslation } from "@/shared/i18n";
 import { useScopeFormDialog } from "@/features/scope/components/ScopeListPanel/ScopeFormDialog/useScopeFormDialog";
 import type { ScopeRecord } from "@/services/scope";
@@ -28,6 +28,7 @@ export interface ScopeFormDialogProps {
 
 export function ScopeFormDialog({ tenantId, scopes, open, onOpenChange }: ScopeFormDialogProps) {
   const { t } = useAppTranslation();
+  const fieldError = useFormErrorText();
   const { form, onSubmit, parentScopeId, setParentScopeId, isSubmitting, errorMessage } =
     useScopeFormDialog(tenantId, onOpenChange);
   const {
@@ -55,7 +56,7 @@ export function ScopeFormDialog({ tenantId, scopes, open, onOpenChange }: ScopeF
           <FormField
             label={t("scope.form.code", "Code")}
             htmlFor="code"
-            error={errors.code?.message}
+            error={fieldError(errors.code?.message)}
             description={t("scope.form.codeHint", "Lowercase letters, numbers, and hyphens only.")}
           >
             <Input id="code" invalid={!!errors.code} {...register("code")} />
@@ -63,14 +64,14 @@ export function ScopeFormDialog({ tenantId, scopes, open, onOpenChange }: ScopeF
           <FormField
             label={t("scope.form.name", "Name")}
             htmlFor="name"
-            error={errors.name?.message}
+            error={fieldError(errors.name?.message)}
           >
             <Input id="name" invalid={!!errors.name} {...register("name")} />
           </FormField>
           <FormField
             label={t("scope.form.description", "Description")}
             htmlFor="description"
-            error={errors.description?.message}
+            error={fieldError(errors.description?.message)}
           >
             <Input id="description" invalid={!!errors.description} {...register("description")} />
           </FormField>

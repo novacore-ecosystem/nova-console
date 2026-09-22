@@ -80,7 +80,7 @@ export function DeadLetterListPage() {
                 { total: lastSummary.totalEligible, succeeded: lastSummary.succeeded, failed: lastSummary.failed },
               )}
               {lastSummary.skipped.length > 0
-                ? ` ${t("deadLetter.summary.skipped", `${lastSummary.skipped.length} skipped: ${lastSummary.skipped.map((s) => s.reason).join(", ")}`, { reasons: lastSummary.skipped.map((s) => s.reason).join(", ") })}`
+                ? ` ${t("deadLetter.summary.skipped", `${lastSummary.skipped.length} skipped: ${lastSummary.skipped.map((s) => s.reason).join(", ")}`, { count: lastSummary.skipped.length, reasons: lastSummary.skipped.map((s) => s.reason).join(", ") })}`
                 : null}
             </p>
             <Button variant="ghost" size="sm" onClick={dismissSummary}>

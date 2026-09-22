@@ -2,7 +2,7 @@
 
 import { Button, FormActions, FormField, Input } from "@novacore/frontend-next-shadcn";
 
-import { Form } from "@/shared/forms";
+import { Form, useFormErrorText } from "@/shared/forms";
 import { useAppTranslation } from "@/shared/i18n";
 import {
   useTenantIdentityForm,
@@ -20,6 +20,7 @@ export interface TenantIdentityFormProps {
 /** The one component whose fields/API call change with `TenantPage`'s action — see useTenantIdentityForm. */
 export function TenantIdentityForm({ mode, tenant, onSuccess, onCancel }: TenantIdentityFormProps) {
   const { t } = useAppTranslation();
+  const fieldError = useFormErrorText();
   const { form, onSubmit, isSubmitting, errorMessage } = useTenantIdentityForm({ mode, tenant, onSuccess });
   const {
     register,
@@ -31,7 +32,7 @@ export function TenantIdentityForm({ mode, tenant, onSuccess, onCancel }: Tenant
       <FormField
         label={t("tenant.form.code", "Code")}
         htmlFor="code"
-        error={mode === "insert" ? errors.code?.message : undefined}
+        error={mode === "insert" ? fieldError(errors.code?.message) : undefined}
         description={
           mode === "insert"
             ? t("tenant.form.codeHint", 'Lowercase snake_case, e.g. "acme_corp". Cannot be changed after creation.')
@@ -44,16 +45,16 @@ export function TenantIdentityForm({ mode, tenant, onSuccess, onCancel }: Tenant
           <Input id="code" value={tenant?.code} disabled readOnly />
         )}
       </FormField>
-      <FormField label={t("tenant.form.name", "Name")} htmlFor="name" error={errors.name?.message}>
+      <FormField label={t("tenant.form.name", "Name")} htmlFor="name" error={fieldError(errors.name?.message)}>
         <Input id="name" invalid={!!errors.name} {...register("name")} />
       </FormField>
-      <FormField label={t("tenant.form.logoUrl", "Logo URL")} htmlFor="logoUrl" error={errors.logoUrl?.message}>
+      <FormField label={t("tenant.form.logoUrl", "Logo URL")} htmlFor="logoUrl" error={fieldError(errors.logoUrl?.message)}>
         <Input id="logoUrl" invalid={!!errors.logoUrl} {...register("logoUrl")} />
       </FormField>
       <FormField
         label={t("tenant.form.faviconUrl", "Favicon URL")}
         htmlFor="faviconUrl"
-        error={errors.faviconUrl?.message}
+        error={fieldError(errors.faviconUrl?.message)}
       >
         <Input id="faviconUrl" invalid={!!errors.faviconUrl} {...register("faviconUrl")} />
       </FormField>

@@ -1,6 +1,17 @@
-import { AppWindow, Building2, Inbox, LayoutDashboard, Package, Plus, Settings, Languages } from "lucide-react";
+import {
+  AppWindow,
+  Building2,
+  Inbox,
+  LayoutDashboard,
+  Package,
+  Plus,
+  Settings,
+  Languages,
+} from "lucide-react";
 import { Permissions } from "@novacore/frontend-foundation";
 import type { NavigationGroup } from "@novacore/frontend-next-shadcn";
+
+import type { AppTranslate } from "@/shared/i18n";
 
 export type NavigationConfig = NavigationGroup[];
 
@@ -23,89 +34,98 @@ export type NavigationConfig = NavigationGroup[];
  * `useSidebarPreferences` (`AdminShell.tsx`), so `id` here is a storage key: never rename
  * one without expecting existing users' persisted state for it to silently reset.
  */
-export const navigationConfig: NavigationConfig = [
-  {
-    id: "root",
-    items: [{ id: "dashboard", label: "Dashboard", href: "/", icon: <LayoutDashboard className="h-4 w-4" /> }],
-  },
-  {
-    id: "tenants",
-    title: "Tenants",
-    collapsible: true,
-    items: [
-      {
-        id: "tenants",
-        label: "All tenants",
-        href: "/tenants",
-        permission: Permissions.Tenant.View,
-        icon: <Building2 className="h-4 w-4" />,
-      },
-      {
-        id: "tenants-new",
-        label: "New tenant",
-        href: "/tenants/new",
-        permission: Permissions.Tenant.Manage,
-        icon: <Plus className="h-4 w-4" />,
-      },
-    ],
-  },
-  {
-    id: "subscriptions",
-    title: "Subscriptions",
-    collapsible: true,
-    // No `Subscription.*` permission key exists (no backend at all yet, see
-    // services/subscription/subscription.dev-adapter.ts) — gated on Root, same as every
-    // other ungoverned domain, rather than inventing a permission or borrowing Tenant's.
-    items: [
-      {
-        id: "subscriptions",
-        label: "Packages",
-        href: "/subscriptions",
-        permission: Permissions.Root,
-        icon: <Package className="h-4 w-4" />,
-      },
-    ],
-  },
-  {
-    id: "console",
-    title: "Console",
-    collapsible: true,
-    items: [
-      {
-        id: "localization",
-        label: "Console Language",
-        href: "/localization",
-        permission: Permissions.Root,
-        icon: <Languages className="h-4 w-4" />,
-      },
-    ],
-  },
-  {
-    id: "system",
-    title: "System",
-    collapsible: true,
-    items: [
-      {
-        id: "apps",
-        label: "Applications",
-        href: "/apps",
-        permission: Permissions.App.View,
-        icon: <AppWindow className="h-4 w-4" />,
-      },
-      {
-        id: "dead-letters",
-        label: "Dead Letters",
-        href: "/dead-letters",
-        permission: Permissions.System.MessagingView,
-        icon: <Inbox className="h-4 w-4" />,
-      },
-      {
-        id: "settings",
-        label: "Settings",
-        href: "/settings",
-        permission: Permissions.Root,
-        icon: <Settings className="h-4 w-4" />,
-      },
-    ],
-  },
-];
+export function buildNavigationConfig(t: AppTranslate): NavigationConfig {
+  return [
+    {
+      id: "root",
+      items: [
+        {
+          id: "dashboard",
+          label: t("nav.items.dashboard", "Dashboard"),
+          href: "/",
+          icon: <LayoutDashboard className="h-4 w-4" />,
+        },
+      ],
+    },
+    {
+      id: "tenants",
+      title: t("nav.groups.tenants", "Tenants"),
+      collapsible: true,
+      items: [
+        {
+          id: "tenants",
+          label: t("nav.items.allTenants", "All tenants"),
+          href: "/tenants",
+          permission: Permissions.Tenant.View,
+          icon: <Building2 className="h-4 w-4" />,
+        },
+        {
+          id: "tenants-new",
+          label: t("nav.items.newTenant", "New tenant"),
+          href: "/tenants/new",
+          permission: Permissions.Tenant.Manage,
+          icon: <Plus className="h-4 w-4" />,
+        },
+      ],
+    },
+    {
+      id: "subscriptions",
+      title: t("nav.groups.subscriptions", "Subscriptions"),
+      collapsible: true,
+      // No `Subscription.*` permission key exists (no backend at all yet, see
+      // services/subscription/subscription.dev-adapter.ts) — gated on Root, same as every
+      // other ungoverned domain, rather than inventing a permission or borrowing Tenant's.
+      items: [
+        {
+          id: "subscriptions",
+          label: t("nav.items.packages", "Packages"),
+          href: "/subscriptions",
+          permission: Permissions.Root,
+          icon: <Package className="h-4 w-4" />,
+        },
+      ],
+    },
+    {
+      id: "console",
+      title: t("nav.groups.console", "Console"),
+      collapsible: true,
+      items: [
+        {
+          id: "localization",
+          label: t("nav.items.consoleLanguage", "Console Language"),
+          href: "/localization",
+          permission: Permissions.Root,
+          icon: <Languages className="h-4 w-4" />,
+        },
+      ],
+    },
+    {
+      id: "system",
+      title: t("nav.groups.system", "System"),
+      collapsible: true,
+      items: [
+        {
+          id: "apps",
+          label: t("nav.items.applications", "Applications"),
+          href: "/apps",
+          permission: Permissions.App.View,
+          icon: <AppWindow className="h-4 w-4" />,
+        },
+        {
+          id: "dead-letters",
+          label: t("nav.items.deadLetters", "Dead Letters"),
+          href: "/dead-letters",
+          permission: Permissions.System.MessagingView,
+          icon: <Inbox className="h-4 w-4" />,
+        },
+        {
+          id: "settings",
+          label: t("nav.settings", "Settings"),
+          href: "/settings",
+          permission: Permissions.Root,
+          icon: <Settings className="h-4 w-4" />,
+        },
+      ],
+    },
+  ];
+}

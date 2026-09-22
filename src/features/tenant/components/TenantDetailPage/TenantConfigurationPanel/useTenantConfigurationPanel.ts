@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { LOCALE_METADATA, type Locale } from "@novacore/frontend-foundation";
 
-import { useAppTranslation } from "@/shared/i18n";
+import { useAppTranslation, useErrorText } from "@/shared/i18n";
 import { useUpdateTenantConfigMutation } from "@/features/tenant/api/tenant.queries";
 import type { TenantDetailDto } from "@/services/tenant";
 
@@ -35,6 +35,7 @@ function stringifyJson(value: unknown): string {
  * the active language's editor.
  */
 export function useTenantConfigurationPanel(tenant: TenantDetailDto): TenantConfigSlot[] {
+  const errorText = useErrorText();
   const { t } = useAppTranslation();
   const languages: (string | null)[] = [null, ...tenant.supportedLanguages];
   const initialText: Record<string, string> = {};
@@ -60,7 +61,7 @@ export function useTenantConfigurationPanel(tenant: TenantDetailDto): TenantConf
       label,
       text: textByKey[key] ?? "",
       parseError: parseErrorByKey[key] ?? null,
-      saveError: savingKey === key && mutation.error instanceof Error ? mutation.error.message : null,
+      saveError: savingKey === key ? errorText(mutation.error) : null,
       isSaving: savingKey === key && mutation.isPending,
       onChangeText: (text: string) => setTextByKey((prev) => ({ ...prev, [key]: text })),
       onSave: () => {

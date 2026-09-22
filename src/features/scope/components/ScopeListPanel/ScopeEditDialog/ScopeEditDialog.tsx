@@ -11,7 +11,7 @@ import {
   Input,
 } from "@novacore/frontend-next-shadcn";
 
-import { Form } from "@/shared/forms";
+import { Form, useFormErrorText } from "@/shared/forms";
 import { useAppTranslation } from "@/shared/i18n";
 import { useScopeEditDialog } from "@/features/scope/components/ScopeListPanel/ScopeEditDialog/useScopeEditDialog";
 import type { ScopeRecord } from "@/services/scope";
@@ -24,6 +24,7 @@ export interface ScopeEditDialogProps {
 /** Mounted only while a scope is being edited — key={scope.id} gives each open a fresh form, same as TenantEditDialog. */
 export function ScopeEditDialog({ scope, onClose }: ScopeEditDialogProps) {
   const { t } = useAppTranslation();
+  const fieldError = useFormErrorText();
   const { form, onSubmit, isSubmitting } = useScopeEditDialog(scope, onClose);
   const {
     register,
@@ -43,14 +44,14 @@ export function ScopeEditDialog({ scope, onClose }: ScopeEditDialogProps) {
           <FormField
             label={t("scope.form.name", "Name")}
             htmlFor="name"
-            error={errors.name?.message}
+            error={fieldError(errors.name?.message)}
           >
             <Input id="name" invalid={!!errors.name} {...register("name")} />
           </FormField>
           <FormField
             label={t("scope.form.description", "Description")}
             htmlFor="description"
-            error={errors.description?.message}
+            error={fieldError(errors.description?.message)}
           >
             <Input id="description" invalid={!!errors.description} {...register("description")} />
           </FormField>

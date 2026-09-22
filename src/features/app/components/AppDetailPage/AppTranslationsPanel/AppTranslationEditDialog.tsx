@@ -13,7 +13,7 @@ import {
   Textarea,
 } from "@novacore/frontend-next-shadcn";
 
-import { Form, useAppForm } from "@/shared/forms";
+import { Form, useAppForm, useFormErrorText } from "@/shared/forms";
 import { useAppTranslation } from "@/shared/i18n";
 import { appTranslationSchema, type AppTranslationFormValues } from "@/features/app/app.schema";
 import type { AppTranslationRow } from "@/features/app/components/AppDetailPage/AppTranslationsPanel/useAppTranslationsPanel";
@@ -28,6 +28,7 @@ export interface AppTranslationEditDialogProps {
 
 export function AppTranslationEditDialog({ row, isSaving, saveError, onClose, onSave }: AppTranslationEditDialogProps) {
   const { t } = useAppTranslation();
+  const fieldError = useFormErrorText();
   const form = useAppForm(appTranslationSchema, {
     defaultValues: { displayName: row.displayName ?? "", description: row.description ?? "" },
   });
@@ -47,14 +48,14 @@ export function AppTranslationEditDialog({ row, isSaving, saveError, onClose, on
           <FormField
             label={t("app.translations.displayName", "Display name")}
             htmlFor="displayName"
-            error={errors.displayName?.message}
+            error={fieldError(errors.displayName?.message)}
           >
             <Input id="displayName" invalid={!!errors.displayName} {...register("displayName")} />
           </FormField>
           <FormField
             label={t("app.translations.description", "Description")}
             htmlFor="description"
-            error={errors.description?.message}
+            error={fieldError(errors.description?.message)}
           >
             <Textarea id="description" {...register("description")} />
           </FormField>

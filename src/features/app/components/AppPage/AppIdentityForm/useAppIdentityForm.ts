@@ -6,6 +6,7 @@ import { useAppForm } from "@/shared/forms";
 import { useCreateAppMutation, useUpdateAppMutation } from "@/features/app/api/app.queries";
 import { createAppSchema, type CreateAppFormValues } from "@/features/app/app.schema";
 import type { AppDetailDto } from "@/services/app";
+import { useErrorText } from "@/shared/i18n";
 
 export type AppIdentityFormMode = "insert" | "update";
 
@@ -26,6 +27,7 @@ export interface UseAppIdentityFormArgs {
  * `App.Create` default), so the toggle only renders in update mode.
  */
 export function useAppIdentityForm({ mode, app, onSuccess }: UseAppIdentityFormArgs) {
+  const errorText = useErrorText();
   const createMutation = useCreateAppMutation();
   const updateMutation = useUpdateAppMutation(app?.id ?? "");
   const [isActive, setIsActive] = useState(app?.isActive ?? true);
@@ -59,6 +61,6 @@ export function useAppIdentityForm({ mode, app, onSuccess }: UseAppIdentityFormA
     isActive,
     setIsActive,
     isSubmitting: mutation.isPending,
-    errorMessage: mutation.error instanceof Error ? mutation.error.message : null,
+    errorMessage: errorText(mutation.error),
   };
 }

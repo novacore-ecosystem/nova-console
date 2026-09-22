@@ -1,10 +1,11 @@
 import type { CriteriaFilter, CriteriaSort } from "@novacore/frontend-foundation";
+import { useMemo } from "react";
 import { AdvancedFilter, AdvancedSort, FilterToolbar, SearchInput, Select } from "@novacore/frontend-next-shadcn";
 
 import { useAppTranslation } from "@/shared/i18n";
 import {
-  DEAD_LETTER_FILTER_FIELDS,
-  DEAD_LETTER_SORT_FIELDS,
+  buildDeadLetterFilterFields,
+  buildDeadLetterSortFields,
 } from "@/features/dead-letter/components/DeadLetterListPage/dead-letter-list.config";
 import { DEAD_LETTER_SERVICES, type DeadLetterService } from "@/services/dead-letter";
 
@@ -34,6 +35,8 @@ export function DeadLetterFilters({
   onSortsChange,
 }: DeadLetterFiltersProps) {
   const { t } = useAppTranslation();
+  const filterFields = useMemo(() => buildDeadLetterFilterFields(t), [t]);
+  const sortFields = useMemo(() => buildDeadLetterSortFields(t), [t]);
 
   return (
     <FilterToolbar
@@ -56,13 +59,13 @@ export function DeadLetterFilters({
       filters={
         <>
           <AdvancedFilter
-            fields={DEAD_LETTER_FILTER_FIELDS}
+            fields={filterFields}
             value={filters}
             onApply={onFiltersChange}
             triggerLabel={t("common.filters.advanced", "Filter")}
           />
           <AdvancedSort
-            fields={DEAD_LETTER_SORT_FIELDS}
+            fields={sortFields}
             value={sorts}
             onApply={onSortsChange}
             triggerLabel={t("common.sort.advanced", "Sort")}

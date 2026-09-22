@@ -4,6 +4,7 @@ import { useState } from "react";
 
 import { useUpsertAppTranslationMutation } from "@/features/app/api/app.queries";
 import { APP_SUPPORTED_LANGUAGES, type AppDetailDto } from "@/services/app";
+import { useErrorText } from "@/shared/i18n";
 
 export interface AppTranslationRow {
   languageCode: string;
@@ -17,6 +18,7 @@ export interface AppTranslationRow {
  * language, not just edit ones that already have a row.
  */
 export function useAppTranslationsPanel(app: AppDetailDto) {
+  const errorText = useErrorText();
   const [editingLanguage, setEditingLanguage] = useState<string | null>(null);
   const mutation = useUpsertAppTranslationMutation(app.id);
 
@@ -48,6 +50,6 @@ export function useAppTranslationsPanel(app: AppDetailDto) {
     closeEdit: () => setEditingLanguage(null),
     saveTranslation,
     isSaving: mutation.isPending,
-    saveError: mutation.error instanceof Error ? mutation.error.message : null,
+    saveError: errorText(mutation.error),
   };
 }

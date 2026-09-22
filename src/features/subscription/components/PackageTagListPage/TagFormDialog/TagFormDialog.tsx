@@ -11,7 +11,7 @@ import {
   Input,
 } from "@novacore/frontend-next-shadcn";
 
-import { Form } from "@/shared/forms";
+import { Form, useFormErrorText } from "@/shared/forms";
 import { useAppTranslation } from "@/shared/i18n";
 import { useTagFormDialog } from "@/features/subscription/components/PackageTagListPage/TagFormDialog/useTagFormDialog";
 import type { PackageTagDto } from "@/services/subscription";
@@ -24,6 +24,7 @@ export interface TagFormDialogProps {
 
 export function TagFormDialog({ tag, open, onOpenChange }: TagFormDialogProps) {
   const { t } = useAppTranslation();
+  const fieldError = useFormErrorText();
   const onClose = () => onOpenChange(false);
   const { form, onSubmit, isSubmitting, errorMessage } = useTagFormDialog(tag, onClose);
   const {
@@ -40,7 +41,7 @@ export function TagFormDialog({ tag, open, onOpenChange }: TagFormDialogProps) {
           </DialogTitle>
         </DialogHeader>
         <Form form={form} onSubmit={onSubmit} className="grid gap-4">
-          <FormField label={t("subscription.form.name", "Name")} htmlFor="name" error={errors.name?.message}>
+          <FormField label={t("subscription.form.name", "Name")} htmlFor="name" error={fieldError(errors.name?.message)}>
             <Input id="name" invalid={!!errors.name} {...register("name")} />
           </FormField>
           {errorMessage ? (

@@ -3,7 +3,7 @@
 import { useMemo, useState } from "react";
 import type { TranslationDictionary } from "@novacore/frontend-foundation";
 
-import { flattenDictionary } from "@/shared/i18n";
+import { flattenDictionary, useErrorText } from "@/shared/i18n";
 import { useUpsertTenantTranslationMutation } from "@/features/tenant/api/tenant.queries";
 import type { TenantDetailDto } from "@/services/tenant";
 
@@ -28,6 +28,7 @@ function isDictionary(value: unknown): value is TranslationDictionary {
  * Select.
  */
 export function useTenantTranslationsPanel(tenant: TenantDetailDto) {
+  const errorText = useErrorText();
   const [language, setLanguage] = useState(tenant.supportedLanguages[0] ?? "en");
   const [search, setSearch] = useState("");
   const [editingKey, setEditingKey] = useState<string | null>(null);
@@ -65,7 +66,7 @@ export function useTenantTranslationsPanel(tenant: TenantDetailDto) {
     closeEdit: () => setEditingKey(null),
     saveTranslation,
     isSaving: upsertMutation.isPending,
-    saveError: upsertMutation.error instanceof Error ? upsertMutation.error.message : null,
+    saveError: errorText(upsertMutation.error),
     isJsonDialogOpen,
     openJsonDialog: () => setJsonDialogOpen(true),
     setJsonDialogOpen,

@@ -4,8 +4,10 @@ import { useState } from "react";
 
 import { useDeleteTagMutation, useTagsQuery } from "@/features/subscription/api/subscription.queries";
 import type { PackageTagDto } from "@/services/subscription";
+import { useErrorText } from "@/shared/i18n";
 
 export function usePackageTagListPage() {
+  const errorText = useErrorText();
   const tagsQuery = useTagsQuery();
   const deleteMutation = useDeleteTagMutation();
 
@@ -36,6 +38,6 @@ export function usePackageTagListPage() {
     closeDelete: () => setDeletingTag(null),
     confirmDelete,
     isDeleting: deleteMutation.isPending,
-    deleteError: deleteMutation.error instanceof Error ? deleteMutation.error.message : null,
+    deleteError: errorText(deleteMutation.error),
   };
 }
