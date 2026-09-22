@@ -5,6 +5,7 @@ import { HttpError, translateError } from "@novacore/frontend-foundation";
 
 import { useAppForm } from "@/shared/forms";
 import { useLocale } from "@/shared/i18n";
+import { useSessionStore } from "@/shared/stores/session.store";
 import { useLoginMutation } from "@/features/auth/api/auth.queries";
 import { loginSchema, type LoginFormValues } from "@/features/auth/auth.schema";
 
@@ -13,6 +14,7 @@ export function useLoginPage() {
   const { locale } = useLocale();
   const form = useAppForm(loginSchema, { defaultValues: { email: "", password: "" } });
   const loginMutation = useLoginMutation();
+  const signOutReason = useSessionStore((state) => state.signOutReason);
 
   const onSubmit = async (values: LoginFormValues) => {
     try {
@@ -37,5 +39,6 @@ export function useLoginPage() {
     onSubmit,
     isSubmitting: loginMutation.isPending,
     errorMessage,
+    signOutReason,
   };
 }

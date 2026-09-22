@@ -12,6 +12,16 @@ export function serverApiOrigin(): string {
   return process.env.NODE_ENV === "production" ? "" : DEV_GATEWAY_ORIGIN;
 }
 
+/**
+ * SignalR hubs are WebSocket endpoints, which a Next.js server cannot proxy, so the browser connects
+ * to the gateway directly — the one place a backend origin is browser-visible. Set the
+ * `NEXT_PUBLIC_*_HUB_URL` per environment (inlined at build time); the fallback only serves local dev.
+ */
+function hubUrl(configured: string | undefined, path: string): string {
+  if (configured) return configured;
+  return process.env.NODE_ENV === "production" ? "" : `${DEV_GATEWAY_ORIGIN}${path}`;
+}
+
 export const env = {
   /** Browser: the same-origin `/api` proxy. Server: the gateway directly (server-to-server, no self-hop). */
   apiBaseUrl: typeof window === "undefined" ? `${serverApiOrigin()}/api` : "/api",
@@ -30,4 +40,13 @@ export const env = {
    * the header entirely, matching pre-App-feature behavior.
    */
   appCode: process.env.NEXT_PUBLIC_APP_CODE || null,
+  /**
+   * Notification service `GlobalHub` SignalR endpoint, via the gateway's `/ws/v1/notification/`
+   * route (which strips that prefix and forwards `/hubs/global`). Auth rides the same `AccessToken`
+   * cookie as REST (`withCredentials`), so this origin must be able to receive that cookie.
+   */
+  notificationHubUrl: hubUrl(
+    process.env.NEXT_PUBLIC_NOTIFICATION_HUB_URL,
+    "/ws/v1/notification/hubs/global",
+  ),
 } as const;

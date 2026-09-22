@@ -243,3 +243,12 @@ affect the ecosystem's architecture, not routine implementation choices.
   it removes the ambiguity about when to use it.
 - **Divergence:** Stricter than AdminPortal's current (inconsistent) practice. See
   rules/hooks.md.
+
+### Realtime notifications, i18n dictionaries, two-theme switch, read-only Profile (2026-09-22)
+
+- **One SignalR connection, owned outside React.** `shared/lib/realtime` holds a singleton `notificationHub` (wraps foundation's `RealtimeClient`) so no component can open a second socket; React only starts/stops it from `AdminShell` keyed on the user id. The browser connects to the gateway directly (`NEXT_PUBLIC_NOTIFICATION_HUB_URL`) because a Next route handler cannot proxy WebSockets — same exception nova-wcm documents. Reconnect = SignalR's own retries, then refresh-token + reconnect with backoff; every outage ends in a refetch (pushes sent while offline are lost by design).
+- **Notification list is lazy, the badge is not.** The list query only runs while the panel is open; the badge has its own unread-count endpoint (added to the Notification service together with `Id`/`CreatedAt` on the push DTO and a `Clients.User` push, without which Root never received pushes and pushes could not be deduped).
+- **Dictionaries are typed per locale** (`shared/i18n/locales`), validation messages are keys, errors go through `useErrorText`. The inline English fallback in `t()` remains only as a safety net.
+- **Two themes, one setter.** `useThemeMode` + a pre-paint script; "system" is only used to pick the initial value for a first-time visitor.
+- **Profile is read-only plus change-password.** No self-service profile endpoint exists and the Auth `Account` has no name/avatar, so editing would be invented behavior. Changing the password ends the session (the backend revokes everything and clears cookies), so the client signs out instead of trying to refresh.
+- **Bootstrap intentionally not implemented** for the Root console: the backend has no Root bootstrap contract (`GET /bootstrap` returns 400 for the Root client) and `getCurrentUser()` is still a stub — decide the backend contract first.

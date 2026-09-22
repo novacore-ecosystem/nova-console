@@ -1,8 +1,8 @@
 "use client";
 
 import { useRouter, usePathname } from "next/navigation";
-import { useState, type ReactNode } from "react";
-import { HelpCircle, Search, Settings as SettingsIcon, Sparkles } from "lucide-react";
+import { useMemo, useState, type ReactNode } from "react";
+import { HelpCircle, Moon, Search, Settings as SettingsIcon, Sparkles, Sun, User as UserIcon } from "lucide-react";
 import {
   AboutDialog,
   AdminLayout,
@@ -11,8 +11,8 @@ import {
   AdminHeader,
   CommandPalette,
   LocaleSwitcher,
-  NotificationBell,
   UserProfile,
+  type UserProfileMenuItem,
   useAdminLayout,
   useCommandPalette,
 } from "@novacore/frontend-next-shadcn";
@@ -20,16 +20,13 @@ import {
 import type { Locale } from "@novacore/frontend-foundation";
 
 import packageJson from "../../../package.json";
-import { navigationConfig } from "@/shared/layout/navigation";
+import { buildNavigationConfig } from "@/shared/layout/navigation";
 import { useSidebarPreferences } from "@/shared/layout/useSidebarPreferences";
 import { useSessionStore } from "@/shared/stores/session.store";
 import { useLogoutMutation } from "@/features/auth";
-import {
-  useMarkAllNotificationsAsReadMutation,
-  useMarkNotificationAsReadMutation,
-  useNotificationsQuery,
-} from "@/features/notification";
+import { NotificationCenter, useNotificationRealtime } from "@/features/notification";
 import { useAppTranslation, useLocale } from "@/shared/i18n";
+import { useThemeMode } from "@/shared/theme";
 
 function ShellLogo() {
   const { t } = useAppTranslation();
@@ -54,6 +51,7 @@ function ShellLogo() {
 function ShellSidebar({
   activeHref,
   permissions,
+  userMenuItems,
   onLogout,
   logoutLoading,
   userName,
@@ -64,6 +62,7 @@ function ShellSidebar({
 }: {
   activeHref: string;
   permissions: string[];
+  userMenuItems: UserProfileMenuItem[];
   onLogout: () => void;
   logoutLoading: boolean;
   userName: string;
@@ -73,8 +72,8 @@ function ShellSidebar({
   onGroupOpenChange: (groupId: string, open: boolean) => void;
 }) {
   const { sidebarCollapsed } = useAdminLayout();
-  const router = useRouter();
   const { t } = useAppTranslation();
+  const navigationConfig = useMemo(() => buildNavigationConfig(t), [t]);
 
   return (
     <AdminSidebar
@@ -89,47 +88,13 @@ function ShellSidebar({
         <UserProfile
           variant={sidebarCollapsed ? "compact" : "full"}
           user={{ name: userName, role: userRole, email: userEmail }}
-          items={[
-            {
-              key: "settings",
-              label: t("nav.settings", "Settings"),
-              icon: <SettingsIcon className="size-4" />,
-              onSelect: () => router.push("/settings"),
-            },
-          ]}
+          items={userMenuItems}
           onLogout={onLogout}
           logoutLabel={t("auth.logout", "Log out")}
           loading={logoutLoading}
           align="start"
         />
       }
-    />
-  );
-}
-
-/**
- * Backed by `services/notification`'s dev adapter (no Notification backend exists yet — see that
- * adapter's doc comment). `onSelect` marks a row read on open rather than navigating anywhere: this
- * module has no built-in detail view (per its own docs, a real backend's detail shape varies too
- * much to guess at), and nova-console has nothing of its own to route a notification to yet.
- */
-function ShellNotifications() {
-  const { data, isLoading, isError, refetch } = useNotificationsQuery();
-  const markAsReadMutation = useMarkNotificationAsReadMutation();
-  const markAllAsReadMutation = useMarkAllNotificationsAsReadMutation();
-
-  return (
-    <NotificationBell
-      items={data?.items ?? []}
-      unreadCount={data?.unreadCount ?? 0}
-      loading={isLoading}
-      error={isError ? "Could not load notifications." : null}
-      onRetry={() => refetch()}
-      onSelect={(notification) => {
-        if (notification.status === "unread") markAsReadMutation.mutate(notification.id);
-      }}
-      onMarkAsRead={(notification) => markAsReadMutation.mutate(notification.id)}
-      onMarkAllAsRead={() => markAllAsReadMutation.mutate()}
     />
   );
 }
@@ -173,9 +138,34 @@ export function AdminShell({ children }: { children: ReactNode }) {
   const user = useSessionStore((state) => state.user);
   const ownedPermissions = useSessionStore((state) => state.user?.permissions ?? []);
   const logoutMutation = useLogoutMutation();
+  const { theme, toggleTheme } = useThemeMode();
   const commandPalette = useCommandPalette();
+  const navigationConfig = useMemo(() => buildNavigationConfig(t), [t]);
   const sidebarPreferences = useSidebarPreferences();
   const [aboutOpen, setAboutOpen] = useState(false);
+
+  useNotificationRealtime(user?.id);
+
+  const userMenuItems: UserProfileMenuItem[] = [
+    {
+      key: "profile",
+      label: t("userMenu.profile", "Profile"),
+      icon: <UserIcon className="size-4" />,
+      onSelect: () => router.push("/profile"),
+    },
+    {
+      key: "settings",
+      label: t("nav.settings", "Settings"),
+      icon: <SettingsIcon className="size-4" />,
+      onSelect: () => router.push("/settings"),
+    },
+    {
+      key: "theme",
+      label: theme === "dark" ? t("userMenu.lightTheme", "Switch to light theme") : t("userMenu.darkTheme", "Switch to dark theme"),
+      icon: theme === "dark" ? <Sun className="size-4" /> : <Moon className="size-4" />,
+      onSelect: toggleTheme,
+    },
+  ];
 
   const userName = user?.name ?? "";
   const userRole = user?.roles[0] ? user.roles[0][0]?.toUpperCase() + user.roles[0].slice(1) : undefined;
@@ -184,6 +174,7 @@ export function AdminShell({ children }: { children: ReactNode }) {
     <ShellSidebar
       activeHref={pathname}
       permissions={ownedPermissions}
+      userMenuItems={userMenuItems}
       onLogout={() => logoutMutation.mutate()}
       logoutLoading={logoutMutation.isPending}
       userName={userName}
@@ -196,13 +187,14 @@ export function AdminShell({ children }: { children: ReactNode }) {
 
   const header = (
     <AdminHeader
-      notifications={<ShellNotifications />}
+      notifications={user ? <NotificationCenter userId={user.id} /> : null}
       localeSwitcher={<ShellLocaleSwitcher />}
       actions={<ShellHelpButton onOpen={() => setAboutOpen(true)} />}
       userMenu={
         <UserProfile
           variant="compact"
           user={{ name: userName, role: userRole, email: user?.email }}
+          items={userMenuItems}
           onLogout={() => logoutMutation.mutate()}
           logoutLabel={t("auth.logout", "Log out")}
           loading={logoutMutation.isPending}

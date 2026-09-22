@@ -1,10 +1,11 @@
 "use client";
 
+import { useCallback } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import type { InitialAuthState } from "@novacore/frontend-next-shadcn";
 
 import { authService } from "@/features/auth/api/auth.service";
-import { useSessionStore } from "@/shared/stores/session.store";
+import { useSessionStore, type SignOutReason } from "@/shared/stores/session.store";
 import type { LoginFormValues } from "@/features/auth/auth.schema";
 
 export const sessionKeys = {
@@ -47,15 +48,30 @@ export function useLoginMutation() {
   });
 }
 
-export function useLogoutMutation() {
+/**
+ * Ends the local session: drops every cached query (all of it is user-scoped server data, so a
+ * different account signing in next must never see it), marks the session unauthenticated, and lets
+ * the authenticated shell unmount — which also stops the realtime connection.
+ */
+export function useEndSession() {
   const queryClient = useQueryClient();
   const setUnauthenticated = useSessionStore((state) => state.setUnauthenticated);
 
+  return useCallback(
+    (reason?: SignOutReason) => {
+      queryClient.clear();
+      queryClient.setQueryData(sessionKeys.bootstrap(), null);
+      setUnauthenticated(reason);
+    },
+    [queryClient, setUnauthenticated],
+  );
+}
+
+export function useLogoutMutation() {
+  const endSession = useEndSession();
+
   return useMutation({
     mutationFn: () => authService.logout(),
-    onSuccess: () => {
-      setUnauthenticated();
-      queryClient.setQueryData(sessionKeys.bootstrap(), null);
-    },
+    onSuccess: () => endSession(),
   });
 }

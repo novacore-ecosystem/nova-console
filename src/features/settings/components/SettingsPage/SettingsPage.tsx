@@ -4,7 +4,6 @@ import Link from "next/link";
 import {
   AdminBreadcrumb,
   Button,
-  FormActions,
   FormField,
   FormSection,
   PageContainer,
@@ -14,20 +13,19 @@ import {
   TabsContent,
   TabsList,
   TabsTrigger,
-  type ThemeMode,
 } from "@novacore/frontend-next-shadcn";
 
 import { useAppTranslation } from "@/shared/i18n";
+import type { ThemeChoice } from "@/shared/theme";
 import { useSettingsPage } from "@/features/settings/components/SettingsPage/useSettingsPage";
 
 export function SettingsPage() {
   const { t } = useAppTranslation();
-  const { mode, setMode, isDirty, save, cancel } = useSettingsPage();
+  const { theme, setTheme } = useSettingsPage();
 
-  const modeOptions: { value: ThemeMode; label: string }[] = [
+  const modeOptions: { value: ThemeChoice; label: string }[] = [
     { value: "light", label: t("settings.appearance.modeLight", "Light") },
     { value: "dark", label: t("settings.appearance.modeDark", "Dark") },
-    { value: "system", label: t("settings.appearance.modeSystem", "Match system") },
   ];
 
   return (
@@ -53,19 +51,11 @@ export function SettingsPage() {
           >
             <FormField label={t("settings.appearance.modeLabel", "Mode")} htmlFor="settings-appearance-mode">
               <Select
-                value={mode}
-                onValueChange={(value) => setMode(value as ThemeMode)}
+                value={theme}
+                onValueChange={(value) => setTheme(value as ThemeChoice)}
                 options={modeOptions}
               />
             </FormField>
-            <FormActions>
-              <Button variant="outline" onClick={cancel} disabled={!isDirty}>
-                {t("common.actions.cancel", "Cancel")}
-              </Button>
-              <Button onClick={save} disabled={!isDirty}>
-                {t("common.actions.save", "Save")}
-              </Button>
-            </FormActions>
           </FormSection>
         </TabsContent>
 

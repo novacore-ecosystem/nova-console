@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import "@novacore/frontend-next-shadcn/styles.css";
 import "@/app/globals.css";
 import { Providers } from "@/app/providers";
+import { THEME_INIT_SCRIPT } from "@/shared/theme";
 
 export const metadata: Metadata = {
   title: "Nova Console",
@@ -12,6 +13,9 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
+      </head>
       <body>
         <Providers>{children}</Providers>
       </body>

@@ -11,13 +11,14 @@ import {
   PasswordInput,
 } from "@novacore/frontend-next-shadcn";
 
-import { Form } from "@/shared/forms";
+import { Form, useFormErrorText } from "@/shared/forms";
 import { useAppTranslation } from "@/shared/i18n";
 import { useLoginPage } from "@/features/auth/components/LoginPage/useLoginPage";
 
 export function LoginPage() {
   const { t } = useAppTranslation();
-  const { form, onSubmit, isSubmitting, errorMessage } = useLoginPage();
+  const fieldError = useFormErrorText();
+  const { form, onSubmit, isSubmitting, errorMessage, signOutReason } = useLoginPage();
   const {
     register,
     formState: { errors },
@@ -41,7 +42,7 @@ export function LoginPage() {
             <FormField
               label={t("auth.login.email", "Email")}
               htmlFor="email"
-              error={errors.email?.message}
+              error={fieldError(errors.email?.message)}
             >
               <Input
                 id="email"
@@ -54,7 +55,7 @@ export function LoginPage() {
             <FormField
               label={t("auth.login.password", "Password")}
               htmlFor="password"
-              error={errors.password?.message}
+              error={fieldError(errors.password?.message)}
             >
               <PasswordInput
                 id="password"
@@ -63,6 +64,14 @@ export function LoginPage() {
                 {...register("password")}
               />
             </FormField>
+            {signOutReason === "passwordChanged" ? (
+              <p role="status" className="text-sm text-muted-foreground">
+                {t(
+                  "auth.login.passwordChanged",
+                  "Your password was changed. Please sign in again.",
+                )}
+              </p>
+            ) : null}
             {errorMessage ? (
               <p role="alert" className="text-sm text-destructive">
                 {errorMessage}
