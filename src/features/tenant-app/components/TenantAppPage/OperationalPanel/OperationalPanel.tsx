@@ -2,17 +2,19 @@
 
 import { Button, ErrorState, FormActions, PageSection, SkeletonList, StatusBadge, Switch } from "@novacore/frontend-next-shadcn";
 
+import type { ConfigOwner } from "@/services/tenant-app";
 import { useAppTranslation } from "@/shared/i18n";
 import { useOperationalPanel } from "@/features/tenant-app/components/TenantAppPage/OperationalPanel/useOperationalPanel";
 
 export interface OperationalPanelProps {
+  owner: ConfigOwner;
   tenantAppId: string;
   onDirtyChange: (dirty: boolean) => void;
 }
 
-export function OperationalPanel({ tenantAppId, onDirtyChange }: OperationalPanelProps) {
+export function OperationalPanel({ owner, tenantAppId, onDirtyChange }: OperationalPanelProps) {
   const { t } = useAppTranslation();
-  const p = useOperationalPanel(tenantAppId, onDirtyChange);
+  const p = useOperationalPanel(owner, tenantAppId, onDirtyChange);
 
   const rows = [
     {

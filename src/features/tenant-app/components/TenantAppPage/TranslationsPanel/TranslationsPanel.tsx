@@ -3,10 +3,12 @@
 import { useState } from "react";
 import { Button, Input, PageSection, Select } from "@novacore/frontend-next-shadcn";
 
+import type { ConfigOwner } from "@/services/tenant-app";
 import { useAppTranslation } from "@/shared/i18n";
 import { JsonResourcePanel } from "@/features/tenant-app/components/TenantAppPage/JsonResourcePanel";
 
 export interface TranslationsPanelProps {
+  owner: ConfigOwner;
   tenantAppId: string;
   languages: string[];
   guard: (action: () => void) => void;
@@ -14,7 +16,7 @@ export interface TranslationsPanelProps {
 }
 
 /** One language at a time: switching asks first when edits exist, and only that language is saved */
-export function TranslationsPanel({ tenantAppId, languages, guard, onDirtyChange }: TranslationsPanelProps) {
+export function TranslationsPanel({ owner, tenantAppId, languages, guard, onDirtyChange }: TranslationsPanelProps) {
   const { t } = useAppTranslation();
   const [extra, setExtra] = useState<string[]>([]);
   const [language, setLanguage] = useState<string | null>(languages[0] ?? null);
@@ -58,6 +60,7 @@ export function TranslationsPanel({ tenantAppId, languages, guard, onDirtyChange
       {language ? (
         <JsonResourcePanel
           key={language}
+          owner={owner}
           tenantAppId={tenantAppId}
           language={language}
           part="dictionary"

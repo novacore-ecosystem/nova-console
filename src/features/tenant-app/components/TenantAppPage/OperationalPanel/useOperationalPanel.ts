@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import { useMutation, useQuery } from "@tanstack/react-query";
 
-import { getTenantApp, patchRegistration, resetRegistration, type RegistrationSettings } from "@/services/tenant-app";
+import { getConfigOwner, patchRegistration, resetRegistration, type ConfigOwner, type RegistrationSettings } from "@/services/tenant-app";
 import { useErrorText } from "@/shared/i18n";
 
 interface Form {
@@ -27,11 +27,11 @@ function read(settingsJson: string): { form: Form; isSet: boolean } {
 }
 
 /** Registration group: read fresh on mount, saved on its own, reset removes the override */
-export function useOperationalPanel(tenantAppId: string, onDirtyChange: (dirty: boolean) => void) {
+export function useOperationalPanel(owner: ConfigOwner, tenantAppId: string, onDirtyChange: (dirty: boolean) => void) {
   const errorText = useErrorText();
   const query = useQuery({
-    queryKey: ["tenant-app", tenantAppId],
-    queryFn: () => getTenantApp(tenantAppId),
+    queryKey: ["config-owner", owner, tenantAppId],
+    queryFn: () => getConfigOwner(owner, tenantAppId),
     gcTime: 0,
     staleTime: 0,
   });
@@ -52,7 +52,7 @@ export function useOperationalPanel(tenantAppId: string, onDirtyChange: (dirty: 
 
   const save = useMutation({
     mutationFn: () =>
-      patchRegistration(tenantAppId, {
+      patchRegistration(owner, tenantAppId, {
         requireApproval: form.requireApproval,
         fields: {
           displayName: { required: form.displayNameRequired },
@@ -62,7 +62,7 @@ export function useOperationalPanel(tenantAppId: string, onDirtyChange: (dirty: 
     onSuccess: () => query.refetch(),
   });
   const reset = useMutation({
-    mutationFn: () => resetRegistration(tenantAppId),
+    mutationFn: () => resetRegistration(owner, tenantAppId),
     onSuccess: () => query.refetch(),
   });
 

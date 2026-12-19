@@ -2,10 +2,12 @@
 
 import { Button, ErrorState, FormActions, SkeletonList, Textarea } from "@novacore/frontend-next-shadcn";
 
+import type { ConfigOwner } from "@/services/tenant-app";
 import { useAppTranslation } from "@/shared/i18n";
 import { useJsonResource, type ResourcePart } from "@/features/tenant-app/components/TenantAppPage/useJsonResource";
 
 export interface JsonResourcePanelProps {
+  owner: ConfigOwner;
   tenantAppId: string;
   language: string;
   part: ResourcePart;
@@ -13,9 +15,9 @@ export interface JsonResourcePanelProps {
 }
 
 /** Edits one JSON part; the parent re-keys it per language so state never leaks between languages */
-export function JsonResourcePanel({ tenantAppId, language, part, onDirtyChange }: JsonResourcePanelProps) {
+export function JsonResourcePanel({ owner, tenantAppId, language, part, onDirtyChange }: JsonResourcePanelProps) {
   const { t } = useAppTranslation();
-  const r = useJsonResource(tenantAppId, language, part, onDirtyChange);
+  const r = useJsonResource(owner, tenantAppId, language, part, onDirtyChange);
 
   if (r.isLoading) return <SkeletonList rows={4} />;
   if (r.isError) return <ErrorState description={t("tenantApp.loadError", "Failed to load.")} onRetry={() => r.refetch()} />;

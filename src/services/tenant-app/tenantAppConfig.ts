@@ -1,25 +1,38 @@
 import type { ApiResponse } from "@novacore/frontend-foundation";
 
 import { httpClient, unwrapApiResponse } from "@/shared/lib/api/client";
-import type { RegistrationSettings, ResourceDto, TenantAppDetailDto } from "@/services/tenant-app/types";
+import type { ConfigOwnerDto, RegistrationSettings, ResourceDto, TenantAppDetailDto } from "@/services/tenant-app/types";
 
-const base = (id: string) => `/tenancy/admin/tenant-apps/${id}`;
+/** Levels that hold config: an app, or the grant of an app to a tenant */
+export type ConfigOwner = "apps" | "tenant-apps";
+
+const base = (owner: ConfigOwner, id: string) => `/tenancy/admin/${owner}/${id}`;
 
 /** `GET /tenancy/admin/tenant-apps/{id}`, `tenant:view`. */
 export async function getTenantApp(id: string): Promise<TenantAppDetailDto> {
-  const response = await httpClient.get<ApiResponse<TenantAppDetailDto>>(base(id));
+  const response = await httpClient.get<ApiResponse<TenantAppDetailDto>>(base("tenant-apps", id));
+  return unwrapApiResponse(response);
+}
+
+/** `GET /tenancy/admin/{owner}/{id}`; both levels carry `settingsJson` and `languages`. */
+export async function getConfigOwner(owner: ConfigOwner, id: string): Promise<ConfigOwnerDto> {
+  const response = await httpClient.get<ApiResponse<ConfigOwnerDto>>(base(owner, id));
   return unwrapApiResponse(response);
 }
 
 /** `PATCH .../settings/registration`, `tenant:manage`. A null or missing property keeps the stored value. */
-export async function patchRegistration(id: string, patch: RegistrationSettings): Promise<void> {
-  const response = await httpClient.patch<ApiResponse<unknown>>(`${base(id)}/settings/registration`, patch);
+export async function patchRegistration(
+  owner: ConfigOwner,
+  id: string, patch: RegistrationSettings): Promise<void> {
+  const response = await httpClient.patch<ApiResponse<unknown>>(`${base(owner, id)}/settings/registration`, patch);
   unwrapApiResponse(response);
 }
 
 /** `DELETE .../settings/registration`, `tenant:manage`. The level above decides again. */
-export async function resetRegistration(id: string): Promise<void> {
-  const response = await httpClient.delete<ApiResponse<unknown>>(`${base(id)}/settings/registration`);
+export async function resetRegistration(
+  owner: ConfigOwner,
+  id: string): Promise<void> {
+  const response = await httpClient.delete<ApiResponse<unknown>>(`${base(owner, id)}/settings/registration`);
   unwrapApiResponse(response);
 }
 
@@ -30,8 +43,10 @@ export const BASE_LANGUAGE = "base";
  * `GET .../resources`, `tenant:view`. The language travels in `Accept-Language`; the server
  * answers with the language it used, which is the default one when this one is not supported.
  */
-export async function getResource(id: string, language: string): Promise<ResourceDto> {
-  const response = await httpClient.get<ApiResponse<ResourceDto>>(`${base(id)}/resources`, {
+export async function getResource(
+  owner: ConfigOwner,
+  id: string, language: string): Promise<ResourceDto> {
+  const response = await httpClient.get<ApiResponse<ResourceDto>>(`${base(owner, id)}/resources`, {
     headers: { "Accept-Language": language },
   });
   return unwrapApiResponse(response);
@@ -39,22 +54,27 @@ export async function getResource(id: string, language: string): Promise<Resourc
 
 /** `PATCH .../resources/{language}`, `tenant:manage`. `base` targets the shared content; objects merge, a null removes its key. */
 export async function mergeResource(
+  owner: ConfigOwner,
   id: string,
   language: string,
   patch: { configuration?: object; dictionary?: object },
 ): Promise<void> {
-  const response = await httpClient.patch<ApiResponse<unknown>>(`${base(id)}/resources/${language}`, patch);
+  const response = await httpClient.patch<ApiResponse<unknown>>(`${base(owner, id)}/resources/${language}`, patch);
   unwrapApiResponse(response);
 }
 
 /** `PATCH .../settings/language`, `tenant:manage`. A missing property keeps the stored value. */
-export async function patchLanguage(id: string, patch: { defaultLanguage?: string | null }): Promise<void> {
-  const response = await httpClient.patch<ApiResponse<unknown>>(`${base(id)}/settings/language`, patch);
+export async function patchLanguage(
+  owner: ConfigOwner,
+  id: string, patch: { defaultLanguage?: string | null }): Promise<void> {
+  const response = await httpClient.patch<ApiResponse<unknown>>(`${base(owner, id)}/settings/language`, patch);
   unwrapApiResponse(response);
 }
 
 /** `DELETE .../settings/language`, `tenant:manage`. The app decides again. */
-export async function resetLanguage(id: string): Promise<void> {
-  const response = await httpClient.delete<ApiResponse<unknown>>(`${base(id)}/settings/language`);
+export async function resetLanguage(
+  owner: ConfigOwner,
+  id: string): Promise<void> {
+  const response = await httpClient.delete<ApiResponse<unknown>>(`${base(owner, id)}/settings/language`);
   unwrapApiResponse(response);
 }

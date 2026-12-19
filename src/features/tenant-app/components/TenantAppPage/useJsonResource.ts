@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { useMutation, useQuery } from "@tanstack/react-query";
 
-import { BASE_LANGUAGE, getResource, mergeResource, type ResourceDto } from "@/services/tenant-app";
+import { BASE_LANGUAGE, getResource, mergeResource, type ConfigOwner, type ResourceDto } from "@/services/tenant-app";
 import { buildMergePatch } from "@/shared/lib/json/merge-patch";
 import { useErrorText } from "@/shared/i18n";
 
@@ -27,6 +27,7 @@ function storedJson(data: ResourceDto, language: string, part: ResourcePart): st
  * change and saves only the keys that differ from what was read.
  */
 export function useJsonResource(
+  owner: ConfigOwner,
   tenantAppId: string,
   language: string,
   part: ResourcePart,
@@ -34,8 +35,8 @@ export function useJsonResource(
 ) {
   const errorText = useErrorText();
   const query = useQuery({
-    queryKey: ["tenant-app-resource", tenantAppId, language, part],
-    queryFn: () => getResource(tenantAppId, language === BASE_LANGUAGE ? "en" : language),
+    queryKey: ["config-resource", owner, tenantAppId, language, part],
+    queryFn: () => getResource(owner, tenantAppId, language === BASE_LANGUAGE ? "en" : language),
     gcTime: 0,
     staleTime: 0,
   });
@@ -66,7 +67,7 @@ export function useJsonResource(
   }, [isDirty, onDirtyChange]);
 
   const save = useMutation({
-    mutationFn: () => mergeResource(tenantAppId, language, { [part]: patch ?? {} }),
+    mutationFn: () => mergeResource(owner, tenantAppId, language, { [part]: patch ?? {} }),
     onSuccess: () => query.refetch(),
   });
 

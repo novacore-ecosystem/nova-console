@@ -2,6 +2,7 @@
 
 import { Button, ErrorState, FormActions, PageSection, Select, SkeletonList, StatusBadge } from "@novacore/frontend-next-shadcn";
 
+import type { ConfigOwner } from "@/services/tenant-app";
 import { useAppTranslation } from "@/shared/i18n";
 import { useLanguagePanel } from "@/features/tenant-app/components/TenantAppPage/LanguagePanel/useLanguagePanel";
 
@@ -11,13 +12,14 @@ const OPTIONS = [
 ];
 
 export interface LanguagePanelProps {
+  owner: ConfigOwner;
   tenantAppId: string;
   onDirtyChange: (dirty: boolean) => void;
 }
 
-export function LanguagePanel({ tenantAppId, onDirtyChange }: LanguagePanelProps) {
+export function LanguagePanel({ owner, tenantAppId, onDirtyChange }: LanguagePanelProps) {
   const { t } = useAppTranslation();
-  const p = useLanguagePanel(tenantAppId, onDirtyChange);
+  const p = useLanguagePanel(owner, tenantAppId, onDirtyChange);
 
   return (
     <PageSection

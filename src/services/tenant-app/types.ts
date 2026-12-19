@@ -40,3 +40,11 @@ export interface RegistrationSettings {
     phone?: { required?: boolean | null } | null;
   } | null;
 }
+
+/** What an app and a tenant app share: the operational groups and the languages that have content. */
+export interface ConfigOwnerDto {
+  id: string;
+  revision: number;
+  settingsJson: string;
+  languages: Array<string | null>;
+}

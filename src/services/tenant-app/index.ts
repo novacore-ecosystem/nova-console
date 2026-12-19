@@ -2,6 +2,8 @@ export { listTenantApps } from "@/services/tenant-app/listTenantApps";
 export { setTenantAppStatus } from "@/services/tenant-app/setTenantAppStatus";
 export {
   getTenantApp,
+  getConfigOwner,
+  type ConfigOwner,
   patchRegistration,
   resetRegistration,
   patchLanguage,
@@ -16,4 +18,5 @@ export type {
   TenantAppDetailDto,
   ResourceDto,
   RegistrationSettings,
+  ConfigOwnerDto,
 } from "@/services/tenant-app/types";

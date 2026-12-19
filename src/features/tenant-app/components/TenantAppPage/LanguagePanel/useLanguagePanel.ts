@@ -3,15 +3,15 @@
 import { useEffect, useState } from "react";
 import { useMutation, useQuery } from "@tanstack/react-query";
 
-import { getTenantApp, patchLanguage, resetLanguage } from "@/services/tenant-app";
+import { getConfigOwner, patchLanguage, resetLanguage, type ConfigOwner } from "@/services/tenant-app";
 import { useErrorText } from "@/shared/i18n";
 
 /** Language group: read fresh on mount, saved on its own, reset removes the override */
-export function useLanguagePanel(tenantAppId: string, onDirtyChange: (dirty: boolean) => void) {
+export function useLanguagePanel(owner: ConfigOwner, tenantAppId: string, onDirtyChange: (dirty: boolean) => void) {
   const errorText = useErrorText();
   const query = useQuery({
-    queryKey: ["tenant-app", tenantAppId, "language"],
-    queryFn: () => getTenantApp(tenantAppId),
+    queryKey: ["config-owner", owner, tenantAppId, "language"],
+    queryFn: () => getConfigOwner(owner, tenantAppId),
     gcTime: 0,
     staleTime: 0,
   });
@@ -33,11 +33,11 @@ export function useLanguagePanel(tenantAppId: string, onDirtyChange: (dirty: boo
   }, [isDirty, onDirtyChange]);
 
   const save = useMutation({
-    mutationFn: () => patchLanguage(tenantAppId, { defaultLanguage: value }),
+    mutationFn: () => patchLanguage(owner, tenantAppId, { defaultLanguage: value }),
     onSuccess: () => query.refetch(),
   });
   const reset = useMutation({
-    mutationFn: () => resetLanguage(tenantAppId),
+    mutationFn: () => resetLanguage(owner, tenantAppId),
     onSuccess: () => query.refetch(),
   });
 
