@@ -16,6 +16,7 @@ import {
 import { useAppTranslation } from "@/shared/i18n";
 import { useTenantAppPage } from "@/features/tenant-app/components/TenantAppPage/useTenantAppPage";
 import { OperationalPanel } from "@/features/tenant-app/components/TenantAppPage/OperationalPanel";
+import { LanguagePanel } from "@/features/tenant-app/components/TenantAppPage/LanguagePanel";
 import { JsonResourcePanel } from "@/features/tenant-app/components/TenantAppPage/JsonResourcePanel";
 import { TranslationsPanel } from "@/features/tenant-app/components/TenantAppPage/TranslationsPanel";
 
@@ -52,14 +53,15 @@ export function TenantAppPage({ tenantAppId }: { tenantAppId: string }) {
           <TabsTrigger value="translations">{t("tenantApp.tab.translations", "Translations")}</TabsTrigger>
         </TabsList>
         <TabsContent value="operational">
-          <OperationalPanel tenantAppId={tenantApp.id} onDirtyChange={guard.setDirty} />
+          <OperationalPanel tenantAppId={tenantApp.id} onDirtyChange={guard.dirtyOf("registration")} />
+          <LanguagePanel tenantAppId={tenantApp.id} onDirtyChange={guard.dirtyOf("language")} />
         </TabsContent>
         <TabsContent value="content">
           <JsonResourcePanel
             tenantAppId={tenantApp.id}
             language="base"
             part="configuration"
-            onDirtyChange={guard.setDirty}
+            onDirtyChange={guard.dirtyOf("resource")}
           />
         </TabsContent>
         <TabsContent value="translations">
@@ -67,7 +69,7 @@ export function TenantAppPage({ tenantAppId }: { tenantAppId: string }) {
             tenantAppId={tenantApp.id}
             languages={page.languages}
             guard={guard.request}
-            onDirtyChange={guard.setDirty}
+            onDirtyChange={guard.dirtyOf("resource")}
           />
         </TabsContent>
       </Tabs>
