@@ -2,7 +2,7 @@ import type { ApiResponse, PaginatedResult } from "@novacore/frontend-foundation
 
 import { httpClient, unwrapApiResponse } from "@/shared/lib/api/client";
 import { BASE_PATH } from "@/services/tenant/_base";
-import type { TenantSummaryDto } from "@/services/tenant/types";
+import type { TenantStatus, TenantSummaryDto } from "@/services/tenant/types";
 
 export interface ListTenantsParams {
   search?: string;
@@ -10,10 +10,17 @@ export interface ListTenantsParams {
   pageSize: number;
 }
 
-/** `GET /auth/tenants?search&page&pageSize` — real endpoint, `tenant:view`. Search + pagination happen server-side. */
+type TenantListItem = Omit<TenantSummaryDto, "isActive">;
+
+/** `GET /tenancy/admin/tenants?search&page&pageSize`, `tenant:view`. Search + pagination happen server-side. */
 export async function listTenants(params: ListTenantsParams): Promise<PaginatedResult<TenantSummaryDto>> {
-  const response = await httpClient.get<ApiResponse<PaginatedResult<TenantSummaryDto>>>(BASE_PATH, {
+  const response = await httpClient.get<ApiResponse<PaginatedResult<TenantListItem>>>(BASE_PATH, {
     query: { search: params.search || undefined, page: params.page, pageSize: params.pageSize },
   });
-  return unwrapApiResponse(response);
+  const result = unwrapApiResponse(response);
+  return { ...result, items: result.items.map((item) => ({ ...item, isActive: isActive(item.status) })) };
+}
+
+export function isActive(status: TenantStatus): boolean {
+  return status === "Active";
 }

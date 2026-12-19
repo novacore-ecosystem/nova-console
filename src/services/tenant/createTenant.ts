@@ -10,7 +10,7 @@ export interface CreateTenantInput {
   faviconUrl?: string | null;
 }
 
-/** `POST /auth/tenants` — real endpoint, `tenant:manage`. Code is immutable once created. */
+/** `POST /tenancy/admin/tenants`, `tenant:manage`. Code is immutable once created. */
 export async function createTenant(input: CreateTenantInput): Promise<string> {
   const response = await httpClient.post<ApiResponse<string>>(BASE_PATH, input);
   return unwrapApiResponse(response);
