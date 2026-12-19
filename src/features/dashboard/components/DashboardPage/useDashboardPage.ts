@@ -1,30 +1,31 @@
 "use client";
 
+import { useQuery } from "@tanstack/react-query";
+
 import { useTenantsQuery } from "@/features/tenant";
+import { getTenantsOverview } from "@/services/platform";
 
 const RECENT_TENANTS_COUNT = 5;
-/**
- * There's no dedicated stats/aggregate endpoint (`GET /tenants` is the only real one — see
- * docs/reference/domain-mapping.md) — counts are derived client-side from one bounded fetch
- * rather than inventing a backend aggregate. `totalCount` itself is exact; active/inactive
- * are only exact within this fetched page, which is fine for the realistic current tenant
- * volume and avoids paginating through everything just to render a dashboard tile.
- */
-const STATS_SAMPLE_SIZE = 100;
+const REFRESH_MS = 60_000;
 
 export function useDashboardPage() {
-  const tenantsQuery = useTenantsQuery({ page: 1, pageSize: STATS_SAMPLE_SIZE });
-  const tenants = tenantsQuery.data?.items ?? [];
+  const recentQuery = useTenantsQuery({ page: 1, pageSize: RECENT_TENANTS_COUNT });
+  const overviewQuery = useQuery({
+    queryKey: ["platform", "tenants-overview"],
+    queryFn: getTenantsOverview,
+    refetchInterval: REFRESH_MS,
+  });
+  const overview = overviewQuery.data;
 
   return {
-    totalTenants: tenantsQuery.data?.totalCount ?? 0,
-    activeTenants: tenants.filter((tenant) => tenant.isActive).length,
-    inactiveTenants: tenants.filter((tenant) => !tenant.isActive).length,
-    recentTenants: tenants.slice(0, RECENT_TENANTS_COUNT),
-    isLoading: tenantsQuery.isLoading,
-    isError: tenantsQuery.isError,
-    refetch: tenantsQuery.refetch,
-    statsUpdatedAt: tenantsQuery.dataUpdatedAt,
-    statsIsFetching: tenantsQuery.isFetching,
+    totalTenants: overview?.totalTenants ?? 0,
+    activeTenants: overview?.activeTenants ?? 0,
+    inactiveTenants: (overview?.suspendedTenants ?? 0) + (overview?.disabledTenants ?? 0),
+    recentTenants: recentQuery.data?.items ?? [],
+    isLoading: recentQuery.isLoading,
+    isError: recentQuery.isError,
+    refetch: recentQuery.refetch,
+    statsUpdatedAt: overviewQuery.dataUpdatedAt,
+    statsIsFetching: overviewQuery.isFetching,
   };
 }

@@ -7,6 +7,7 @@ import { useAppTranslation, useLocale } from "@/shared/i18n";
 import { useDashboardPage } from "@/features/dashboard/components/DashboardPage/useDashboardPage";
 import { RecentTenantsPanel } from "@/features/dashboard/components/DashboardPage/RecentTenantsPanel";
 import { PlatformCapacityPanel } from "@/features/dashboard/components/DashboardPage/PlatformCapacityPanel";
+import { TenantUsagePanel } from "@/features/dashboard/components/DashboardPage/TenantUsagePanel";
 
 export function DashboardPage() {
   const { t } = useAppTranslation();
@@ -59,6 +60,7 @@ export function DashboardPage() {
         </p>
       </ContentPanel>
       <PlatformCapacityPanel />
+      <TenantUsagePanel />
       <RecentTenantsPanel
         tenants={recentTenants}
         isLoading={isLoading}

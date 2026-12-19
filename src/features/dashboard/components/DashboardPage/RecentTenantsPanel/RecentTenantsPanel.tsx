@@ -1,7 +1,8 @@
 import Link from "next/link";
-import { ErrorState, PageSection, SkeletonList, StatusBadge } from "@novacore/frontend-next-shadcn";
+import { ErrorState, PageSection, SkeletonList } from "@novacore/frontend-next-shadcn";
 
 import { useAppTranslation } from "@/shared/i18n";
+import { TenantStatusBadge } from "@/features/tenant/components/TenantStatusBadge";
 import type { TenantSummaryDto } from "@/features/tenant";
 
 export interface RecentTenantsPanelProps {
@@ -38,11 +39,7 @@ export function RecentTenantsPanel({ tenants, isLoading, isError, onRetry }: Rec
                 {tenant.name}
               </Link>
               <span className="text-muted-foreground">{tenant.code}</span>
-              {tenant.isActive ? (
-                <StatusBadge label={t("tenant.status.active", "Active")} tone="success" />
-              ) : (
-                <StatusBadge label={t("tenant.status.inactive", "Inactive")} tone="neutral" />
-              )}
+              <TenantStatusBadge status={tenant.status} />
             </li>
           ))}
         </ul>

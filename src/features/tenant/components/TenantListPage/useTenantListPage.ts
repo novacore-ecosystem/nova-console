@@ -10,18 +10,12 @@ import {
   type DataTableSortState,
 } from "@novacore/frontend-next-shadcn";
 
+import { useQuery } from "@tanstack/react-query";
+
 import { useTenantsQuery } from "@/features/tenant/api/tenant.queries";
+import { getTenantsOverview } from "@/services/platform";
 
 const PAGE_SIZE = 20;
-/**
- * Stats row intentionally reads from a separate, unfiltered query rather than the current
- * search-scoped page — deriving active/inactive from `tenantsQuery`'s own (searched,
- * paginated) results would make the summary strip fluctuate with whatever the user typed,
- * which misrepresents "tenant health at a glance." Same bounded-sample approach as the
- * Dashboard (see useDashboardPage) — there's no dedicated stats endpoint to call instead.
- */
-const STATS_SAMPLE_SIZE = 100;
-
 const HIDDEN_COLUMNS_KEY = "novacore.admin.preferences.table.tenants.columns";
 
 export function useTenantListPage() {
@@ -38,7 +32,10 @@ export function useTenantListPage() {
   }, [debouncedSearch]);
 
   const tenantsQuery = useTenantsQuery({ search: debouncedSearch, page, pageSize: PAGE_SIZE });
-  const statsQuery = useTenantsQuery({ page: 1, pageSize: STATS_SAMPLE_SIZE });
+  const statsQuery = useQuery({
+    queryKey: ["platform", "tenants-overview"],
+    queryFn: getTenantsOverview,
+  });
 
   const { data, pagination } = tenantsQuery.data
     ? fromPaginatedResult(tenantsQuery.data)
@@ -64,10 +61,9 @@ export function useTenantListPage() {
     setSorts(next ? [{ field: next.columnId, direction: next.direction }] : []);
   }
 
-  const statsTenants = statsQuery.data?.items ?? [];
-  const totalTenants = statsQuery.data?.totalCount ?? 0;
-  const activeTenants = statsTenants.filter((tenant) => tenant.isActive).length;
-  const inactiveTenants = statsTenants.filter((tenant) => !tenant.isActive).length;
+  const totalTenants = statsQuery.data?.totalTenants ?? 0;
+  const activeTenants = statsQuery.data?.activeTenants ?? 0;
+  const inactiveTenants = totalTenants - activeTenants;
 
   return {
     tenants,
