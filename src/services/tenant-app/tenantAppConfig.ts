@@ -46,3 +46,15 @@ export async function mergeResource(
   const response = await httpClient.patch<ApiResponse<unknown>>(`${base(id)}/resources/${language}`, patch);
   unwrapApiResponse(response);
 }
+
+/** `PATCH .../settings/language`, `tenant:manage`. A missing property keeps the stored value. */
+export async function patchLanguage(id: string, patch: { defaultLanguage?: string | null }): Promise<void> {
+  const response = await httpClient.patch<ApiResponse<unknown>>(`${base(id)}/settings/language`, patch);
+  unwrapApiResponse(response);
+}
+
+/** `DELETE .../settings/language`, `tenant:manage`. The app decides again. */
+export async function resetLanguage(id: string): Promise<void> {
+  const response = await httpClient.delete<ApiResponse<unknown>>(`${base(id)}/settings/language`);
+  unwrapApiResponse(response);
+}

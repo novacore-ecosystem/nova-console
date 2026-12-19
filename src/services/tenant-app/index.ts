@@ -4,6 +4,8 @@ export {
   getTenantApp,
   patchRegistration,
   resetRegistration,
+  patchLanguage,
+  resetLanguage,
   getResource,
   mergeResource,
   BASE_LANGUAGE,
