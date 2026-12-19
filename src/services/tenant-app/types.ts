@@ -10,3 +10,31 @@ export interface TenantAppListItemDto {
   expiresAt: string | null;
   revision: number;
 }
+
+/** Mirrors Tenancy's `TenantAppDetailDto`; `settingsJson` holds only the operational groups. */
+export interface TenantAppDetailDto {
+  id: string;
+  tenantId: string;
+  appId: string;
+  appCode: string;
+  status: TenantAppStatus;
+  expiresAt: string | null;
+  revision: number;
+  settingsJson: string;
+  languages: Array<string | null>;
+}
+
+/** Mirrors Tenancy's `ResourceDto`: what one level stores for a language, not the merged result. */
+export interface ResourceDto {
+  language: string | null;
+  configurationJson: string;
+  dictionaryJson: string;
+}
+
+export interface RegistrationSettings {
+  requireApproval?: boolean | null;
+  fields?: {
+    displayName?: { required?: boolean | null } | null;
+    phone?: { required?: boolean | null } | null;
+  } | null;
+}
