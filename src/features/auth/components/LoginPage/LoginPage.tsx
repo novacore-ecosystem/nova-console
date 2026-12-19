@@ -40,16 +40,16 @@ export function LoginPage() {
         <CardContent>
           <Form form={form} onSubmit={onSubmit} className="grid gap-4">
             <FormField
-              label={t("auth.login.email", "Email")}
-              htmlFor="email"
-              error={fieldError(errors.email?.message)}
+              label={t("auth.login.username", "Username")}
+              htmlFor="username"
+              error={fieldError(errors.username?.message)}
             >
               <Input
-                id="email"
-                type="email"
+                id="username"
+                type="text"
                 autoComplete="username"
-                invalid={!!errors.email}
-                {...register("email")}
+                invalid={!!errors.username}
+                {...register("username")}
               />
             </FormField>
             <FormField

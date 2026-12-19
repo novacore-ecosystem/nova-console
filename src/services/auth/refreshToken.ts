@@ -11,6 +11,6 @@ import { BASE_PATH } from "@/services/auth/_base";
  * refresh-token").
  */
 export async function refreshToken(): Promise<void> {
-  const response = await httpClient.post<ApiResponse<object>>(`${BASE_PATH}/refresh-token`);
+  const response = await httpClient.post<ApiResponse<object>>(`${BASE_PATH}/me`);
   unwrapApiResponse(response);
 }

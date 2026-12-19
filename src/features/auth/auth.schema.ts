@@ -3,7 +3,7 @@ import { z } from "zod";
 import { msg } from "@/shared/forms/validation-message";
 
 export const loginSchema = z.object({
-  email: z.string().min(1, msg("validation.required")).email(msg("validation.invalidEmail")),
+  username: z.string().min(1, msg("validation.required")),
   password: z.string().min(1, msg("validation.required")),
 });
 

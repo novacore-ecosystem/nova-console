@@ -5,7 +5,7 @@ import type { LoginFormValues } from "@/features/auth/auth.schema";
 
 export const authService = {
   async login(values: LoginFormValues) {
-    const request: LoginRequestDto = { email: values.email, password: values.password };
+    const request: LoginRequestDto = { username: values.username, password: values.password };
     await login(request);
     return getCurrentUser();
   },

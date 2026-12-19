@@ -12,7 +12,7 @@ import { loginSchema, type LoginFormValues } from "@/features/auth/auth.schema";
 export function useLoginPage() {
   const router = useRouter();
   const { locale } = useLocale();
-  const form = useAppForm(loginSchema, { defaultValues: { email: "", password: "" } });
+  const form = useAppForm(loginSchema, { defaultValues: { username: "", password: "" } });
   const loginMutation = useLoginMutation();
   const signOutReason = useSessionStore((state) => state.signOutReason);
 

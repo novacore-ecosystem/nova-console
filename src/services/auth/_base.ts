@@ -1,1 +1,1 @@
-export const BASE_PATH = "/auth";
+export const BASE_PATH = "/session";
