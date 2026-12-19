@@ -4,10 +4,10 @@ import {
   type DataTableColumn,
   type DataTablePaginationState,
   type DataTableSortState,
-  StatusBadge,
 } from "@novacore/frontend-next-shadcn";
 
 import { useAppTranslation } from "@/shared/i18n";
+import { TenantStatusBadge } from "@/features/tenant/components/TenantStatusBadge";
 import { TenantActions } from "@/features/tenant/components/TenantListPage/TenantActions";
 import type { TenantSummaryDto } from "@/services/tenant";
 
@@ -52,12 +52,7 @@ export function TenantTable({
     {
       id: "status",
       header: t("tenant.table.status", "Status"),
-      cell: (tenant) =>
-        tenant.isActive ? (
-          <StatusBadge label={t("tenant.status.active", "Active")} tone="success" />
-        ) : (
-          <StatusBadge label={t("tenant.status.inactive", "Inactive")} tone="neutral" />
-        ),
+      cell: (tenant) => <TenantStatusBadge status={tenant.status} />,
     },
     {
       id: "actions",

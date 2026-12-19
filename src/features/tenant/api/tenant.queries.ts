@@ -7,7 +7,7 @@ import type {
   CreateTenantInput,
   ListTenantsParams,
   UpdateTenantInput,
-  UpsertTenantTranslationInput,
+  TenantStatus,
 } from "@/services/tenant";
 
 export const tenantKeys = {
@@ -55,71 +55,13 @@ export function useUpdateTenantMutation(id: string) {
   });
 }
 
-export function useDisableTenantMutation(id: string) {
+export function useSetTenantStatusMutation(id: string) {
   const queryClient = useQueryClient();
 
   return useMutation({
-    mutationFn: () => tenantService.disable(id),
+    mutationFn: (status: TenantStatus) => tenantService.setStatus(id, status),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: tenantKeys.lists() });
-      queryClient.invalidateQueries({ queryKey: tenantKeys.detail(id) });
-    },
-  });
-}
-
-export function useDeleteTenantMutation(id: string) {
-  const queryClient = useQueryClient();
-
-  return useMutation({
-    mutationFn: () => tenantService.delete(id),
-    onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: tenantKeys.lists() });
-      queryClient.removeQueries({ queryKey: tenantKeys.detail(id) });
-    },
-  });
-}
-
-export function useRotateTenantClientMutation(id: string) {
-  const queryClient = useQueryClient();
-
-  return useMutation({
-    mutationFn: (name?: string) => tenantService.rotateClient(id, name),
-    onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: tenantKeys.detail(id) });
-    },
-  });
-}
-
-export function useUpdateTenantConfigMutation(id: string) {
-  const queryClient = useQueryClient();
-
-  return useMutation({
-    mutationFn: ({ language, config }: { language: string | null; config: unknown }) =>
-      tenantService.updateConfig(id, language, config),
-    onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: tenantKeys.detail(id) });
-    },
-  });
-}
-
-export function useUpdateTenantDictionaryMutation(id: string) {
-  const queryClient = useQueryClient();
-
-  return useMutation({
-    mutationFn: ({ language, dictionary }: { language: string; dictionary: unknown }) =>
-      tenantService.updateDictionary(id, language, dictionary),
-    onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: tenantKeys.detail(id) });
-    },
-  });
-}
-
-export function useUpsertTenantTranslationMutation(id: string) {
-  const queryClient = useQueryClient();
-
-  return useMutation({
-    mutationFn: (input: UpsertTenantTranslationInput) => tenantService.upsertTranslation(id, input),
-    onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: tenantKeys.detail(id) });
     },
   });

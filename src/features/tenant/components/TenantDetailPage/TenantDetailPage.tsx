@@ -8,21 +8,18 @@ import {
   LoadingState,
   PageContainer,
   PageHeader,
-  StatusBadge,
   Tabs,
   TabsContent,
   TabsList,
   TabsTrigger,
 } from "@novacore/frontend-next-shadcn";
-import { ScopeListPanel } from "@/features/scope";
-import { TenantClientListPanel } from "@/features/tenant-client";
 
 import { useAppTranslation } from "@/shared/i18n";
 import { useTenantDetailPage } from "@/features/tenant/components/TenantDetailPage/useTenantDetailPage";
 import { TenantOverviewPanel } from "@/features/tenant/components/TenantDetailPage/TenantOverviewPanel";
-import { TenantConfigurationPanel } from "@/features/tenant/components/TenantDetailPage/TenantConfigurationPanel";
-import { TenantTranslationsPanel } from "@/features/tenant/components/TenantDetailPage/TenantTranslationsPanel";
-import { PermissionScopePanel } from "@/features/tenant/components/TenantDetailPage/PermissionScopePanel";
+import { TenantAppsPanel } from "@/features/tenant/components/TenantDetailPage/TenantAppsPanel";
+import { TenantStoragePanel } from "@/features/tenant/components/TenantDetailPage/TenantStoragePanel";
+import { TenantStatusBadge } from "@/features/tenant/components/TenantStatusBadge";
 import { TenantIdentityForm } from "@/features/tenant/components/TenantPage/TenantIdentityForm";
 
 export interface TenantDetailPageProps {
@@ -34,8 +31,7 @@ export function TenantDetailPage({ tenantId }: TenantDetailPageProps) {
   const { tenant, isLoading, isError, action, startEditing, stopEditing } = useTenantDetailPage(tenantId);
 
   if (isLoading) return <LoadingState />;
-  if (isError || !tenant)
-    return <ErrorState title={t("tenant.detail.notFound", "Tenant not found.")} />;
+  if (isError || !tenant) return <ErrorState title={t("tenant.detail.notFound", "Tenant not found.")} />;
 
   return (
     <PageContainer>
@@ -49,11 +45,7 @@ export function TenantDetailPage({ tenantId }: TenantDetailPageProps) {
         }
         actions={
           <div className="flex items-center gap-2">
-            {tenant.isActive ? (
-              <StatusBadge label={t("tenant.status.active", "Active")} tone="success" />
-            ) : (
-              <StatusBadge label={t("tenant.status.inactive", "Inactive")} tone="neutral" />
-            )}
+            <TenantStatusBadge status={tenant.status} />
             {action === "detail" ? (
               <Button variant="outline" size="sm" onClick={startEditing}>
                 {t("common.actions.edit", "Edit")}
@@ -62,20 +54,12 @@ export function TenantDetailPage({ tenantId }: TenantDetailPageProps) {
           </div>
         }
       />
+      {/* Panels mount only while their tab is open, so each switch reads fresh data */}
       <Tabs defaultValue="overview">
         <TabsList>
           <TabsTrigger value="overview">{t("tenant.detail.tabOverview", "Overview")}</TabsTrigger>
-          <TabsTrigger value="configuration">
-            {t("tenant.detail.tabConfiguration", "Configuration")}
-          </TabsTrigger>
-          <TabsTrigger value="translations">
-            {t("tenant.detail.tabTranslations", "Translations")}
-          </TabsTrigger>
-          <TabsTrigger value="security">{t("tenant.detail.tabSecurity", "Security")}</TabsTrigger>
-          <TabsTrigger value="scopes">{t("tenant.detail.tabScopes", "Scopes")}</TabsTrigger>
-          <TabsTrigger value="permissions">
-            {t("tenant.detail.tabPermissions", "Permission scope")}
-          </TabsTrigger>
+          <TabsTrigger value="apps">{t("tenant.detail.tabApps", "Apps")}</TabsTrigger>
+          <TabsTrigger value="storage">{t("tenant.detail.tabStorage", "Storage")}</TabsTrigger>
         </TabsList>
         <TabsContent value="overview">
           {action === "update" ? (
@@ -86,20 +70,11 @@ export function TenantDetailPage({ tenantId }: TenantDetailPageProps) {
             <TenantOverviewPanel tenant={tenant} />
           )}
         </TabsContent>
-        <TabsContent value="configuration">
-          <TenantConfigurationPanel tenant={tenant} />
+        <TabsContent value="apps">
+          <TenantAppsPanel tenantId={tenant.id} />
         </TabsContent>
-        <TabsContent value="translations">
-          <TenantTranslationsPanel tenant={tenant} />
-        </TabsContent>
-        <TabsContent value="security">
-          <TenantClientListPanel tenantId={tenant.id} clients={tenant.clients} />
-        </TabsContent>
-        <TabsContent value="scopes">
-          <ScopeListPanel tenantId={tenant.id} />
-        </TabsContent>
-        <TabsContent value="permissions">
-          <PermissionScopePanel tenantId={tenant.id} />
+        <TabsContent value="storage">
+          <TenantStoragePanel tenantId={tenant.id} />
         </TabsContent>
       </Tabs>
     </PageContainer>
