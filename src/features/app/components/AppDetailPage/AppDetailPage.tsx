@@ -18,7 +18,7 @@ import {
 import { useAppTranslation } from "@/shared/i18n";
 import { useAppDetailPage } from "@/features/app/components/AppDetailPage/useAppDetailPage";
 import { AppOverviewPanel } from "@/features/app/components/AppDetailPage/AppOverviewPanel";
-import { AppTranslationsPanel } from "@/features/app/components/AppDetailPage/AppTranslationsPanel";
+import { ConfigTabs } from "@/features/tenant-app";
 import { AppIdentityForm } from "@/features/app/components/AppPage/AppIdentityForm";
 
 export interface AppDetailPageProps {
@@ -58,7 +58,7 @@ export function AppDetailPage({ appId }: AppDetailPageProps) {
       <Tabs defaultValue="overview">
         <TabsList>
           <TabsTrigger value="overview">{t("app.detail.tabOverview", "Overview")}</TabsTrigger>
-          <TabsTrigger value="translations">{t("app.detail.tabTranslations", "Translations")}</TabsTrigger>
+          <TabsTrigger value="config">{t("app.detail.tabConfig", "Configuration")}</TabsTrigger>
         </TabsList>
         <TabsContent value="overview">
           {action === "update" ? (
@@ -69,8 +69,8 @@ export function AppDetailPage({ appId }: AppDetailPageProps) {
             <AppOverviewPanel app={app} />
           )}
         </TabsContent>
-        <TabsContent value="translations">
-          <AppTranslationsPanel app={app} />
+        <TabsContent value="config">
+          <ConfigTabs owner="apps" id={app.id} />
         </TabsContent>
       </Tabs>
     </PageContainer>

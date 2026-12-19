@@ -45,7 +45,11 @@ export function useAppIdentityForm({ mode, app, onSuccess }: UseAppIdentityFormA
         const id = await createMutation.mutateAsync({ code: values.code, name: values.name });
         onSuccess(id);
       } else if (app) {
-        await updateMutation.mutateAsync({ name: values.name, isActive });
+        await updateMutation.mutateAsync({
+          name: values.name,
+          description: app.description,
+          isActive,
+        });
         onSuccess(app.id);
       }
     } catch {

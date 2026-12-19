@@ -2,17 +2,14 @@ import type { PaginatedResult } from "@novacore/frontend-foundation";
 
 import {
   createApp,
-  deleteApp,
   getApp,
   listApps,
   updateApp,
-  upsertAppTranslation,
   type AppDetailDto,
   type AppSummaryDto,
   type CreateAppInput,
   type ListAppsParams,
   type UpdateAppInput,
-  type UpsertAppTranslationInput,
 } from "@/services/app";
 
 export const appService = {
@@ -28,10 +25,9 @@ export const appService = {
   async update(id: string, input: UpdateAppInput): Promise<void> {
     return updateApp(id, input);
   },
-  async delete(id: string): Promise<void> {
-    return deleteApp(id);
-  },
-  async upsertTranslation(id: string, input: UpsertAppTranslationInput): Promise<void> {
-    return upsertAppTranslation(id, input);
+  /** The update replaces the whole resource, so the stored description is read and sent back */
+  async setActive(id: string, isActive: boolean): Promise<void> {
+    const app = await getApp(id);
+    return updateApp(id, { name: app.name, description: app.description, isActive });
   },
 };

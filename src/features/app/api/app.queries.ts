@@ -3,7 +3,7 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 
 import { appService } from "@/features/app/api/app.service";
-import type { CreateAppInput, ListAppsParams, UpdateAppInput, UpsertAppTranslationInput } from "@/services/app";
+import type { CreateAppInput, ListAppsParams, UpdateAppInput } from "@/services/app";
 
 export const appKeys = {
   all: ["apps"] as const,
@@ -50,24 +50,13 @@ export function useUpdateAppMutation(id: string) {
   });
 }
 
-export function useDeleteAppMutation(id: string) {
+export function useSetAppActiveMutation(id: string) {
   const queryClient = useQueryClient();
 
   return useMutation({
-    mutationFn: () => appService.delete(id),
+    mutationFn: (isActive: boolean) => appService.setActive(id, isActive),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: appKeys.lists() });
-      queryClient.removeQueries({ queryKey: appKeys.detail(id) });
-    },
-  });
-}
-
-export function useUpsertAppTranslationMutation(id: string) {
-  const queryClient = useQueryClient();
-
-  return useMutation({
-    mutationFn: (input: UpsertAppTranslationInput) => appService.upsertTranslation(id, input),
-    onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: appKeys.detail(id) });
     },
   });
