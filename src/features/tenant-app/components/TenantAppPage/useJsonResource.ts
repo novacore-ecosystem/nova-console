@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { useMutation, useQuery } from "@tanstack/react-query";
 
-import { getResource, mergeResource } from "@/services/tenant-app";
+import { BASE_LANGUAGE, getResource, mergeResource, type ResourceDto } from "@/services/tenant-app";
 import { buildMergePatch } from "@/shared/lib/json/merge-patch";
 import { useErrorText } from "@/shared/i18n";
 
@@ -12,26 +12,35 @@ export type ResourcePart = "configuration" | "dictionary";
 const pretty = (json: string) => JSON.stringify(JSON.parse(json || "{}"), null, 2);
 
 /**
+ * The shared content (`base`) is read from the base fields. A language the server did not use
+ * has nothing stored yet, so the editor starts empty instead of showing the default language.
+ */
+function storedJson(data: ResourceDto, language: string, part: ResourcePart): string {
+  if (language === BASE_LANGUAGE)
+    return part === "configuration" ? data.baseConfigurationJson : data.baseDictionaryJson;
+  if (data.language !== language) return "{}";
+  return part === "configuration" ? data.configurationJson : data.dictionaryJson;
+}
+
+/**
  * One part (configuration or dictionary) of one language. Reads fresh on every mount or language
  * change and saves only the keys that differ from what was read.
  */
 export function useJsonResource(
   tenantAppId: string,
-  language: string | null,
+  language: string,
   part: ResourcePart,
   onDirtyChange: (dirty: boolean) => void,
 ) {
   const errorText = useErrorText();
   const query = useQuery({
     queryKey: ["tenant-app-resource", tenantAppId, language, part],
-    queryFn: () => getResource(tenantAppId, language),
+    queryFn: () => getResource(tenantAppId, language === BASE_LANGUAGE ? "en" : language),
     gcTime: 0,
     staleTime: 0,
   });
 
-  const stored = query.data
-    ? pretty(part === "configuration" ? query.data.configurationJson : query.data.dictionaryJson)
-    : null;
+  const stored = query.data ? pretty(storedJson(query.data, language, part)) : null;
   const [text, setText] = useState("");
 
   useEffect(() => {

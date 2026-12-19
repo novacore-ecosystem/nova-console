@@ -26,9 +26,11 @@ export interface TenantAppDetailDto {
 
 /** Mirrors Tenancy's `ResourceDto`: what one level stores for a language, not the merged result. */
 export interface ResourceDto {
-  language: string | null;
+  language: string;
   configurationJson: string;
   dictionaryJson: string;
+  baseConfigurationJson: string;
+  baseDictionaryJson: string;
 }
 
 export interface RegistrationSettings {

@@ -24,7 +24,8 @@ export const httpClient = createHttpClient({
           headers: {
             ...request.headers,
             "Accept-Language":
-              typeof document !== "undefined" ? document.documentElement.lang : "en",
+              request.headers?.["Accept-Language"] ??
+              (typeof document !== "undefined" ? document.documentElement.lang : "en"),
           },
         };
       },

@@ -57,7 +57,7 @@ export function TenantAppPage({ tenantAppId }: { tenantAppId: string }) {
         <TabsContent value="content">
           <JsonResourcePanel
             tenantAppId={tenantApp.id}
-            language={null}
+            language="base"
             part="configuration"
             onDirtyChange={guard.setDirty}
           />

@@ -7,7 +7,7 @@ import { useJsonResource, type ResourcePart } from "@/features/tenant-app/compon
 
 export interface JsonResourcePanelProps {
   tenantAppId: string;
-  language: string | null;
+  language: string;
   part: ResourcePart;
   onDirtyChange: (dirty: boolean) => void;
 }

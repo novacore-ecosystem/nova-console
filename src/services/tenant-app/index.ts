@@ -6,6 +6,7 @@ export {
   resetRegistration,
   getResource,
   mergeResource,
+  BASE_LANGUAGE,
 } from "@/services/tenant-app/tenantAppConfig";
 export type {
   TenantAppListItemDto,

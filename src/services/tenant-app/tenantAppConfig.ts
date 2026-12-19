@@ -23,22 +23,26 @@ export async function resetRegistration(id: string): Promise<void> {
   unwrapApiResponse(response);
 }
 
-/** `GET .../resources?language`, `tenant:view`. No language reads the fallback. */
-export async function getResource(id: string, language: string | null): Promise<ResourceDto> {
+/** Path value that targets the content shared by every language */
+export const BASE_LANGUAGE = "base";
+
+/**
+ * `GET .../resources`, `tenant:view`. The language travels in `Accept-Language`; the server
+ * answers with the language it used, which is the default one when this one is not supported.
+ */
+export async function getResource(id: string, language: string): Promise<ResourceDto> {
   const response = await httpClient.get<ApiResponse<ResourceDto>>(`${base(id)}/resources`, {
-    query: { language: language ?? undefined },
+    headers: { "Accept-Language": language },
   });
   return unwrapApiResponse(response);
 }
 
-/** `PATCH .../resources?language`, `tenant:manage`. Objects merge, a null removes its key. */
+/** `PATCH .../resources/{language}`, `tenant:manage`. `base` targets the shared content; objects merge, a null removes its key. */
 export async function mergeResource(
   id: string,
-  language: string | null,
+  language: string,
   patch: { configuration?: object; dictionary?: object },
 ): Promise<void> {
-  const response = await httpClient.patch<ApiResponse<unknown>>(`${base(id)}/resources`, patch, {
-    query: { language: language ?? undefined },
-  });
+  const response = await httpClient.patch<ApiResponse<unknown>>(`${base(id)}/resources/${language}`, patch);
   unwrapApiResponse(response);
 }
