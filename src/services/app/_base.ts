@@ -1,1 +1,1 @@
-export const BASE_PATH = "/auth/apps";
+export const BASE_PATH = "/tenancy/admin/apps";

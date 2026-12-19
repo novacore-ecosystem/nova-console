@@ -10,10 +10,26 @@ export interface ListAppsParams {
   pageSize: number;
 }
 
-/** `GET /auth/apps?search&page&pageSize` — real endpoint, `app:view`. Search + pagination happen server-side. */
+/** `GET /tenancy/admin/apps`, `app:view`. The service returns every app, so search and paging happen here. */
 export async function listApps(params: ListAppsParams): Promise<PaginatedResult<AppSummaryDto>> {
-  const response = await httpClient.get<ApiResponse<PaginatedResult<AppSummaryDto>>>(BASE_PATH, {
-    query: { search: params.search || undefined, page: params.page, pageSize: params.pageSize },
-  });
-  return unwrapApiResponse(response);
+  const response = await httpClient.get<ApiResponse<AppSummaryDto[]>>(BASE_PATH);
+  const apps = unwrapApiResponse(response);
+
+  const term = params.search?.trim().toLowerCase();
+  const matches = term
+    ? apps.filter((app) => app.name.toLowerCase().includes(term) || app.code.toLowerCase().includes(term))
+    : apps;
+
+  const start = (params.page - 1) * params.pageSize;
+  const items = matches.slice(start, start + params.pageSize);
+
+  return {
+    items,
+    pageNumber: params.page,
+    pageSize: params.pageSize,
+    totalCount: matches.length,
+    totalPages: Math.max(1, Math.ceil(matches.length / params.pageSize)),
+    hasPreviousPage: params.page > 1,
+    hasNextPage: start + params.pageSize < matches.length,
+  } as PaginatedResult<AppSummaryDto>;
 }

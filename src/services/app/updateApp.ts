@@ -5,10 +5,11 @@ import { BASE_PATH } from "@/services/app/_base";
 
 export interface UpdateAppInput {
   name: string;
+  description?: string | null;
   isActive: boolean;
 }
 
-/** `PUT /auth/apps/{id}` — real endpoint, `app:manage`. Whole-resource; no `code` field — it's immutable. */
+/** `PUT /tenancy/admin/apps/{id}`, `app:manage`. Whole resource; the code never changes. */
 export async function updateApp(id: string, input: UpdateAppInput): Promise<void> {
   const response = await httpClient.put<ApiResponse<object>>(`${BASE_PATH}/${id}`, input);
   unwrapApiResponse(response);
