@@ -1,6 +1,16 @@
 # nova-console
+Platform Operator Console for tenants, apps, subscriptions, root permission scope, storage quotas, and notifications
 
-Operator console of NovaCore (Next.js): platform dashboard, tenants, apps and tenant-apps, per-app configuration, storage quotas and notifications. It talks to the backend only through the API gateway.
+## What it is for
+The internal tool of the NovaCore operators. They create tenants (customers), decide which apps and which permissions each tenant gets, manage subscriptions and quotas, and watch platform health such as dead letters.
+
+## Scope
+**Owns:** tenants, apps and tenant-apps, the root permission scope (the ceiling) of each tenant, subscriptions, localization, dead letters, platform settings.
+**Does not own:** the daily team and role administration of a tenant (`nova-account`), any customer-facing work such as content, support or AI context (`nova-wcm`, `nova-cs`, `nova-ai-studio`).
+
+## Place in NovaCore
+Control plane. Used only by operators. Talks to the tenant service and related platform services through the gateway. The permissions it grants to a tenant are the upper limit that `nova-account` can delegate to users.
+Status: In progress.
 
 ## Stack
 Next.js App Router, React Query, react-hook-form and zod, `@novacore/frontend-foundation` and `@novacore/frontend-next-shadcn` (linked with `file:` until they are consumed from the registry).
