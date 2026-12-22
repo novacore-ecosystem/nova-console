@@ -1,7 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { DEFAULT_LOCALE, type Locale } from "@novacore/frontend-foundation";
+import { DEFAULT_LOCALE, type Locale } from "@novacore-ecosystem/frontend-foundation";
 
 import { useTranslationOverridesStore } from "@/shared/stores/translationOverrides.store";
 import { getTranslationCatalog } from "@/features/translation/translation.catalog";

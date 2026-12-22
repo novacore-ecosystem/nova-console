@@ -1,4 +1,4 @@
-import { SearchInput, Toolbar } from "@novacore/frontend-next-shadcn";
+import { SearchInput, Toolbar } from "@novacore-ecosystem/frontend-next-shadcn";
 
 import { useAppTranslation } from "@/shared/i18n";
 

@@ -1,4 +1,4 @@
-import { Permissions } from "@novacore/frontend-foundation";
+import { Permissions } from "@/shared/authorization/permissions";
 
 export interface CurrentUser {
   id: string;
@@ -6,6 +6,13 @@ export interface CurrentUser {
   email?: string;
   roles: string[];
   permissions: string[];
+  /**
+   * No avatar-upload/storage backend exists yet — always `undefined` today, never populated by
+   * this dev adapter. Modeled now so `ProfileAvatar`'s UI (and a future real session/`/me`
+   * response) has a field to fill in without another type change. See
+   * `features/profile/components/ProfilePage/ProfileAvatar`.
+   */
+  avatarUrl?: string;
 }
 
 /**

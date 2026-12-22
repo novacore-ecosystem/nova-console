@@ -1,4 +1,4 @@
-import { Badge, PageSection, RelativeTime } from "@novacore/frontend-next-shadcn";
+import { Badge, PageSection, RelativeTime } from "@novacore-ecosystem/frontend-next-shadcn";
 
 import { useAppTranslation, useLocale } from "@/shared/i18n";
 import type { PackageDetailDto, PackageGroupDto, PackageTagDto } from "@/services/subscription";

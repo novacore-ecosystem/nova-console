@@ -1,5 +1,5 @@
-import { CriteriaOperators } from "@novacore/frontend-foundation";
-import type { FilterFieldConfig, SortFieldConfig } from "@novacore/frontend-next-shadcn";
+import { CriteriaOperators } from "@novacore-ecosystem/frontend-foundation";
+import type { FilterFieldConfig, SortFieldConfig } from "@novacore-ecosystem/frontend-next-shadcn";
 
 import type { AppTranslate } from "@/shared/i18n";
 

@@ -1,4 +1,4 @@
-import { DataTable, type DataTableColumn, StatusBadge } from "@novacore/frontend-next-shadcn";
+import { DataTable, type DataTableColumn, StatusBadge } from "@novacore-ecosystem/frontend-next-shadcn";
 
 import { useAppTranslation } from "@/shared/i18n";
 import { ScopeActions } from "@/features/scope/components/ScopeListPanel/ScopeActions";

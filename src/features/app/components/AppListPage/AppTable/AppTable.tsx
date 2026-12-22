@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { DataTable, type DataTableColumn, type DataTablePaginationState, StatusBadge } from "@novacore/frontend-next-shadcn";
+import { DataTable, type DataTableColumn, type DataTablePaginationState, StatusBadge } from "@novacore-ecosystem/frontend-next-shadcn";
 
 import { useAppTranslation } from "@/shared/i18n";
 import { AppActions } from "@/features/app/components/AppListPage/AppActions";

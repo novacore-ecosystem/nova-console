@@ -4,7 +4,7 @@ import {
   type DataTableColumn,
   type DataTablePaginationState,
   type DataTableSortState,
-} from "@novacore/frontend-next-shadcn";
+} from "@novacore-ecosystem/frontend-next-shadcn";
 
 import { useAppTranslation } from "@/shared/i18n";
 import { TenantStatusBadge } from "@/features/tenant/components/TenantStatusBadge";

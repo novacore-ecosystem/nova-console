@@ -1,4 +1,4 @@
-import type { InitialAuthState } from "@novacore/frontend-next-shadcn";
+import type { InitialAuthState } from "@/features/auth/initial-auth-state";
 
 import { getCurrentUser, login, logout, refreshToken, type LoginRequestDto } from "@/services/auth";
 import type { LoginFormValues } from "@/features/auth/auth.schema";

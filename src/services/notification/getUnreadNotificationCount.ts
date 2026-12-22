@@ -1,11 +1,11 @@
-import { NotificationEndpoints, type ApiResponse } from "@novacore/frontend-foundation";
+import { NotificationEndpoints, type ApiResponse } from "@novacore-ecosystem/frontend-foundation";
 
 import { httpClient, unwrapApiResponse } from "@/shared/lib/api/client";
 
-/** `NotificationEndpoints.getUnreadCount` (`@novacore/frontend-foundation`). */
+/** `NotificationEndpoints.unreadCount` (`@novacore-ecosystem/frontend-foundation`). */
 export async function getUnreadNotificationCount(): Promise<number> {
-  const response = await httpClient.get<ApiResponse<{ unreadCount: number }>>(
-    NotificationEndpoints.getUnreadCount.path,
+  const response = await httpClient.get<ApiResponse<number>>(
+    NotificationEndpoints.unreadCount.path,
   );
-  return unwrapApiResponse(response).unreadCount;
+  return unwrapApiResponse(response);
 }

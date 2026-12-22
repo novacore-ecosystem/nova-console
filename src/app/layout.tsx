@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import "@novacore/frontend-next-shadcn/styles.css";
+import "@novacore-ecosystem/frontend-next-shadcn/styles.css";
 import "@/app/globals.css";
 import { Providers } from "@/app/providers";
 import { THEME_INIT_SCRIPT } from "@/shared/theme";

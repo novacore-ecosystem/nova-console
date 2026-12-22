@@ -19,8 +19,9 @@
   },
   "dependencies": {
     "@hookform/resolvers": "^5.7.1",
-    "@novacore/frontend-foundation": "file:../common/frontend-foundation",
-    "@novacore/frontend-next-shadcn": "file:../common/frontend-nextjs/packages/shadcn",
+    "@novacore-ecosystem/frontend-foundation": "file:../common/frontend-foundation",
+    "@novacore-ecosystem/frontend-next": "file:../common/frontend-nextjs/packages/next",
+    "@novacore-ecosystem/frontend-next-shadcn": "file:../common/frontend-nextjs/packages/shadcn",
     "@tanstack/react-query": "^5.65.0",
     "lucide-react": "^0.475.0",
     "next": "^15.1.6",

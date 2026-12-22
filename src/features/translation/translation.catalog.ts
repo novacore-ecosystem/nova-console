@@ -2,7 +2,7 @@ import {
   SUPPORTED_LOCALES,
   TRANSLATION_RESOURCES,
   type Locale,
-} from "@novacore/frontend-foundation";
+} from "@novacore-ecosystem/frontend-foundation";
 
 import { flattenDictionary } from "@/shared/i18n";
 import { APP_DICTIONARY } from "@/shared/i18n/dictionary";

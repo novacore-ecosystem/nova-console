@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { fromPaginatedResult, useDebouncedValue, type DataTablePaginationState } from "@novacore/frontend-next-shadcn";
+import { fromPaginatedResult, useDebouncedValue, type DataTablePaginationState } from "@novacore-ecosystem/frontend-next-shadcn";
 
 import { useGroupsQuery, usePackagesQuery, useTagsQuery } from "@/features/subscription/api/subscription.queries";
 

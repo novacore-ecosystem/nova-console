@@ -1,6 +1,6 @@
 "use client";
 
-import { HowTo, PageContainer, StatCard, StatCardRow } from "@novacore/frontend-next-shadcn";
+import { HowTo, PageContainer, StatCard, StatCardRow } from "@novacore-ecosystem/frontend-next-shadcn";
 import { Building2, CheckCircle2, XCircle } from "lucide-react";
 
 import { TenantFilters } from "@/features/tenant/components/TenantListPage/TenantFilters";

@@ -1,4 +1,4 @@
-import { Permissions } from "@novacore/frontend-foundation";
+import { Permissions } from "@/shared/authorization/permissions";
 import { RequirePermission } from "@/features/auth";
 import { PackageListPage } from "@/features/subscription";
 

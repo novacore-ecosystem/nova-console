@@ -1,7 +1,7 @@
 "use client";
 
 import { Building2, CheckCircle2, XCircle } from "lucide-react";
-import { ContentPanel, PageContainer, PageHeader, StatCard, StatCardRow } from "@novacore/frontend-next-shadcn";
+import { ContentPanel, PageContainer, PageHeader, StatCard, StatCardRow } from "@novacore-ecosystem/frontend-next-shadcn";
 
 import { useAppTranslation, useLocale } from "@/shared/i18n";
 import { useDashboardPage } from "@/features/dashboard/components/DashboardPage/useDashboardPage";

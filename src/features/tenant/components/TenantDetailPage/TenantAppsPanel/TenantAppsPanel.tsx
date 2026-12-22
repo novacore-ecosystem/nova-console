@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { Button, EmptyState, ErrorState, PageSection, SkeletonList, StatusBadge } from "@novacore/frontend-next-shadcn";
+import { Button, EmptyState, ErrorState, PageSection, SkeletonList, StatusBadge } from "@novacore-ecosystem/frontend-next-shadcn";
 
 import { useAppTranslation } from "@/shared/i18n";
 import { useTenantAppsPanel } from "@/features/tenant/components/TenantDetailPage/TenantAppsPanel/useTenantAppsPanel";

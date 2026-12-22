@@ -1,6 +1,6 @@
 "use client";
 
-import { hasAllPermissions, hasAnyPermission, type Permission } from "@novacore/frontend-foundation";
+import { hasAllPermissions, hasAnyPermission, type Permission } from "@novacore-ecosystem/frontend-foundation";
 
 import { useSessionStore } from "@/shared/stores/session.store";
 

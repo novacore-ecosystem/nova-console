@@ -1,6 +1,6 @@
-import { PERMISSION_VALUES } from "@novacore/frontend-foundation";
-import type { PermissionDefinition } from "@novacore/frontend-next-shadcn";
+import type { PermissionDefinition } from "@novacore-ecosystem/frontend-next-shadcn";
 
+import { PERMISSION_VALUES } from "@/shared/authorization/permissions";
 import { humanizePermissionKey } from "@/shared/authorization/humanizePermissionKey";
 
 /**

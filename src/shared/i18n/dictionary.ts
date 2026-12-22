@@ -1,4 +1,4 @@
-import type { TranslationDictionary } from "@novacore/frontend-foundation";
+import type { TranslationDictionary } from "@novacore-ecosystem/frontend-foundation";
 
 import { en } from "@/shared/i18n/locales/en";
 import { vi } from "@/shared/i18n/locales/vi";

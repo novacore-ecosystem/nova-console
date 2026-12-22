@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { Button, Input, PageSection, Select } from "@novacore/frontend-next-shadcn";
+import { Button, Input, PageSection, Select } from "@novacore-ecosystem/frontend-next-shadcn";
 
 import type { ConfigOwner } from "@/services/tenant-app";
 import { useAppTranslation } from "@/shared/i18n";

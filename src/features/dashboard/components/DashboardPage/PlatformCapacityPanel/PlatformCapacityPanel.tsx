@@ -1,6 +1,6 @@
 "use client";
 
-import { ErrorState, PageSection, SkeletonList, StatCard, StatCardRow } from "@novacore/frontend-next-shadcn";
+import { ErrorState, PageSection, SkeletonList, StatCard, StatCardRow } from "@novacore-ecosystem/frontend-next-shadcn";
 import { AppWindow, Database, HardDrive } from "lucide-react";
 
 import { useAppTranslation } from "@/shared/i18n";

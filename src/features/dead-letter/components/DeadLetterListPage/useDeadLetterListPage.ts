@@ -5,8 +5,8 @@ import {
   buildCriteriaRequest,
   type CriteriaFilter,
   type CriteriaSort,
-} from "@novacore/frontend-foundation";
-import { fromPaginatedResult, useDebouncedValue, type DataTablePaginationState, type DataTableSortState } from "@novacore/frontend-next-shadcn";
+} from "@novacore-ecosystem/frontend-foundation";
+import { fromPaginatedResult, useDebouncedValue, type DataTablePaginationState, type DataTableSortState } from "@novacore-ecosystem/frontend-next-shadcn";
 
 import {
   useDeadLettersQuery,

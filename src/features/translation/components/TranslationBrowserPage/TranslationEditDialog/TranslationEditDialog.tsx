@@ -10,7 +10,7 @@ import {
   DialogTitle,
   FormField,
   Input,
-} from "@novacore/frontend-next-shadcn";
+} from "@novacore-ecosystem/frontend-next-shadcn";
 
 import { useAppTranslation } from "@/shared/i18n";
 import type { TranslationRow } from "@/features/translation/components/TranslationBrowserPage/useTranslationBrowserPage";

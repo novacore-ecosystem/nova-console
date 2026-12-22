@@ -1,4 +1,4 @@
-import { DataTable, RelativeTime, type DataTableColumn } from "@novacore/frontend-next-shadcn";
+import { DataTable, RelativeTime, type DataTableColumn } from "@novacore-ecosystem/frontend-next-shadcn";
 
 import { useAppTranslation, useLocale } from "@/shared/i18n";
 import type { PackageHistoryEntryDto } from "@/services/subscription";

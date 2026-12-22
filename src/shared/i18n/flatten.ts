@@ -1,4 +1,4 @@
-import type { TranslationDictionary } from "@novacore/frontend-foundation";
+import type { TranslationDictionary } from "@novacore-ecosystem/frontend-foundation";
 
 /** Recursively flattens a nested TranslationDictionary into dot-path string keys. */
 export function flattenDictionary(

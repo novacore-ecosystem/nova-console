@@ -1,13 +1,13 @@
 "use client";
 
-import { LOCALE_METADATA, type Locale } from "@novacore/frontend-foundation";
+import { LOCALE_METADATA, type Locale } from "@novacore-ecosystem/frontend-foundation";
 import {
   PageContainer,
   PageHeader,
   SearchInput,
   Select,
   Toolbar,
-} from "@novacore/frontend-next-shadcn";
+} from "@novacore-ecosystem/frontend-next-shadcn";
 
 import { TranslationEditDialog } from "@/features/translation/components/TranslationBrowserPage/TranslationEditDialog";
 import { TranslationTable } from "@/features/translation/components/TranslationBrowserPage/TranslationTable";

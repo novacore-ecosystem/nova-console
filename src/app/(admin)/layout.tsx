@@ -1,23 +1,18 @@
 import { cookies } from "next/headers";
-import { AUTH_COOKIE_NAMES, buildInitialAuthState } from "@novacore/frontend-next-shadcn";
 
 import { RequireAuth } from "@/features/auth";
+import type { InitialAuthState } from "@/features/auth/initial-auth-state";
 import { AdminShell } from "@/shared/layout";
+import { SESSION_COOKIE, isTokenLive } from "@/shared/lib/server/session";
 
 /**
- * Reads the request's auth cookies once, server-side, and passes the resulting render hint
- * down to `RequireAuth` — the initial-page-load optimization that lets `useSessionBootstrapQuery`
- * skip calling `/auth/refresh-token` on an F5 where the access token cookie is still valid. See
- * `InitialAuthState`'s doc comment (`@novacore/frontend-next-shadcn`) for why this is a render
- * hint only, never an authorization decision — access to (admin) routes is still enforced by
- * `RequireAuth`'s actual session check.
+ * Reads the session cookie once, server-side, and passes the result down to `RequireAuth` as a
+ * render hint only: access to (admin) routes is still enforced by the real session check.
  */
 export default async function AdminAreaLayout({ children }: { children: React.ReactNode }) {
   const cookieStore = await cookies();
-  const initialAuthState = buildInitialAuthState({
-    accessToken: cookieStore.get(AUTH_COOKIE_NAMES.accessToken)?.value,
-    refreshToken: cookieStore.get(AUTH_COOKIE_NAMES.refreshToken)?.value,
-  });
+  const hasAccessToken = isTokenLive(cookieStore.get(SESSION_COOKIE)?.value);
+  const initialAuthState: InitialAuthState = { hasAccessToken, hasRefreshToken: false, needsRefresh: false };
 
   return (
     <RequireAuth initialAuthState={initialAuthState}>

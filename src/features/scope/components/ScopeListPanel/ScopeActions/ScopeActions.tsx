@@ -1,6 +1,6 @@
 "use client";
 
-import { Button, ConfirmDialog } from "@novacore/frontend-next-shadcn";
+import { Button, ConfirmDialog } from "@novacore-ecosystem/frontend-next-shadcn";
 
 import { useAppTranslation } from "@/shared/i18n";
 import { useScopeActions } from "@/features/scope/components/ScopeListPanel/ScopeActions/useScopeActions";

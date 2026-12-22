@@ -1,17 +1,16 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { HttpError, translateError } from "@novacore/frontend-foundation";
 
 import { useAppForm } from "@/shared/forms";
-import { useLocale } from "@/shared/i18n";
+import { useErrorText } from "@/shared/i18n/useErrorText";
 import { useSessionStore } from "@/shared/stores/session.store";
 import { useLoginMutation } from "@/features/auth/api/auth.queries";
 import { loginSchema, type LoginFormValues } from "@/features/auth/auth.schema";
 
 export function useLoginPage() {
   const router = useRouter();
-  const { locale } = useLocale();
+  const errorText = useErrorText();
   const form = useAppForm(loginSchema, { defaultValues: { username: "", password: "" } });
   const loginMutation = useLoginMutation();
   const signOutReason = useSessionStore((state) => state.signOutReason);
@@ -25,14 +24,7 @@ export function useLoginPage() {
     }
   };
 
-  const errorMessage = loginMutation.error
-    ? translateError(
-        loginMutation.error instanceof HttpError
-          ? { messageCode: loginMutation.error.code, message: loginMutation.error.message }
-          : { message: String(loginMutation.error) },
-        { locale },
-      )
-    : null;
+  const errorMessage = errorText(loginMutation.error);
 
   return {
     form,

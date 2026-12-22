@@ -1,6 +1,6 @@
 "use client";
 
-import { Button, FormActions, FormField, Input, Select } from "@novacore/frontend-next-shadcn";
+import { Button, FormActions, FormField, Input, Select } from "@novacore-ecosystem/frontend-next-shadcn";
 
 import { Form, useFormErrorText } from "@/shared/forms";
 import { useAppTranslation } from "@/shared/i18n";

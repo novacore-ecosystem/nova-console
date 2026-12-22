@@ -1,9 +1,9 @@
 "use client";
 
-import { HttpError, translateError } from "@novacore/frontend-foundation";
+import { HttpError } from "@novacore-ecosystem/frontend-foundation";
 
 import { useAppForm } from "@/shared/forms";
-import { useLocale } from "@/shared/i18n";
+import { useErrorText } from "@/shared/i18n/useErrorText";
 import { useChangePasswordMutation } from "@/features/profile/api/profile.queries";
 import {
   changePasswordSchema,
@@ -22,7 +22,7 @@ export function isWrongCurrentPassword(error: unknown): boolean {
 }
 
 export function useChangePasswordForm() {
-  const { locale } = useLocale();
+  const errorText = useErrorText();
   const form = useAppForm(changePasswordSchema, { defaultValues: EMPTY_VALUES });
   const mutation = useChangePasswordMutation();
 
@@ -38,15 +38,7 @@ export function useChangePasswordForm() {
   const error = mutation.error;
   const wrongCurrentPassword = isWrongCurrentPassword(error);
 
-  const errorMessage =
-    error && !wrongCurrentPassword
-      ? translateError(
-          error instanceof HttpError
-            ? { messageCode: error.code, message: error.message }
-            : { message: String(error) },
-          { locale },
-        )
-      : null;
+  const errorMessage = wrongCurrentPassword ? null : errorText(error);
 
   return {
     form,

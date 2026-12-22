@@ -1,4 +1,4 @@
-import { createRealtimeClient, HttpError } from "@novacore/frontend-foundation";
+import { createRealtimeClient, HttpError } from "@novacore-ecosystem/frontend-foundation";
 
 import { env } from "@/shared/lib/env";
 import { refreshToken } from "@/services/auth";

@@ -1,6 +1,6 @@
 "use client";
 
-import { Button, ConfirmDialog } from "@novacore/frontend-next-shadcn";
+import { Button, ConfirmDialog } from "@novacore-ecosystem/frontend-next-shadcn";
 
 import { useAppTranslation } from "@/shared/i18n";
 import { useTenantStatusActions } from "@/features/tenant/components/TenantStatusActions/useTenantStatusActions";

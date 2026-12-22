@@ -1,6 +1,6 @@
 "use client";
 
-import { AdminBreadcrumb, Button, ConfirmDialog, PageContainer, PageHeader } from "@novacore/frontend-next-shadcn";
+import { AdminBreadcrumb, Button, ConfirmDialog, PageContainer, PageHeader } from "@novacore-ecosystem/frontend-next-shadcn";
 
 import { useAppTranslation } from "@/shared/i18n";
 import { TagTable } from "@/features/subscription/components/PackageTagListPage/TagTable";

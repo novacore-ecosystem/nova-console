@@ -1,4 +1,4 @@
-import type { ApiResponse } from "@novacore/frontend-foundation";
+import type { ApiResponse } from "@novacore-ecosystem/frontend-foundation";
 
 import { httpClient, unwrapApiResponse } from "@/shared/lib/api/client";
 import { BASE_PATH } from "@/services/tenant/_base";
@@ -32,7 +32,7 @@ export async function getTenantPermissionBoundaryEnabled(tenantId: string): Prom
 
 /**
  * Applies an explicit `{ grant, revoke }` delta - matches
- * `@novacore/frontend-next-shadcn`'s `PermissionAssignmentService.assignPermissions` contract
+ * `@novacore-ecosystem/frontend-next-shadcn`'s `PermissionAssignmentService.assignPermissions` contract
  * exactly (see its docs' "Grant/revoke semantics" section).
  */
 export async function mutateTenantPermissionScope(

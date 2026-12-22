@@ -2,7 +2,7 @@
 
 import { useEffect, useState, type ReactNode } from "react";
 import { QueryClientProvider } from "@tanstack/react-query";
-import { AdminProvider, I18nProvider, NOVACORE_ADMIN_THEME } from "@novacore/frontend-next-shadcn";
+import { AdminProvider, I18nProvider, NOVACORE_ADMIN_THEME } from "@novacore-ecosystem/frontend-next-shadcn";
 
 import { createQueryClient } from "@/shared/lib/query/client";
 import { AppTranslationProvider, APP_DICTIONARY } from "@/shared/i18n";

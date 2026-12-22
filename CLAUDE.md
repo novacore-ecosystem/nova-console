@@ -49,3 +49,4 @@ src/
 ```
 
 Full detail: `docs/rules/project-structure.md`.
+- UI structure and render/logic split follow the global frontend rules (CLAUDE.md "Frontend structure"): a folder per component with `<Name>.tsx`, `use<Name>.ts` and `index.ts`; children in `components/`, shared in `shared/components/`; API access only through the hook.

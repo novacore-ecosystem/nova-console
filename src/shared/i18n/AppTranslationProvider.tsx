@@ -4,9 +4,8 @@ import { createContext, useMemo, type ReactNode } from "react";
 import {
   createTranslator,
   TRANSLATION_RESOURCES,
-  type Locale,
   type Translator,
-} from "@novacore/frontend-foundation";
+} from "@novacore-ecosystem/frontend-foundation";
 
 import { useLocaleStore } from "@/shared/stores/locale.store";
 import { useTranslationOverridesStore } from "@/shared/stores/translationOverrides.store";
@@ -31,8 +30,8 @@ export function AppTranslationProvider({ children }: { children: ReactNode }) {
 
   const translate = useMemo<AppTranslate>(() => {
     const base: Translator = createTranslator(
-      { tenant: overridesByLocale, application: APP_DICTIONARY, fallback: TRANSLATION_RESOURCES },
-      { locale: locale as Locale, onMissingKey: "key" },
+      { overrides: overridesByLocale[locale], layers: [APP_DICTIONARY, TRANSLATION_RESOURCES] },
+      { locale, onMissingKey: "key" },
     );
 
     return (key, fallback, values) => {

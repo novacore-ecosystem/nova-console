@@ -15,9 +15,9 @@ import {
   type UserProfileMenuItem,
   useAdminLayout,
   useCommandPalette,
-} from "@novacore/frontend-next-shadcn";
+} from "@novacore-ecosystem/frontend-next-shadcn";
 
-import type { Locale } from "@novacore/frontend-foundation";
+import type { Locale } from "@novacore-ecosystem/frontend-foundation";
 
 import packageJson from "../../../package.json";
 import { buildNavigationConfig } from "@/shared/layout/navigation";

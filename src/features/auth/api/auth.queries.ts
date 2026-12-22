@@ -2,7 +2,7 @@
 
 import { useCallback } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import type { InitialAuthState } from "@novacore/frontend-next-shadcn";
+import type { InitialAuthState } from "@/features/auth/initial-auth-state";
 
 import { authService } from "@/features/auth/api/auth.service";
 import { useSessionStore, type SignOutReason } from "@/shared/stores/session.store";

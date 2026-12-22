@@ -11,7 +11,7 @@ import {
   PermissionAssignment,
   ContentPanel,
   Switch,
-} from "@novacore/frontend-next-shadcn";
+} from "@novacore-ecosystem/frontend-next-shadcn";
 
 import { useAppTranslation } from "@/shared/i18n";
 import { useTenantQuery } from "@/features/tenant";

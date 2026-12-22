@@ -1,6 +1,6 @@
 "use client";
 
-import { PageContainer } from "@novacore/frontend-next-shadcn";
+import { PageContainer } from "@novacore-ecosystem/frontend-next-shadcn";
 
 import { AppFilters } from "@/features/app/components/AppListPage/AppFilters";
 import { AppListHeader } from "@/features/app/components/AppListPage/AppListHeader";

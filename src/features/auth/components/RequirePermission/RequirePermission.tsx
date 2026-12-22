@@ -1,7 +1,7 @@
 "use client";
 
 import type { ReactNode } from "react";
-import { ErrorState } from "@novacore/frontend-next-shadcn";
+import { ErrorState } from "@novacore-ecosystem/frontend-next-shadcn";
 
 import { useAppTranslation } from "@/shared/i18n";
 import { usePermissionCheck, type PermissionRequirement } from "@/features/auth/usePermissionCheck";

@@ -1,6 +1,6 @@
 "use client";
 
-import type { CriteriaRequest } from "@novacore/frontend-foundation";
+import type { CriteriaRequest } from "@novacore-ecosystem/frontend-foundation";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 
 import { deadLetterService } from "@/features/dead-letter/api/dead-letter.service";

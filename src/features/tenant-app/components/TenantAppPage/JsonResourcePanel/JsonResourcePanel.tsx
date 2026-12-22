@@ -1,6 +1,6 @@
 "use client";
 
-import { Button, ErrorState, FormActions, SkeletonList, Textarea } from "@novacore/frontend-next-shadcn";
+import { Button, ErrorState, FormActions, SkeletonList, Textarea } from "@novacore-ecosystem/frontend-next-shadcn";
 
 import type { ConfigOwner } from "@/services/tenant-app";
 import { useAppTranslation } from "@/shared/i18n";

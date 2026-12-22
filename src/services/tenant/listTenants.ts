@@ -1,4 +1,4 @@
-import type { ApiResponse, PaginatedResult } from "@novacore/frontend-foundation";
+import type { ApiResponse, PaginatedResult } from "@novacore-ecosystem/frontend-foundation";
 
 import { httpClient, unwrapApiResponse } from "@/shared/lib/api/client";
 import { BASE_PATH } from "@/services/tenant/_base";

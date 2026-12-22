@@ -1,6 +1,6 @@
 "use client";
 
-import { Button, PageSection } from "@novacore/frontend-next-shadcn";
+import { Button, PageSection } from "@novacore-ecosystem/frontend-next-shadcn";
 
 import { useAppTranslation } from "@/shared/i18n";
 import { ScopeTable } from "@/features/scope/components/ScopeListPanel/ScopeTable";

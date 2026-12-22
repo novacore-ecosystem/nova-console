@@ -1,6 +1,6 @@
 "use client";
 
-import { ContentPanel, PageSection, RelativeTime } from "@novacore/frontend-next-shadcn";
+import { ContentPanel, PageSection, RelativeTime } from "@novacore-ecosystem/frontend-next-shadcn";
 
 import { useAppTranslation, useLocale } from "@/shared/i18n";
 import { TenantStatusActions } from "@/features/tenant/components/TenantStatusActions";

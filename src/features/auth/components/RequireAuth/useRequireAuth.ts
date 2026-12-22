@@ -2,7 +2,7 @@
 
 import { useEffect } from "react";
 import { useRouter } from "next/navigation";
-import type { InitialAuthState } from "@novacore/frontend-next-shadcn";
+import type { InitialAuthState } from "@/features/auth/initial-auth-state";
 
 import { useSessionBootstrapQuery } from "@/features/auth/api/auth.queries";
 import { useSessionStore } from "@/shared/stores/session.store";

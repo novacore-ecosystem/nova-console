@@ -1,6 +1,6 @@
 "use client";
 
-import { AdminBreadcrumb, ErrorState, LoadingState, PageContainer, PageHeader } from "@novacore/frontend-next-shadcn";
+import { AdminBreadcrumb, ErrorState, LoadingState, PageContainer, PageHeader } from "@novacore-ecosystem/frontend-next-shadcn";
 
 import { useAppTranslation } from "@/shared/i18n";
 import { useTenantAppPage } from "@/features/tenant-app/components/TenantAppPage/useTenantAppPage";

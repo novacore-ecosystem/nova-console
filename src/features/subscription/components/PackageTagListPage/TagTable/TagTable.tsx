@@ -1,4 +1,4 @@
-import { Button, DataTable, type DataTableColumn } from "@novacore/frontend-next-shadcn";
+import { Button, DataTable, type DataTableColumn } from "@novacore-ecosystem/frontend-next-shadcn";
 
 import { useAppTranslation } from "@/shared/i18n";
 import type { PackageTagDto } from "@/services/subscription";

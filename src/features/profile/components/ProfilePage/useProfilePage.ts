@@ -43,5 +43,5 @@ export function useProfilePage() {
     }
   }
 
-  return { accountRows };
+  return { user, accountRows };
 }

@@ -1,6 +1,6 @@
 "use client";
 
-import { NotificationBell, type NotificationItem } from "@novacore/frontend-next-shadcn";
+import { NotificationBell, type NotificationItem } from "@novacore-ecosystem/frontend-next-shadcn";
 
 import { useAppTranslation } from "@/shared/i18n";
 import { useNotificationCenter } from "@/features/notification/components/NotificationCenter/useNotificationCenter";

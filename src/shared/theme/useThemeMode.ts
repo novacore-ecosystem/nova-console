@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback } from "react";
-import { useAdminTheme } from "@novacore/frontend-next-shadcn";
+import { useAdminTheme } from "@novacore-ecosystem/frontend-next-shadcn";
 
 import { writeStoredTheme, type ThemeChoice } from "@/shared/theme/theme-storage";
 

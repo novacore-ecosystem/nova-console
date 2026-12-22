@@ -51,7 +51,8 @@ export async function proxyToBackend(request: NextRequest): Promise<Response> {
       cache: "no-store",
       signal: AbortSignal.timeout(UPSTREAM_TIMEOUT_MS),
     });
-  } catch {
+  } catch (error) {
+    console.error(`[api-proxy] fetch to ${origin}${pathname} failed`, error);
     return Response.json({ success: false, message: "Backend is unreachable." }, { status: 502 });
   }
 

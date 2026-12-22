@@ -1,4 +1,4 @@
-import type { ApiResponse, CriteriaRequest } from "@novacore/frontend-foundation";
+import type { ApiResponse, CriteriaRequest } from "@novacore-ecosystem/frontend-foundation";
 
 import { httpClient, unwrapApiResponse } from "@/shared/lib/api/client";
 import { basePath, type DeadLetterService } from "@/services/dead-letter/_base";

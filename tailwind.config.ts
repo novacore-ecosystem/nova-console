@@ -1,7 +1,7 @@
 import type { Config } from "tailwindcss";
 
 // nova-console's own Tailwind build — utilities only (see globals.css). The shared
-// `@novacore/frontend-next-shadcn/styles.css` import already provides Preflight/base and
+// `@novacore-ecosystem/frontend-next-shadcn/styles.css` import already provides Preflight/base and
 // every vendored component's own styles, precompiled from that package's own source only
 // (it has no visibility into this app's source). Any Tailwind class written directly in
 // `src/**` needs THIS build to actually emit CSS for it — without it, such classes are

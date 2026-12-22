@@ -1,20 +1,30 @@
 "use client";
 
-import { Button, FormActions, FormField, PasswordInput } from "@novacore/frontend-next-shadcn";
+import { Button, FormActions, FormField, PasswordInput } from "@novacore-ecosystem/frontend-next-shadcn";
 
 import { Form, useFormErrorText } from "@/shared/forms";
 import { useAppTranslation } from "@/shared/i18n";
 import { useChangePasswordForm } from "@/features/profile/components/ProfilePage/ChangePasswordForm/useChangePasswordForm";
 
-export function ChangePasswordForm() {
+export interface ChangePasswordFormProps {
+  /** Called after the form is reset — returns the Password section to its normal (non-editing) state. */
+  onCancel?: () => void;
+}
+
+export function ChangePasswordForm({ onCancel }: ChangePasswordFormProps = {}) {
   const { t } = useAppTranslation();
   const errorText = useFormErrorText();
   const { form, onSubmit, isSubmitting, isWrongCurrentPassword, errorMessage, reset } =
     useChangePasswordForm();
   const {
     register,
-    formState: { errors, isDirty },
+    formState: { errors },
   } = form;
+
+  const handleCancel = () => {
+    reset();
+    onCancel?.();
+  };
 
   return (
     <Form form={form} onSubmit={onSubmit} className="grid max-w-xl gap-4">
@@ -74,7 +84,7 @@ export function ChangePasswordForm() {
         </p>
       ) : null}
       <FormActions>
-        <Button type="button" variant="outline" onClick={reset} disabled={!isDirty || isSubmitting}>
+        <Button type="button" variant="outline" onClick={handleCancel} disabled={isSubmitting}>
           {t("common.actions.cancel", "Cancel")}
         </Button>
         <Button type="submit" loading={isSubmitting}>

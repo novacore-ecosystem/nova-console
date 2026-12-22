@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ErrorState, PageSection, SkeletonList } from "@novacore/frontend-next-shadcn";
+import { ErrorState, PageSection, SkeletonList } from "@novacore-ecosystem/frontend-next-shadcn";
 
 import { useAppTranslation } from "@/shared/i18n";
 import { TenantStatusBadge } from "@/features/tenant/components/TenantStatusBadge";

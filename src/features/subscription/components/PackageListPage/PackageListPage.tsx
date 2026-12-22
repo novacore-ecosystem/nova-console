@@ -1,7 +1,7 @@
 "use client";
 
 import { Archive, CheckCircle2, Package } from "lucide-react";
-import { PageContainer, StatCard, StatCardRow } from "@novacore/frontend-next-shadcn";
+import { PageContainer, StatCard, StatCardRow } from "@novacore-ecosystem/frontend-next-shadcn";
 
 import { useAppTranslation, useLocale } from "@/shared/i18n";
 import { PackageListHeader } from "@/features/subscription/components/PackageListPage/PackageListHeader";

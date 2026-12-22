@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { AdminBreadcrumb, Button, PageHeader } from "@novacore/frontend-next-shadcn";
+import { AdminBreadcrumb, Button, PageHeader } from "@novacore-ecosystem/frontend-next-shadcn";
 
 import { useAppTranslation } from "@/shared/i18n";
 

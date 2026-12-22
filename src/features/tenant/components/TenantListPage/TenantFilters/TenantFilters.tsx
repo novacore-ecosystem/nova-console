@@ -1,6 +1,6 @@
-import type { CriteriaFilter, CriteriaSort } from "@novacore/frontend-foundation";
+import type { CriteriaFilter, CriteriaSort } from "@novacore-ecosystem/frontend-foundation";
 import { useMemo } from "react";
-import { AdvancedFilter, AdvancedSort, ColumnVisibility, FilterToolbar, SearchInput } from "@novacore/frontend-next-shadcn";
+import { AdvancedFilter, AdvancedSort, ColumnVisibility, FilterToolbar, SearchInput } from "@novacore-ecosystem/frontend-next-shadcn";
 
 import {
   buildTenantColumns,

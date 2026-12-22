@@ -1,6 +1,6 @@
 "use client";
 
-import { Button } from "@novacore/frontend-next-shadcn";
+import { Button } from "@novacore-ecosystem/frontend-next-shadcn";
 
 import { useAppTranslation } from "@/shared/i18n";
 import { useAppActions } from "@/features/app/components/AppListPage/AppActions/useAppActions";

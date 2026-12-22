@@ -1,6 +1,6 @@
 "use client";
 
-import { Button, ErrorState, FormActions, FormField, Input, PageSection, SkeletonList } from "@novacore/frontend-next-shadcn";
+import { Button, ErrorState, FormActions, FormField, Input, PageSection, SkeletonList } from "@novacore-ecosystem/frontend-next-shadcn";
 
 import { useAppTranslation } from "@/shared/i18n";
 import { useTenantStoragePanel } from "@/features/tenant/components/TenantDetailPage/TenantStoragePanel/useTenantStoragePanel";

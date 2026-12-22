@@ -1,4 +1,4 @@
-import { NotificationEndpoints, type ApiResponse } from "@novacore/frontend-foundation";
+import { NotificationEndpoints, type ApiResponse } from "@novacore-ecosystem/frontend-foundation";
 
 import { httpClient, unwrapApiResponse } from "@/shared/lib/api/client";
 import {
@@ -8,7 +8,7 @@ import {
 import type { CursorPage, NotificationDto } from "@/services/notification/types";
 
 /**
- * `NotificationEndpoints.list` (`@novacore/frontend-foundation`) — newest first; pass the previous
+ * `NotificationEndpoints.list` (`@novacore-ecosystem/frontend-foundation`) — newest first; pass the previous
  * page's `nextCursor` (omit for the first page). Uses `httpClient.get` + this app's own
  * `unwrapApiResponse`/mapper (not `httpClient.execute`): the backend's `status`/`priority` enums
  * arrive as ordinals or names depending on serializer config, which `NotificationSummary`'s typed

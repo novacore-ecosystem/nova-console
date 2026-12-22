@@ -8,8 +8,8 @@ import {
   Settings,
   Languages,
 } from "lucide-react";
-import { Permissions } from "@novacore/frontend-foundation";
-import type { NavigationGroup } from "@novacore/frontend-next-shadcn";
+import { Permissions } from "@/shared/authorization/permissions";
+import type { NavigationGroup } from "@novacore-ecosystem/frontend-next-shadcn";
 
 import type { AppTranslate } from "@/shared/i18n";
 

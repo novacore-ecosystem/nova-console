@@ -5,7 +5,7 @@ import {
   StatusBadge,
   type DataTableColumn,
   type DataTablePaginationState,
-} from "@novacore/frontend-next-shadcn";
+} from "@novacore-ecosystem/frontend-next-shadcn";
 
 import { useAppTranslation } from "@/shared/i18n";
 import type { PackageGroupDto, PackageSummaryDto, PackageTagDto } from "@/services/subscription";

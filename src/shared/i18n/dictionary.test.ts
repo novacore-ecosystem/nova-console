@@ -4,7 +4,7 @@ import {
   createTranslator,
   TRANSLATION_RESOURCES,
   type Locale,
-} from "@novacore/frontend-foundation";
+} from "@novacore-ecosystem/frontend-foundation";
 import { describe, expect, it } from "vitest";
 
 import { flattenDictionary } from "@/shared/i18n/flatten";
@@ -60,6 +60,7 @@ describe("application dictionary", () => {
       "profile.account.name",
       "profile.account.email",
       "profile.account.roles",
+      "profile.avatar.errors.invalidFile",
     ];
     for (const locale of LOCALES)
       for (const key of dynamic) expect(flat(locale)[key], `${locale}: ${key}`).toBeTruthy();
@@ -80,7 +81,7 @@ describe("application dictionary", () => {
   it("resolves and interpolates through the shared translator per locale, falling back to English defaults", () => {
     const translate = (locale: Locale) =>
       createTranslator(
-        { application: APP_DICTIONARY, fallback: TRANSLATION_RESOURCES },
+        { layers: [APP_DICTIONARY, TRANSLATION_RESOURCES] },
         { locale, onMissingKey: "key" },
       );
 

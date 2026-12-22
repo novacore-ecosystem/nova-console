@@ -1,6 +1,6 @@
 export type HubStatus = "idle" | "connecting" | "connected" | "reconnecting" | "offline";
 
-/** The slice of `RealtimeClient` (`@novacore/frontend-foundation`) the manager needs — narrow so tests can fake it. */
+/** The slice of `RealtimeClient` (`@novacore-ecosystem/frontend-foundation`) the manager needs — narrow so tests can fake it. */
 export interface HubTransport {
   connect(): Promise<void>;
   disconnect(): Promise<void>;

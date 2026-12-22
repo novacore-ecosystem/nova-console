@@ -1,6 +1,6 @@
 "use client";
 
-import { StatusBadge } from "@novacore/frontend-next-shadcn";
+import { StatusBadge } from "@novacore-ecosystem/frontend-next-shadcn";
 
 import { useAppTranslation } from "@/shared/i18n";
 import type { TenantStatus } from "@/services/tenant";

@@ -1,7 +1,7 @@
 "use client";
 
-import { Permissions } from "@novacore/frontend-foundation";
-import { AdminBreadcrumb, Button, ConfirmDialog, ContentPanel, HowTo, PageContainer, PageHeader } from "@novacore/frontend-next-shadcn";
+import { Permissions } from "@/shared/authorization/permissions";
+import { AdminBreadcrumb, Button, ConfirmDialog, ContentPanel, HowTo, PageContainer, PageHeader } from "@novacore-ecosystem/frontend-next-shadcn";
 
 import { useAppTranslation } from "@/shared/i18n";
 import { usePermissionCheck } from "@/features/auth";

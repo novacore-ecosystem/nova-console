@@ -1,4 +1,4 @@
-import type { CriteriaRequest, PaginatedResult } from "@novacore/frontend-foundation";
+import type { CriteriaRequest, PaginatedResult } from "@novacore-ecosystem/frontend-foundation";
 
 import {
   getDeadLetter,

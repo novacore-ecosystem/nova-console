@@ -1,6 +1,6 @@
 "use client";
 
-import { ContentPanel, PageSection, StatusBadge } from "@novacore/frontend-next-shadcn";
+import { ContentPanel, PageSection, StatusBadge } from "@novacore-ecosystem/frontend-next-shadcn";
 
 import { useAppTranslation } from "@/shared/i18n";
 import type { AppDetailDto } from "@/services/app";

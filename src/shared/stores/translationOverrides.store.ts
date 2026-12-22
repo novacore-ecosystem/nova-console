@@ -1,5 +1,5 @@
 import { create } from "zustand";
-import type { Locale } from "@novacore/frontend-foundation";
+import type { Locale } from "@novacore-ecosystem/frontend-foundation";
 
 interface TranslationOverridesState {
   overridesByLocale: Partial<Record<Locale, Record<string, string>>>;

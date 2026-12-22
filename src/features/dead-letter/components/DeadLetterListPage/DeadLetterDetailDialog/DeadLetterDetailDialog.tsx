@@ -1,6 +1,6 @@
 "use client";
 
-import { Permissions } from "@novacore/frontend-foundation";
+import { Permissions } from "@/shared/authorization/permissions";
 import {
   Button,
   DataTable,
@@ -12,7 +12,7 @@ import {
   LoadingState,
   RelativeTime,
   Textarea,
-} from "@novacore/frontend-next-shadcn";
+} from "@novacore-ecosystem/frontend-next-shadcn";
 
 import { useAppTranslation, useLocale } from "@/shared/i18n";
 import { usePermissionCheck } from "@/features/auth";

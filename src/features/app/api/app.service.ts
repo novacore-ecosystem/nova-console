@@ -1,4 +1,4 @@
-import type { PaginatedResult } from "@novacore/frontend-foundation";
+import type { PaginatedResult } from "@novacore-ecosystem/frontend-foundation";
 
 import {
   createApp,

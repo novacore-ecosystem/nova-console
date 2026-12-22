@@ -1,14 +1,14 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { applyCriteriaFilters, applyCriteriaSorts, type CriteriaFilter, type CriteriaSort } from "@novacore/frontend-foundation";
+import { applyCriteriaFilters, applyCriteriaSorts, type CriteriaFilter, type CriteriaSort } from "@novacore-ecosystem/frontend-foundation";
 import {
   fromPaginatedResult,
   usePersistentState,
   useDebouncedValue,
   type DataTablePaginationState,
   type DataTableSortState,
-} from "@novacore/frontend-next-shadcn";
+} from "@novacore-ecosystem/frontend-next-shadcn";
 
 import { useQuery } from "@tanstack/react-query";
 

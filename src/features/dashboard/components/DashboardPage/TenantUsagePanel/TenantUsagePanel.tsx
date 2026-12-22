@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { EmptyState, ErrorState, PageSection, SkeletonList } from "@novacore/frontend-next-shadcn";
+import { EmptyState, ErrorState, PageSection, SkeletonList } from "@novacore-ecosystem/frontend-next-shadcn";
 
 import { useAppTranslation } from "@/shared/i18n";
 import { usePlatformCapacity } from "@/features/dashboard/components/DashboardPage/usePlatformCapacity";

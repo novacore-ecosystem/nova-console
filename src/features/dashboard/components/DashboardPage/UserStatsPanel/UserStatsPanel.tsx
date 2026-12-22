@@ -1,7 +1,7 @@
 "use client";
 
 import { useQuery } from "@tanstack/react-query";
-import { Button, ErrorState, PageSection, SkeletonList, StatCard, StatCardRow } from "@novacore/frontend-next-shadcn";
+import { Button, ErrorState, PageSection, SkeletonList, StatCard, StatCardRow } from "@novacore-ecosystem/frontend-next-shadcn";
 import { RefreshCw, UserCheck, UserX, Users } from "lucide-react";
 
 import { useAppTranslation, useLocale } from "@/shared/i18n";
