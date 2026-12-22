@@ -21,6 +21,7 @@ export function useTenantConnectionsPanel(tenantId: string) {
   const [serviceCode, setServiceCode] = useState("");
   const [name, setName] = useState(DEFAULT_NAME);
   const [connectionString, setConnectionString] = useState("");
+  const [saveCount, setSaveCount] = useState(0);
 
   const list = useQuery({
     queryKey: key,
@@ -40,6 +41,7 @@ export function useTenantConnectionsPanel(tenantId: string) {
       }),
     onSuccess: () => {
       setConnectionString("");
+      setSaveCount((n) => n + 1);
       refresh();
     },
   });
@@ -52,6 +54,9 @@ export function useTenantConnectionsPanel(tenantId: string) {
   });
 
   const connections = list.data ?? [];
+  const existing = connections.find(
+    (c) => c.serviceCode === serviceCode.trim() && c.name === name.trim(),
+  );
   const hasTarget = serviceCode.trim().length > 0 && name.trim().length > 0;
   const canSave = hasTarget && connectionString.length > 0;
   const isEveryCheckSucceeded =
@@ -66,6 +71,9 @@ export function useTenantConnectionsPanel(tenantId: string) {
     setName,
     connectionString,
     setConnectionString,
+    existingMaskedValue: existing?.maskedValue ?? null,
+    isExisting: existing !== undefined,
+    secretKey: `${serviceCode}/${name}/${saveCount}`,
     canSave,
     canCheck: hasTarget,
     canInitialize: isEveryCheckSucceeded,

@@ -411,6 +411,13 @@ export const zhCN = {
       submit: "创建租户",
       title: "新建租户",
     },
+    secret: {
+      enterNew: "输入新值",
+      keepCurrent: "保留当前值",
+      newValue: "新值",
+      confirmValue: "确认新值",
+      mismatch: "两次输入不一致",
+    },
     syncEvents: {
       open: "同步事件",
       title: "同步事件",

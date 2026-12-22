@@ -1,6 +1,6 @@
 "use client";
 
-import { Button, FormActions, FormField, Input, PageSection } from "@novacore-ecosystem/frontend-next-shadcn";
+import { Button, FormActions, FormField, Input, PageSection, SecretField } from "@novacore-ecosystem/frontend-next-shadcn";
 
 import { useAppTranslation } from "@/shared/i18n";
 import { TenantSyncEventsDialog } from "./components";
@@ -23,13 +23,30 @@ export function TenantConnectionsPanel({ tenantId }: { tenantId: string }) {
           <Input id="connectionName" value={panel.name} onChange={(e) => panel.setName(e.target.value)} />
         </FormField>
         <FormField label={t("tenant.connections.value", "New connection string")} htmlFor="connectionString">
-          <Input
-            id="connectionString"
-            type="password"
-            autoComplete="new-password"
-            value={panel.connectionString}
-            onChange={(e) => panel.setConnectionString(e.target.value)}
-          />
+          {panel.isExisting ? (
+            <SecretField
+              key={panel.secretKey}
+              id="connectionString"
+              maskedValue={panel.existingMaskedValue}
+              onChange={(v) => panel.setConnectionString(v ?? "")}
+              labels={{
+                enterNew: t("secret.enterNew", "Enter new value"),
+                cancel: t("secret.keepCurrent", "Keep current value"),
+                newValue: t("secret.newValue", "New value"),
+                confirmValue: t("secret.confirmValue", "Confirm new value"),
+                mismatch: t("secret.mismatch", "Values do not match"),
+              }}
+            />
+          ) : (
+            <Input
+              key={panel.secretKey}
+              id="connectionString"
+              type="password"
+              autoComplete="new-password"
+              value={panel.connectionString}
+              onChange={(e) => panel.setConnectionString(e.target.value)}
+            />
+          )}
         </FormField>
         {panel.error ? (
           <p role="alert" className="text-sm text-destructive">

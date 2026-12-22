@@ -413,6 +413,13 @@ export const en = {
       submit: "Create tenant",
       title: "New tenant",
     },
+    secret: {
+      enterNew: "Enter new value",
+      keepCurrent: "Keep current value",
+      newValue: "New value",
+      confirmValue: "Confirm new value",
+      mismatch: "Values do not match",
+    },
     syncEvents: {
       open: "Sync events",
       title: "Sync events",

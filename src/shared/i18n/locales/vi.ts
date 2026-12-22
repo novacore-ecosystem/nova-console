@@ -416,6 +416,13 @@ export const vi = {
       submit: "Tạo tenant",
       title: "Tenant mới",
     },
+    secret: {
+      enterNew: "Nhập giá trị mới",
+      keepCurrent: "Giữ giá trị hiện tại",
+      newValue: "Giá trị mới",
+      confirmValue: "Xác nhận giá trị mới",
+      mismatch: "Hai giá trị không khớp",
+    },
     syncEvents: {
       open: "Sự kiện đồng bộ",
       title: "Sự kiện đồng bộ",
