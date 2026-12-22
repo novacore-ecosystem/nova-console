@@ -4,3 +4,10 @@ export { createTenant, type CreateTenantInput } from "./createTenant";
 export { updateTenant, type UpdateTenantInput } from "./updateTenant";
 export { setTenantStatus } from "./setTenantStatus";
 export type { TenantSummaryDto, TenantDetailDto, TenantStatus } from "./types";
+export { setTenantConnection } from "./setTenantConnection";
+export { checkTenantConnection } from "./checkTenantConnection";
+export type {
+  SetTenantConnectionInput,
+  ConnectionCheckResultDto,
+  ConnectionCheckStatus,
+} from "./types";

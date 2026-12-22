@@ -23,3 +23,20 @@ export interface TenantDetailDto {
   createdAt: string;
   updatedAt: string;
 }
+
+/** Mirrors Tenancy's `SetTenantConnectionRequest`. */
+export interface SetTenantConnectionInput {
+  serviceCode: string;
+  name: string;
+  provider: "PostgreSql";
+  connectionString: string;
+}
+
+export type ConnectionCheckStatus = "Succeeded" | "Failed";
+
+/** Mirrors Tenancy's `ConnectionCheckResultDto`. */
+export interface ConnectionCheckResultDto {
+  status: ConnectionCheckStatus;
+  checkedAt: string;
+  error: string | null;
+}
