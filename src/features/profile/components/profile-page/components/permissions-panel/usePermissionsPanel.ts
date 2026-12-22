@@ -15,7 +15,7 @@ export interface PermissionGroupSummary {
 /**
  * Reads straight off the session (already loaded at bootstrap, same source `usePermissionCheck`
  * uses) rather than issuing a separate request — this app has no "fetch my own permissions"
- * endpoint distinct from the session/`/me` response (`services/auth/getCurrentUser.dev-adapter.ts`),
+ * endpoint distinct from the session/`/me` response (`services/auth/getCurrentUser.ts`),
  * so there's nothing to load/error here the way the Angular reference's separate HTTP call has.
  *
  * Permission keys are grouped by module exactly like `PermissionScopePanel`'s read-only summary
