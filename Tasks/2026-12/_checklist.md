@@ -7,5 +7,5 @@
 - [x] 2026-12-005 Document the scope ceiling contract for nova-account (2026-12-005-tenant-scope-contract.md)
 - [x] 2026-12-006 SSO: sign in through the account service (2026-12-006-sso-login-via-accounts.md)
 - [x] 2026-12-007 Split render and logic into use<Name> hooks (2026-12-007-ui-logic-hooks.md)
-- [ ] 2026-12-008 Tenant service DB config: check connection, init DB, event list (2026-12-008-db-config-actions.md)
+- [x] 2026-12-008 Tenant service DB config: check connection, init DB, event list (2026-12-008-db-config-actions.md)
 - [ ] 2026-12-009 Sensitive config fields: masked, locked, send only when changed (2026-12-009-sensitive-field-editing.md)
