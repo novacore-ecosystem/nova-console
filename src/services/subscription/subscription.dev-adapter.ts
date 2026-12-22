@@ -6,7 +6,7 @@ import type {
   PackageStatus,
   PackageSummaryDto,
   PackageTagDto,
-} from "@/services/subscription/types";
+} from "./types";
 
 /**
  * DEV ADAPTER — isolated by design, same pattern as `services/scope/scope.dev-adapter.ts`

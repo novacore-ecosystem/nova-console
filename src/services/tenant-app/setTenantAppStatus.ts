@@ -1,7 +1,7 @@
 import type { ApiResponse } from "@novacore-ecosystem/frontend-foundation";
 
 import { httpClient, unwrapApiResponse } from "@/shared/lib/api/client";
-import type { TenantAppStatus } from "@/services/tenant-app/types";
+import type { TenantAppStatus } from "./types";
 
 /** `PUT /tenancy/admin/tenant-apps/{id}/status`, `tenant:manage`. */
 export async function setTenantAppStatus(

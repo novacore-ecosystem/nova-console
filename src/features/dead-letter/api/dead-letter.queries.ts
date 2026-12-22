@@ -3,7 +3,7 @@
 import type { CriteriaRequest } from "@novacore-ecosystem/frontend-foundation";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 
-import { deadLetterService } from "@/features/dead-letter/api/dead-letter.service";
+import { deadLetterService } from "./dead-letter.service";
 import type { DeadLetterService } from "@/services/dead-letter";
 
 export const deadLetterKeys = {

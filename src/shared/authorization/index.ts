@@ -1,1 +1,1 @@
-export { humanizePermissionKey } from "@/shared/authorization/humanizePermissionKey";
+export { humanizePermissionKey } from "./humanizePermissionKey";

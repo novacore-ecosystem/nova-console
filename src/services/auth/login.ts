@@ -1,7 +1,7 @@
 import type { ApiResponse } from "@novacore-ecosystem/frontend-foundation";
 
 import { httpClient, unwrapApiResponse } from "@/shared/lib/api/client";
-import { BASE_PATH } from "@/services/auth/_base";
+import { BASE_PATH } from "./_base";
 
 /** Operator credentials; an operator is a host account of the account service */
 export interface LoginRequestDto {

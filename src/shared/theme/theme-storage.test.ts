@@ -7,7 +7,7 @@ import {
   THEME_INIT_SCRIPT,
   THEME_STORAGE_KEY,
   writeStoredTheme,
-} from "@/shared/theme/theme-storage";
+} from "./theme-storage";
 
 function stubWindow(stored: string | null, prefersDark: boolean) {
   const store = new Map<string, string>(stored === null ? [] : [[THEME_STORAGE_KEY, stored]]);

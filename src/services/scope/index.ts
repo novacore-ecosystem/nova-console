@@ -1,4 +1,4 @@
-export type { ScopeRecord } from "@/services/scope/types";
+export type { ScopeRecord } from "./types";
 export {
   getScopes,
   createScope,
@@ -6,4 +6,4 @@ export {
   setScopeActive,
   type CreateScopeInput,
   type UpdateScopeInput,
-} from "@/services/scope/scope.dev-adapter";
+} from "./scope.dev-adapter";

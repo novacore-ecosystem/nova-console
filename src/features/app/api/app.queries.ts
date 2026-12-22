@@ -2,7 +2,7 @@
 
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 
-import { appService } from "@/features/app/api/app.service";
+import { appService } from "./app.service";
 import type { CreateAppInput, ListAppsParams, UpdateAppInput } from "@/services/app";
 
 export const appKeys = {

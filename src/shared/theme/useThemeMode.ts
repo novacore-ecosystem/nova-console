@@ -3,7 +3,7 @@
 import { useCallback } from "react";
 import { useAdminTheme } from "@novacore-ecosystem/frontend-next-shadcn";
 
-import { writeStoredTheme, type ThemeChoice } from "@/shared/theme/theme-storage";
+import { writeStoredTheme, type ThemeChoice } from "./theme-storage";
 
 /** The one place a theme choice is applied and persisted — header menu and Settings both go through it. */
 export function useThemeMode() {

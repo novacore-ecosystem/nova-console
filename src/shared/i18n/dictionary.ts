@@ -1,8 +1,8 @@
 import type { TranslationDictionary } from "@novacore-ecosystem/frontend-foundation";
 
-import { en } from "@/shared/i18n/locales/en";
-import { vi } from "@/shared/i18n/locales/vi";
-import { zhCN } from "@/shared/i18n/locales/zh-CN";
+import { en } from "./locales/en";
+import { vi } from "./locales/vi";
+import { zhCN } from "./locales/zh-CN";
 
 /**
  * nova-console's own application dictionary, layered above frontend-foundation's

@@ -1,8 +1,8 @@
 import type { ApiResponse, PaginatedResult } from "@novacore-ecosystem/frontend-foundation";
 
 import { httpClient, unwrapApiResponse } from "@/shared/lib/api/client";
-import { BASE_PATH } from "@/services/app/_base";
-import type { AppSummaryDto } from "@/services/app/types";
+import { BASE_PATH } from "./_base";
+import type { AppSummaryDto } from "./types";
 
 export interface ListAppsParams {
   search?: string;

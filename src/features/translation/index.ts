@@ -1,1 +1,1 @@
-export { TranslationBrowserPage } from "@/features/translation/components/TranslationBrowserPage";
+export { TranslationBrowserPage } from "./components/translation-browser-page";

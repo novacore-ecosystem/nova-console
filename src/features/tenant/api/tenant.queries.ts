@@ -2,7 +2,7 @@
 
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 
-import { tenantService } from "@/features/tenant/api/tenant.service";
+import { tenantService } from "./tenant.service";
 import type {
   CreateTenantInput,
   ListTenantsParams,

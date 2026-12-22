@@ -1,4 +1,4 @@
-export { getStorageOverview } from "@/services/platform/getStorageOverview";
-export { getTenantsOverview } from "@/services/platform/getTenantsOverview";
-export { getUserStats } from "@/services/platform/getUserStats";
-export type * from "@/services/platform/types";
+export { getStorageOverview } from "./getStorageOverview";
+export { getTenantsOverview } from "./getTenantsOverview";
+export { getUserStats } from "./getUserStats";
+export type * from "./types";

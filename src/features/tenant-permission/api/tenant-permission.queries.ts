@@ -2,7 +2,7 @@
 
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 
-import { tenantPermissionService } from "@/features/tenant-permission/api/tenant-permission.service";
+import { tenantPermissionService } from "./tenant-permission.service";
 import { setTenantPermissionBoundaryEnabled } from "@/services/tenant-permission";
 
 export const tenantPermissionKeys = {

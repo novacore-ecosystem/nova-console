@@ -1,4 +1,4 @@
-export { useAppForm } from "@/shared/forms/useAppForm";
-export { useFormErrorText } from "@/shared/forms/useFormErrorText";
-export { msg, parseValidationMessage } from "@/shared/forms/validation-message";
-export { Form } from "@/shared/forms/Form";
+export { useAppForm } from "./useAppForm";
+export { useFormErrorText } from "./useFormErrorText";
+export { msg, parseValidationMessage } from "./validation-message";
+export { Form } from "./form";

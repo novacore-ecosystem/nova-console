@@ -5,7 +5,7 @@ import { listMyNotifications } from "@/services/notification";
 import {
   NOTIFICATION_PAGE_SIZE,
   notificationListOptions,
-} from "@/features/notification/api/notification.queries";
+} from "./notification.queries";
 import type { CursorPage, NotificationDto } from "@/services/notification";
 
 vi.mock("@/services/notification", () => ({

@@ -1,0 +1,1 @@
+export { TenantAppPage } from "./TenantAppPage";

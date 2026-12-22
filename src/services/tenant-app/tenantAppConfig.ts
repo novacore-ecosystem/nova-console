@@ -1,7 +1,7 @@
 import type { ApiResponse } from "@novacore-ecosystem/frontend-foundation";
 
 import { httpClient, unwrapApiResponse } from "@/shared/lib/api/client";
-import type { ConfigOwnerDto, RegistrationSettings, ResourceDto, TenantAppDetailDto } from "@/services/tenant-app/types";
+import type { ConfigOwnerDto, RegistrationSettings, ResourceDto, TenantAppDetailDto } from "./types";
 
 /** Levels that hold config: an app, or the grant of an app to a tenant */
 export type ConfigOwner = "apps" | "tenant-apps";

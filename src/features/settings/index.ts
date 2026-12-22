@@ -1,1 +1,1 @@
-export { SettingsPage } from "@/features/settings/components/SettingsPage";
+export { SettingsPage } from "./components/settings-page";

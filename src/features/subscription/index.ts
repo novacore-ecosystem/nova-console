@@ -1,4 +1,4 @@
-export { PackageListPage } from "@/features/subscription/components/PackageListPage";
-export { PackagePage } from "@/features/subscription/components/PackagePage";
-export { PackageGroupListPage } from "@/features/subscription/components/PackageGroupListPage";
-export { PackageTagListPage } from "@/features/subscription/components/PackageTagListPage";
+export { PackageListPage } from "./components/package-list-page";
+export { PackagePage } from "./components/package-page";
+export { PackageGroupListPage } from "./components/package-group-list-page";
+export { PackageTagListPage } from "./components/package-tag-list-page";

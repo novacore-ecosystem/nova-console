@@ -1,2 +1,2 @@
-export { TenantPermissionPage } from "@/features/tenant-permission/components/TenantPermissionPage";
-export { useTenantPermissionScopeQuery } from "@/features/tenant-permission/api/tenant-permission.queries";
+export { TenantPermissionPage } from "./components/tenant-permission-page";
+export { useTenantPermissionScopeQuery } from "./api/tenant-permission.queries";

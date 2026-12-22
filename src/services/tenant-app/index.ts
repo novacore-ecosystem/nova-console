@@ -1,5 +1,5 @@
-export { listTenantApps } from "@/services/tenant-app/listTenantApps";
-export { setTenantAppStatus } from "@/services/tenant-app/setTenantAppStatus";
+export { listTenantApps } from "./listTenantApps";
+export { setTenantAppStatus } from "./setTenantAppStatus";
 export {
   getTenantApp,
   getConfigOwner,
@@ -11,7 +11,7 @@ export {
   getResource,
   mergeResource,
   BASE_LANGUAGE,
-} from "@/services/tenant-app/tenantAppConfig";
+} from "./tenantAppConfig";
 export type {
   TenantAppListItemDto,
   TenantAppStatus,
@@ -19,4 +19,4 @@ export type {
   ResourceDto,
   RegistrationSettings,
   ConfigOwnerDto,
-} from "@/services/tenant-app/types";
+} from "./types";

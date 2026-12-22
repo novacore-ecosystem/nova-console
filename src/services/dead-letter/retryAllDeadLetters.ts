@@ -1,8 +1,8 @@
 import type { ApiResponse, CriteriaRequest } from "@novacore-ecosystem/frontend-foundation";
 
 import { httpClient, unwrapApiResponse } from "@/shared/lib/api/client";
-import { basePath, type DeadLetterService } from "@/services/dead-letter/_base";
-import type { RetryDeadLettersSummaryDto } from "@/services/dead-letter/types";
+import { basePath, type DeadLetterService } from "./_base";
+import type { RetryDeadLettersSummaryDto } from "./types";
 
 /** `POST /{service}/deadletters/retry-all` — real endpoint, `system:messaging-requeue`. Retries every row matching an optional filter, capped at 500 server-side. */
 export async function retryAllDeadLetters(

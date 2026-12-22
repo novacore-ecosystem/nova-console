@@ -2,7 +2,7 @@
 
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 
-import { scopeService } from "@/features/scope/api/scope.service";
+import { scopeService } from "./scope.service";
 import type { CreateScopeInput, UpdateScopeInput } from "@/services/scope";
 
 export const scopeKeys = {

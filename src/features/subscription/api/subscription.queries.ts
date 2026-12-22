@@ -2,7 +2,7 @@
 
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 
-import { subscriptionService } from "@/features/subscription/api/subscription.service";
+import { subscriptionService } from "./subscription.service";
 import type {
   CreatePackageInput,
   ListPackagesParams,

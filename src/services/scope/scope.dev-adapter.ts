@@ -1,4 +1,4 @@
-import type { ScopeRecord } from "@/services/scope/types";
+import type { ScopeRecord } from "./types";
 
 /**
  * DEV ADAPTER — isolated by design, see docs/decisions/README.md ("Scope Management is

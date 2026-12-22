@@ -3,7 +3,7 @@
 import { useCallback } from "react";
 
 import { useAppTranslation } from "@/shared/i18n";
-import { parseValidationMessage } from "@/shared/forms/validation-message";
+import { parseValidationMessage } from "./validation-message";
 
 /** Wrap a field's `errors.x?.message` with this — see `validation-message.ts` for the message format. */
 export function useFormErrorText() {

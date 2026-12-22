@@ -1,8 +1,8 @@
 import type { ApiResponse } from "@novacore-ecosystem/frontend-foundation";
 
 import { httpClient, unwrapApiResponse } from "@/shared/lib/api/client";
-import { BASE_PATH } from "@/services/tenant/_base";
-import type { TenantStatus } from "@/services/tenant/types";
+import { BASE_PATH } from "./_base";
+import type { TenantStatus } from "./types";
 
 /** `PUT /tenancy/admin/tenants/{id}/status`, `tenant:manage`. */
 export async function setTenantStatus(id: string, status: TenantStatus): Promise<void> {

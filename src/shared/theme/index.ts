@@ -1,4 +1,4 @@
-export { useThemeMode } from "@/shared/theme/useThemeMode";
+export { useThemeMode } from "./useThemeMode";
 export {
   THEME_INIT_SCRIPT,
   THEME_STORAGE_KEY,
@@ -7,4 +7,4 @@ export {
   resolveInitialTheme,
   writeStoredTheme,
   type ThemeChoice,
-} from "@/shared/theme/theme-storage";
+} from "./theme-storage";

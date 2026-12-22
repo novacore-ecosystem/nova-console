@@ -3,7 +3,7 @@ import { describe, expect, it } from "vitest";
 import {
   mapNotificationPush,
   mapNotificationSummary,
-} from "@/services/notification/notification.mappers";
+} from "./notification.mappers";
 
 describe("notification mappers", () => {
   it("maps ordinal and named enums from the list endpoint", () => {

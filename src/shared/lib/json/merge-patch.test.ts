@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { buildMergePatch } from "@/shared/lib/json/merge-patch";
+import { buildMergePatch } from "./merge-patch";
 
 describe("buildMergePatch", () => {
   it("returns null when nothing changed", () => {

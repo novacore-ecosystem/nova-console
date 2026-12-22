@@ -1,7 +1,7 @@
 import type { ApiResponse } from "@novacore-ecosystem/frontend-foundation";
 
 import { httpClient, unwrapApiResponse } from "@/shared/lib/api/client";
-import { BASE_PATH } from "@/services/tenant/_base";
+import { BASE_PATH } from "./_base";
 
 export interface UpdateTenantInput {
   name: string;

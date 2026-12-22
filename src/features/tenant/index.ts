@@ -1,5 +1,5 @@
-export { TenantListPage } from "@/features/tenant/components/TenantListPage";
-export { TenantDetailPage } from "@/features/tenant/components/TenantDetailPage";
-export { TenantPage } from "@/features/tenant/components/TenantPage";
-export { useTenantsQuery, useTenantQuery } from "@/features/tenant/api/tenant.queries";
+export { TenantListPage } from "./components/tenant-list-page";
+export { TenantDetailPage } from "./components/tenant-detail-page";
+export { TenantPage } from "./components/tenant-page";
+export { useTenantsQuery, useTenantQuery } from "./api/tenant.queries";
 export type { TenantSummaryDto, TenantDetailDto } from "@/services/tenant";

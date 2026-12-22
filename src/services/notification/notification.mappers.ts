@@ -3,7 +3,7 @@ import type {
   NotificationDto,
   NotificationPriority,
   NotificationStatus,
-} from "@/services/notification/types";
+} from "./types";
 
 /** Notification.Domain enums, by ordinal — the API may send ordinals or names depending on serializer config, so both are accepted. */
 const STATUS_BY_ORDINAL: Record<number, NotificationStatus> = {

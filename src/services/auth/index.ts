@@ -1,5 +1,5 @@
-export { login, type LoginRequestDto } from "@/services/auth/login";
-export { logout } from "@/services/auth/logout";
-export { changePassword, type ChangePasswordRequestDto } from "@/services/auth/changePassword";
-export { refreshToken } from "@/services/auth/refreshToken";
-export { getCurrentUser, type CurrentUser } from "@/services/auth/getCurrentUser.dev-adapter";
+export { login, type LoginRequestDto } from "./login";
+export { logout } from "./logout";
+export { changePassword, type ChangePasswordRequestDto } from "./changePassword";
+export { refreshToken } from "./refreshToken";
+export { getCurrentUser, type CurrentUser } from "./getCurrentUser.dev-adapter";

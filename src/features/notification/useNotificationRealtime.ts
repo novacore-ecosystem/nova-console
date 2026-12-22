@@ -7,7 +7,7 @@ import { notificationHub } from "@/shared/lib/realtime";
 import {
   applyNotificationPush,
   resyncNotifications,
-} from "@/features/notification/notification.realtime";
+} from "./notification.realtime";
 
 /**
  * Owns the `GlobalHub` connection for the lifetime of an authenticated user: connects once the

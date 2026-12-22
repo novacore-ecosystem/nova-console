@@ -5,7 +5,7 @@ export type {
   PackageStatus,
   PackageSummaryDto,
   PackageDetailDto,
-} from "@/services/subscription/types";
+} from "./types";
 export {
   listPackages,
   getPackage,
@@ -24,4 +24,4 @@ export {
   type UpdatePackageInput,
   type UpsertGroupInput,
   type UpsertTagInput,
-} from "@/services/subscription/subscription.dev-adapter";
+} from "./subscription.dev-adapter";

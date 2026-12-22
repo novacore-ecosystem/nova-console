@@ -4,8 +4,8 @@ import { httpClient, unwrapApiResponse } from "@/shared/lib/api/client";
 import {
   mapNotificationSummary,
   type RawNotificationSummary,
-} from "@/services/notification/notification.mappers";
-import type { CursorPage, NotificationDto } from "@/services/notification/types";
+} from "./notification.mappers";
+import type { CursorPage, NotificationDto } from "./types";
 
 /**
  * `NotificationEndpoints.list` (`@novacore-ecosystem/frontend-foundation`) — newest first; pass the previous

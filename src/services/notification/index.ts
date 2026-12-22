@@ -1,13 +1,13 @@
-export { listMyNotifications } from "@/services/notification/listMyNotifications";
-export { getUnreadNotificationCount } from "@/services/notification/getUnreadNotificationCount";
-export { markNotificationAsRead } from "@/services/notification/markNotificationAsRead";
+export { listMyNotifications } from "./listMyNotifications";
+export { getUnreadNotificationCount } from "./getUnreadNotificationCount";
+export { markNotificationAsRead } from "./markNotificationAsRead";
 export {
   mapNotificationPush,
   mapNotificationSummary,
-} from "@/services/notification/notification.mappers";
+} from "./notification.mappers";
 export type {
   CursorPage,
   NotificationDto,
   NotificationPriority,
   NotificationStatus,
-} from "@/services/notification/types";
+} from "./types";

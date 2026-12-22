@@ -1,7 +1,7 @@
 import type { ApiResponse } from "@novacore-ecosystem/frontend-foundation";
 
 import { httpClient, unwrapApiResponse } from "@/shared/lib/api/client";
-import type { TenantAppListItemDto } from "@/services/tenant-app/types";
+import type { TenantAppListItemDto } from "./types";
 
 /** `GET /tenancy/admin/tenants/{tenantId}/apps`, `tenant:view`. */
 export async function listTenantApps(tenantId: string): Promise<TenantAppListItemDto[]> {

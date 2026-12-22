@@ -1,1 +1,1 @@
-export { ProfilePage } from "@/features/profile/components/ProfilePage";
+export { ProfilePage } from "./components/profile-page";

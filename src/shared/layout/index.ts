@@ -1,1 +1,1 @@
-export { AdminShell } from "@/shared/layout/AdminShell";
+export { AdminShell } from "./admin-shell";

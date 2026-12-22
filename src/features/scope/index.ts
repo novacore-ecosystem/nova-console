@@ -1,1 +1,1 @@
-export { ScopeListPanel } from "@/features/scope/components/ScopeListPanel";
+export { ScopeListPanel } from "./components/scope-list-panel";

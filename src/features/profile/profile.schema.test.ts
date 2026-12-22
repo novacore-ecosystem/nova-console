@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { changePasswordSchema } from "@/features/profile/profile.schema";
+import { changePasswordSchema } from "./profile.schema";
 
 const parse = (values: { currentPassword: string; newPassword: string; confirmPassword: string }) =>
   changePasswordSchema.safeParse(values);

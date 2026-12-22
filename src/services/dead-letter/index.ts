@@ -1,9 +1,9 @@
-export { DEAD_LETTER_SERVICES, type DeadLetterService } from "@/services/dead-letter/_base";
-export { searchDeadLetters } from "@/services/dead-letter/searchDeadLetters";
-export { getDeadLetter } from "@/services/dead-letter/getDeadLetter";
-export { retryDeadLetter } from "@/services/dead-letter/retryDeadLetter";
-export { retryDeadLetters } from "@/services/dead-letter/retryDeadLetters";
-export { retryAllDeadLetters } from "@/services/dead-letter/retryAllDeadLetters";
+export { DEAD_LETTER_SERVICES, type DeadLetterService } from "./_base";
+export { searchDeadLetters } from "./searchDeadLetters";
+export { getDeadLetter } from "./getDeadLetter";
+export { retryDeadLetter } from "./retryDeadLetter";
+export { retryDeadLetters } from "./retryDeadLetters";
+export { retryAllDeadLetters } from "./retryAllDeadLetters";
 export type {
   DeadLetterListItemDto,
   DeadLetterDetailDto,
@@ -11,4 +11,4 @@ export type {
   RetryDeadLetterResultDto,
   RetryDeadLettersSummaryDto,
   RetryDeadLettersSkipDto,
-} from "@/services/dead-letter/types";
+} from "./types";

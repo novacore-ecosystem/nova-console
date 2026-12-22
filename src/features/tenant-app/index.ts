@@ -1,2 +1,2 @@
-export { TenantAppPage } from "@/features/tenant-app/components/TenantAppPage";
-export { ConfigTabs } from "@/features/tenant-app/components/ConfigTabs";
+export { TenantAppPage } from "./components/tenant-app-page";
+export { ConfigTabs } from "./components/config-tabs";

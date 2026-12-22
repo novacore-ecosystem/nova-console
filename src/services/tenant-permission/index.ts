@@ -3,4 +3,4 @@ export {
   getTenantPermissionBoundaryEnabled,
   mutateTenantPermissionScope,
   setTenantPermissionBoundaryEnabled,
-} from "@/services/tenant-permission/tenant-permission.service";
+} from "./tenant-permission.service";

@@ -6,7 +6,7 @@ import {
   markNotificationRead,
   prependNotification,
   type NotificationPages,
-} from "@/features/notification/notification.cache";
+} from "./notification.cache";
 import type { NotificationDto } from "@/services/notification";
 
 const make = (id: string, status: NotificationDto["status"] = "unread"): NotificationDto => ({

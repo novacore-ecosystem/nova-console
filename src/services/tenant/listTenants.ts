@@ -1,8 +1,8 @@
 import type { ApiResponse, PaginatedResult } from "@novacore-ecosystem/frontend-foundation";
 
 import { httpClient, unwrapApiResponse } from "@/shared/lib/api/client";
-import { BASE_PATH } from "@/services/tenant/_base";
-import type { TenantStatus, TenantSummaryDto } from "@/services/tenant/types";
+import { BASE_PATH } from "./_base";
+import type { TenantStatus, TenantSummaryDto } from "./types";
 
 export interface ListTenantsParams {
   search?: string;

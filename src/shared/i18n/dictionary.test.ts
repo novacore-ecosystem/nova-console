@@ -7,8 +7,8 @@ import {
 } from "@novacore-ecosystem/frontend-foundation";
 import { describe, expect, it } from "vitest";
 
-import { flattenDictionary } from "@/shared/i18n/flatten";
-import { APP_DICTIONARY } from "@/shared/i18n/dictionary";
+import { flattenDictionary } from "./flatten";
+import { APP_DICTIONARY } from "./dictionary";
 
 const SRC_ROOT = path.resolve(__dirname, "../..");
 const LOCALES = ["en", "vi", "zh-CN"] as const;

@@ -1,5 +1,5 @@
-import type { DictionaryShape } from "@/shared/i18n/locales/shape";
-import type { en } from "@/shared/i18n/locales/en";
+import type { DictionaryShape } from "./shape";
+import type { en } from "./en";
 
 /** Vietnamese translation of `en.ts`. */
 export const vi = {

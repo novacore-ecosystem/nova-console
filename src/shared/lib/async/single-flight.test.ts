@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from "vitest";
 
-import { singleFlight } from "@/shared/lib/async/single-flight";
+import { singleFlight } from "./single-flight";
 
 describe("singleFlight", () => {
   it("drops calls while one is pending and allows the next after it settles", async () => {

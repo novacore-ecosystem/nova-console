@@ -1,0 +1,1 @@
+export { TenantStoragePanel } from "./TenantStoragePanel";

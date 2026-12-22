@@ -2,11 +2,11 @@ import type { QueryClient } from "@tanstack/react-query";
 
 import { mapNotificationPush } from "@/services/notification";
 import type { RawNotificationPush } from "@/shared/lib/realtime";
-import { notificationKeys } from "@/features/notification/api/notification.queries";
+import { notificationKeys } from "./api/notification.queries";
 import {
   prependNotification,
   type NotificationPages,
-} from "@/features/notification/notification.cache";
+} from "./notification.cache";
 
 /**
  * Folds one `ReceiveNotification` push into the query cache. Works whether or not the panel was ever

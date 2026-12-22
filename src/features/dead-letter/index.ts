@@ -1,1 +1,1 @@
-export { DeadLetterListPage } from "@/features/dead-letter/components/DeadLetterListPage";
+export { DeadLetterListPage } from "./components/dead-letter-list-page";

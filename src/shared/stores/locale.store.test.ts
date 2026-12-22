@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { parseStoredLocale } from "@/shared/stores/locale.store";
+import { parseStoredLocale } from "./locale.store";
 
 describe("parseStoredLocale", () => {
   it("accepts supported locales", () => {

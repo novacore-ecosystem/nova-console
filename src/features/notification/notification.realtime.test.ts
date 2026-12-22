@@ -1,9 +1,9 @@
 import { QueryClient } from "@tanstack/react-query";
 import { beforeEach, describe, expect, it } from "vitest";
 
-import { notificationKeys } from "@/features/notification/api/notification.queries";
-import type { NotificationPages } from "@/features/notification/notification.cache";
-import { applyNotificationPush } from "@/features/notification/notification.realtime";
+import { notificationKeys } from "./api/notification.queries";
+import type { NotificationPages } from "./notification.cache";
+import { applyNotificationPush } from "./notification.realtime";
 import type { RawNotificationPush } from "@/shared/lib/realtime";
 import type { NotificationDto } from "@/services/notification";
 

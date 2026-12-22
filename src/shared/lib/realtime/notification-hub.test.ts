@@ -4,7 +4,7 @@ import {
   createNotificationHub,
   type HubTransport,
   type RawNotificationPush,
-} from "@/shared/lib/realtime/notification-hub";
+} from "./notification-hub";
 
 type LifecycleEvent = "reconnecting" | "reconnected" | "disconnected";
 

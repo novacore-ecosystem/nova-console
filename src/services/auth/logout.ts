@@ -1,7 +1,7 @@
 import type { ApiResponse } from "@novacore-ecosystem/frontend-foundation";
 
 import { httpClient, unwrapApiResponse } from "@/shared/lib/api/client";
-import { BASE_PATH } from "@/services/auth/_base";
+import { BASE_PATH } from "./_base";
 
 /** `POST /auth/logout` — revokes the refresh token and clears session cookies. */
 export async function logout(): Promise<void> {
