@@ -30,11 +30,11 @@ export function TenantConnectionsPanel({ tenantId }: { tenantId: string }) {
               maskedValue={panel.existingMaskedValue}
               onChange={(v) => panel.setConnectionString(v ?? "")}
               labels={{
-                enterNew: t("secret.enterNew", "Enter new value"),
-                cancel: t("secret.keepCurrent", "Keep current value"),
-                newValue: t("secret.newValue", "New value"),
-                confirmValue: t("secret.confirmValue", "Confirm new value"),
-                mismatch: t("secret.mismatch", "Values do not match"),
+                enterNew: t("tenant.secret.enterNew", "Enter new value"),
+                cancel: t("tenant.secret.keepCurrent", "Keep current value"),
+                newValue: t("tenant.secret.newValue", "New value"),
+                confirmValue: t("tenant.secret.confirmValue", "Confirm new value"),
+                mismatch: t("tenant.secret.mismatch", "Values do not match"),
               }}
             />
           ) : (

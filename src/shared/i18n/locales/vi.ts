@@ -3,6 +3,50 @@ import type { en } from "./en";
 
 /** Vietnamese translation of `en.ts`. */
 export const vi = {
+  tenantApp: {
+    tenant: "Tenant",
+    subtitle: "Cấu hình của ứng dụng này cho tenant",
+    notFound: "Không tìm thấy ứng dụng của tenant.",
+    discardChanges: "Bỏ thay đổi",
+    json: {
+      object: "Phần gốc phải là một đối tượng.",
+      syntax: "JSON không hợp lệ.",
+    },
+    translations: {
+      none: "Chưa có ngôn ngữ nào. Hãy thêm một ngôn ngữ để bắt đầu dịch.",
+      add: "Thêm ngôn ngữ",
+      pick: "Chọn ngôn ngữ",
+      title: "Bản dịch",
+    },
+    registration: {
+      affects: "Ảnh hưởng: việc đăng ký và lần đăng nhập đầu tiên của người dùng mới.",
+      title: "Đăng ký",
+      phone: "Bắt buộc có số điện thoại",
+      displayName: "Bắt buộc có tên hiển thị",
+      requireApproval: "Yêu cầu quản trị viên duyệt trước khi đăng nhập",
+    },
+    scope: {
+      reset: "Đặt lại để kế thừa",
+      inherited: "Kế thừa từ ứng dụng",
+      overridden: "Đã ghi đè tại đây",
+    },
+    language: {
+      pick: "Mặc định của dịch vụ",
+      affects: "Ảnh hưởng: ngôn ngữ được trả về khi client không gửi ngôn ngữ hoặc gửi ngôn ngữ không được hỗ trợ.",
+      title: "Ngôn ngữ mặc định",
+    },
+    discard: {
+      confirm: "Bỏ thay đổi",
+      description: "Bạn có chỉnh sửa chưa lưu. Rời đi sẽ mất toàn bộ.",
+      title: "Bỏ các thay đổi chưa lưu?",
+    },
+    tab: {
+      translations: "Bản dịch",
+      content: "Giao diện và nội dung",
+      operational: "Vận hành",
+    },
+    loadError: "Không tải được.",
+  },
   app: {
     actions: {
       activate: "Kích hoạt",
@@ -19,6 +63,7 @@ export const vi = {
     },
     description: "Trung tâm quản trị của NovaCore",
     detail: {
+      tabConfig: "Cấu hình",
       notFound: "Không tìm thấy ứng dụng.",
       tabOverview: "Tổng quan",
       tabTranslations: "Bản dịch",
@@ -27,6 +72,7 @@ export const vi = {
       submit: "Lưu thay đổi",
     },
     form: {
+      description: "Mô tả",
       code: "Mã",
       codeHint: 'Chữ thường snake_case, ví dụ "storefront_web". Không thể thay đổi sau khi tạo.',
       name: "Tên",
@@ -41,6 +87,8 @@ export const vi = {
     },
     name: "Nova Console",
     overview: {
+      revision: "Phiên bản chỉnh sửa",
+      none: "Chưa đặt",
       createdAt: "Ngày tạo",
       title: "Thông tin nhận dạng",
       updatedAt: "Cập nhật",
@@ -69,6 +117,7 @@ export const vi = {
       title: "Truy cập bị từ chối",
     },
     login: {
+      username: "Tên đăng nhập",
       email: "Email",
       password: "Mật khẩu",
       passwordChanged: "Mật khẩu của bạn đã được thay đổi. Vui lòng đăng nhập lại.",
@@ -91,6 +140,31 @@ export const vi = {
     },
   },
   dashboard: {
+    users: {
+      scope: "Chỉ đếm người dùng của tenant hiện tại.",
+      blocked: "Bị tạm ngưng hoặc khóa",
+      active: "Đang hoạt động",
+      total: "Người dùng",
+      loadError: "Không tải được người dùng.",
+      refresh: "Làm mới",
+      title: "Người dùng",
+    },
+    usage: {
+      apps: "{{count}} ứng dụng",
+      empty: "Chưa có tenant nào.",
+      loadError: "Không tải được mức sử dụng.",
+      title: "Mức sử dụng của tenant",
+    },
+    capacity: {
+      overCommitted: "Dung lượng đã cấp vượt quá dung lượng nền tảng. Hãy ngừng cấp hạn mức cho đến khi tăng dung lượng.",
+      noCapacity: "Chưa cấu hình dung lượng nền tảng",
+      ofCapacity: "Dung lượng {{capacity}}, {{reserved}} đang giữ chỗ cho tệp tải lên",
+      activeApps: "Ứng dụng tenant đang hoạt động",
+      used: "Đã dùng",
+      allocated: "Đã cấp cho tenant",
+      loadError: "Không tải được dung lượng.",
+      title: "Dung lượng nền tảng",
+    },
     recentTenants: {
       loadError: "Không thể tải danh sách tenant.",
       title: "Tenant gần đây",
@@ -382,7 +456,30 @@ export const vi = {
     },
   },
   tenant: {
+    suspend: {
+      description: "\"{{name}}\" bị chặn cho đến khi bạn kích hoạt lại.",
+      title: "Tạm ngưng tenant?",
+    },
+    storage: {
+      reset: "Dùng mặc định của nền tảng",
+      invalid: "Tệp lớn nhất phải nằm trong hạn mức.",
+      maxFile: "Tệp lớn nhất (MB)",
+      quota: "Hạn mức (MB)",
+      isDefault: "Mặc định của nền tảng",
+      used: "Đã dùng {{used}} MB",
+      loadError: "Không tải được thông tin lưu trữ.",
+      title: "Lưu trữ",
+    },
+    apps: {
+      activate: "Kích hoạt",
+      suspend: "Tạm ngưng",
+      empty: "Tenant này chưa có ứng dụng nào.",
+      loadError: "Không tải được ứng dụng.",
+      title: "Ứng dụng",
+    },
     actions: {
+      suspend: "Tạm ngưng",
+      activate: "Kích hoạt",
       disable: "Vô hiệu hóa",
     },
     config: {
@@ -456,6 +553,8 @@ export const vi = {
       title: "Xóa tenant?",
     },
     detail: {
+      tabStorage: "Lưu trữ",
+      tabApps: "Ứng dụng",
       notFound: "Không tìm thấy tenant.",
       tabConfiguration: "Cấu hình",
       tabConnections: "Kết nối",
@@ -504,6 +603,8 @@ export const vi = {
       version: "Phiên bản bootstrap",
     },
     status: {
+      disabled: "Đã tắt",
+      suspended: "Tạm ngưng",
       active: "Đang hoạt động",
       inactive: "Không hoạt động",
     },

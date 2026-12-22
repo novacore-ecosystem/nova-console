@@ -44,7 +44,7 @@ export function JsonResourcePanel({ owner, tenantAppId, language, part, onDirtyC
       ) : null}
       <FormActions>
         <Button type="button" variant="outline" disabled={!r.isDirty || r.isSaving} onClick={r.discard}>
-          {t("tenantApp.discard", "Discard changes")}
+          {t("tenantApp.discardChanges", "Discard changes")}
         </Button>
         <Button type="button" disabled={!r.canSave || r.isSaving} onClick={r.save}>
           {t("common.actions.save", "Save")}

@@ -3,6 +3,50 @@ import type { en } from "./en";
 
 /** Simplified Chinese translation of `en.ts`. */
 export const zhCN = {
+  tenantApp: {
+    tenant: "租户",
+    subtitle: "该应用针对租户的配置",
+    notFound: "未找到租户应用。",
+    discardChanges: "放弃更改",
+    json: {
+      object: "根节点必须是对象。",
+      syntax: "不是有效的 JSON。",
+    },
+    translations: {
+      none: "暂无语言。添加一种语言即可开始翻译。",
+      add: "添加语言",
+      pick: "选择语言",
+      title: "翻译",
+    },
+    registration: {
+      affects: "影响：新用户的注册与首次登录。",
+      title: "注册",
+      phone: "必须填写手机号码",
+      displayName: "必须填写显示名称",
+      requireApproval: "登录前需要管理员批准",
+    },
+    scope: {
+      reset: "重置为继承",
+      inherited: "继承自应用",
+      overridden: "在此覆盖",
+    },
+    language: {
+      pick: "服务默认",
+      affects: "影响：客户端未指定或指定了不支持的语言时所返回的语言。",
+      title: "默认语言",
+    },
+    discard: {
+      confirm: "放弃",
+      description: "您有未保存的编辑，离开将丢失全部内容。",
+      title: "放弃未保存的更改？",
+    },
+    tab: {
+      translations: "翻译",
+      content: "外观与内容",
+      operational: "运行",
+    },
+    loadError: "加载失败。",
+  },
   app: {
     actions: {
       activate: "启用",
@@ -18,6 +62,7 @@ export const zhCN = {
     },
     description: "NovaCore 中央管理控制台",
     detail: {
+      tabConfig: "配置",
       notFound: "未找到应用。",
       tabOverview: "概览",
       tabTranslations: "翻译",
@@ -26,6 +71,7 @@ export const zhCN = {
       submit: "保存更改",
     },
     form: {
+      description: "描述",
       code: "代码",
       codeHint: "小写 snake_case，例如“storefront_web”。创建后无法更改。",
       name: "名称",
@@ -40,6 +86,8 @@ export const zhCN = {
     },
     name: "Nova Console",
     overview: {
+      revision: "修订版本",
+      none: "未设置",
       createdAt: "创建时间",
       title: "标识信息",
       updatedAt: "更新时间",
@@ -68,6 +116,7 @@ export const zhCN = {
       title: "拒绝访问",
     },
     login: {
+      username: "用户名",
       email: "邮箱",
       password: "密码",
       passwordChanged: "您的密码已更改，请重新登录。",
@@ -90,6 +139,31 @@ export const zhCN = {
     },
   },
   dashboard: {
+    users: {
+      scope: "仅统计当前租户的用户。",
+      blocked: "已暂停或锁定",
+      active: "活跃",
+      total: "用户",
+      loadError: "加载用户失败。",
+      refresh: "刷新",
+      title: "用户",
+    },
+    usage: {
+      apps: "{{count}} 个应用",
+      empty: "暂无租户。",
+      loadError: "加载使用情况失败。",
+      title: "租户使用情况",
+    },
+    capacity: {
+      overCommitted: "已分配存储超过平台容量。请在扩容前停止授予配额。",
+      noCapacity: "尚未配置平台容量",
+      ofCapacity: "容量 {{capacity}}，上传预留 {{reserved}}",
+      activeApps: "活跃的租户应用",
+      used: "已使用",
+      allocated: "已分配给租户",
+      loadError: "加载容量失败。",
+      title: "平台容量",
+    },
     recentTenants: {
       loadError: "无法加载租户列表。",
       title: "最近的租户",
@@ -377,7 +451,30 @@ export const zhCN = {
     },
   },
   tenant: {
+    suspend: {
+      description: "“{{name}}”将被封锁，直到您重新激活。",
+      title: "暂停租户？",
+    },
+    storage: {
+      reset: "使用平台默认值",
+      invalid: "最大文件不得超过配额。",
+      maxFile: "最大文件 (MB)",
+      quota: "配额 (MB)",
+      isDefault: "平台默认",
+      used: "已使用 {{used}} MB",
+      loadError: "加载存储信息失败。",
+      title: "存储",
+    },
+    apps: {
+      activate: "激活",
+      suspend: "暂停",
+      empty: "该租户暂无应用。",
+      loadError: "加载应用失败。",
+      title: "应用",
+    },
     actions: {
+      suspend: "暂停",
+      activate: "激活",
       disable: "停用",
     },
     config: {
@@ -451,6 +548,8 @@ export const zhCN = {
       title: "删除租户？",
     },
     detail: {
+      tabStorage: "存储",
+      tabApps: "应用",
       notFound: "未找到租户。",
       tabConfiguration: "配置",
       tabConnections: "连接",
@@ -499,6 +598,8 @@ export const zhCN = {
       version: "引导版本",
     },
     status: {
+      disabled: "已停用",
+      suspended: "已暂停",
       active: "已启用",
       inactive: "未启用",
     },

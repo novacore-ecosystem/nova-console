@@ -1,5 +1,49 @@
 /** English — the source of truth: `vi`/`zh-CN` are type-checked against this shape, so a missing key is a compile error. */
 export const en = {
+  tenantApp: {
+    tenant: "Tenant",
+    subtitle: "Configuration of this app for the tenant",
+    notFound: "Tenant app not found.",
+    discardChanges: "Discard changes",
+    json: {
+      object: "The root must be an object.",
+      syntax: "Not valid JSON.",
+    },
+    translations: {
+      none: "No language yet. Add one to start translating.",
+      add: "Add language",
+      pick: "Choose a language",
+      title: "Translations",
+    },
+    registration: {
+      affects: "Affects: sign-up and the first sign-in of new users.",
+      title: "Registration",
+      phone: "Require a phone number",
+      displayName: "Require a display name",
+      requireApproval: "Require admin approval before sign-in",
+    },
+    scope: {
+      reset: "Reset to inherit",
+      inherited: "Inherited from the app",
+      overridden: "Overridden here",
+    },
+    language: {
+      pick: "Service default",
+      affects: "Affects: the language served when a client sends none or one that is not supported.",
+      title: "Default language",
+    },
+    discard: {
+      confirm: "Discard",
+      description: "You have edits that are not saved. Leaving drops all of them.",
+      title: "Discard unsaved changes?",
+    },
+    tab: {
+      translations: "Translations",
+      content: "Appearance and content",
+      operational: "Operation",
+    },
+    loadError: "Failed to load.",
+  },
   app: {
     actions: {
       activate: "Activate",
@@ -16,6 +60,7 @@ export const en = {
     },
     description: "NovaCore's central administration console",
     detail: {
+      tabConfig: "Configuration",
       notFound: "Application not found.",
       tabOverview: "Overview",
       tabTranslations: "Translations",
@@ -24,6 +69,7 @@ export const en = {
       submit: "Save changes",
     },
     form: {
+      description: "Description",
       code: "Code",
       codeHint: 'Lowercase snake_case, e.g. "storefront_web". Cannot be changed after creation.',
       name: "Name",
@@ -38,6 +84,8 @@ export const en = {
     },
     name: "Nova Console",
     overview: {
+      revision: "Revision",
+      none: "Not set",
       createdAt: "Created",
       title: "Identity",
       updatedAt: "Updated",
@@ -66,6 +114,7 @@ export const en = {
       title: "Access denied",
     },
     login: {
+      username: "Username",
       email: "Email",
       password: "Password",
       passwordChanged: "Your password was changed. Please sign in again.",
@@ -88,6 +137,31 @@ export const en = {
     },
   },
   dashboard: {
+    users: {
+      scope: "Counts the users of the current tenant only.",
+      blocked: "Suspended or locked",
+      active: "Active",
+      total: "Users",
+      loadError: "Failed to load users.",
+      refresh: "Refresh",
+      title: "Users",
+    },
+    usage: {
+      apps: "{{count}} apps",
+      empty: "No tenants yet.",
+      loadError: "Failed to load usage.",
+      title: "Tenant usage",
+    },
+    capacity: {
+      overCommitted: "Allocated storage exceeds the platform capacity. Stop granting quota until capacity grows.",
+      noCapacity: "Platform capacity is not configured",
+      ofCapacity: "Capacity {{capacity}}, {{reserved}} reserved by uploads",
+      activeApps: "Active tenant apps",
+      used: "Used",
+      allocated: "Allocated to tenants",
+      loadError: "Failed to load capacity.",
+      title: "Platform capacity",
+    },
     recentTenants: {
       loadError: "Failed to load tenants.",
       title: "Recent tenants",
@@ -379,7 +453,30 @@ export const en = {
     },
   },
   tenant: {
+    suspend: {
+      description: "\"{{name}}\" is blocked until you activate it again.",
+      title: "Suspend tenant?",
+    },
+    storage: {
+      reset: "Use platform default",
+      invalid: "Largest file must be within the quota.",
+      maxFile: "Largest file (MB)",
+      quota: "Quota (MB)",
+      isDefault: "Platform default",
+      used: "Used {{used}} MB",
+      loadError: "Failed to load storage.",
+      title: "Storage",
+    },
+    apps: {
+      activate: "Activate",
+      suspend: "Suspend",
+      empty: "This tenant has no apps yet.",
+      loadError: "Failed to load apps.",
+      title: "Apps",
+    },
     actions: {
+      suspend: "Suspend",
+      activate: "Activate",
       disable: "Disable",
     },
     config: {
@@ -454,6 +551,8 @@ export const en = {
       title: "Delete tenant?",
     },
     detail: {
+      tabStorage: "Storage",
+      tabApps: "Apps",
       notFound: "Tenant not found.",
       tabConfiguration: "Configuration",
       tabConnections: "Connections",
@@ -502,6 +601,8 @@ export const en = {
       version: "Bootstrap version",
     },
     status: {
+      disabled: "Disabled",
+      suspended: "Suspended",
       active: "Active",
       inactive: "Inactive",
     },
