@@ -29,7 +29,30 @@ export interface SetTenantConnectionInput {
   serviceCode: string;
   name: string;
   provider: "PostgreSql";
-  connectionString: string;
+  /** A full connection string, or send `parts` instead */
+  connectionString?: string;
+  /** Joined on the server; a missing password keeps the stored one */
+  parts?: ConnectionPartsInput;
+}
+
+/** Parts of a connection sent to the server */
+export interface ConnectionPartsInput {
+  host: string;
+  port?: number;
+  database: string;
+  username?: string;
+  password?: string;
+  options?: Record<string, string>;
+}
+
+/** Parts of a stored connection; the password is masked */
+export interface ConnectionPartsDto {
+  host: string | null;
+  port: number | null;
+  database: string | null;
+  username: string | null;
+  maskedPassword: string | null;
+  options: Record<string, string>;
 }
 
 export type ConnectionCheckStatus = "Succeeded" | "Failed";
@@ -47,6 +70,7 @@ export interface TenantConnectionDto {
   name: string;
   provider: string;
   maskedValue: string;
+  parts: ConnectionPartsDto | null;
   lastCheckStatus: ConnectionCheckStatus | null;
   lastCheckedAt: string | null;
   lastCheckError: string | null;

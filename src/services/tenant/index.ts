@@ -13,4 +13,4 @@ export type {
 } from "./types";
 export { listTenantConnections } from "./listTenantConnections";
 export { initializeTenant } from "./initializeTenant";
-export type { TenantConnectionDto } from "./types";
+export type { TenantConnectionDto, ConnectionPartsDto, ConnectionPartsInput } from "./types";

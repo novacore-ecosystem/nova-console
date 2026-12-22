@@ -3,79 +3,187 @@
 import { useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 
+import { usePermissionCheck } from "@/features/auth";
+import { Permissions } from "@/shared/authorization/permissions";
 import {
   checkTenantConnection,
   initializeTenant,
   listTenantConnections,
   setTenantConnection,
+  type TenantConnectionDto,
 } from "@/services/tenant";
 import { useErrorText } from "@/shared/i18n";
+import { parseConnectionString } from "./connection-string";
 
 const DEFAULT_NAME = "default";
+const DEFAULT_PORT = "5432";
 
-/** The connection string is write-only: it is never read back, so the field always starts empty */
+export interface ConnectionForm {
+  serviceCode: string;
+  name: string;
+  host: string;
+  port: string;
+  database: string;
+  username: string;
+  password: string;
+  options: Record<string, string>;
+}
+
+const EMPTY: ConnectionForm = {
+  serviceCode: "",
+  name: DEFAULT_NAME,
+  host: "",
+  port: DEFAULT_PORT,
+  database: "",
+  username: "",
+  password: "",
+  options: {},
+};
+
+function toForm(connection: TenantConnectionDto): ConnectionForm {
+  const parts = connection.parts;
+
+  return {
+    serviceCode: connection.serviceCode,
+    name: connection.name,
+    host: parts?.host ?? "",
+    port: parts?.port ? String(parts.port) : DEFAULT_PORT,
+    database: parts?.database ?? "",
+    username: parts?.username ?? "",
+    password: "",
+    options: parts?.options ?? {},
+  };
+}
+
+/** The password is write-only: the form keeps it empty unless the user enters a new one */
 export function useTenantConnectionsPanel(tenantId: string) {
   const errorText = useErrorText();
   const queryClient = useQueryClient();
+  const canManage = usePermissionCheck()(Permissions.Tenant.Manage);
   const key = ["tenant-connections", tenantId];
-  const [serviceCode, setServiceCode] = useState("");
-  const [name, setName] = useState(DEFAULT_NAME);
-  const [connectionString, setConnectionString] = useState("");
-  const [saveCount, setSaveCount] = useState(0);
+
+  const [isEditing, setEditing] = useState(false);
+  const [form, setForm] = useState<ConnectionForm>(EMPTY);
+  const [pasteText, setPasteText] = useState("");
+  const [pasteError, setPasteError] = useState<string | null>(null);
+  const [formVersion, setFormVersion] = useState(0);
 
   const list = useQuery({
     queryKey: key,
     queryFn: () => listTenantConnections(tenantId),
     gcTime: 0,
     staleTime: 0,
+    retry: false,
   });
   const refresh = () => queryClient.invalidateQueries({ queryKey: key });
+
+  const connections = list.data ?? [];
+  const serviceCode = form.serviceCode.trim();
+  const name = form.name.trim();
+  const existing = connections.find((c) => c.serviceCode === serviceCode && c.name === name);
+  const hasTarget = serviceCode.length > 0 && name.length > 0;
+  const hasEndpoint = form.host.trim().length > 0 && form.database.trim().length > 0;
+  const portNumber = form.port.trim() ? Number(form.port) : undefined;
+  const isPortValid = portNumber === undefined
+    || (Number.isInteger(portNumber) && portNumber >= 1 && portNumber <= 65535);
+  const needsPassword = existing === undefined;
+  const canSave = hasTarget && hasEndpoint && isPortValid && (!needsPassword || form.password.length > 0);
 
   const save = useMutation({
     mutationFn: () =>
       setTenantConnection(tenantId, {
-        serviceCode: serviceCode.trim(),
-        name: name.trim(),
+        serviceCode,
+        name,
         provider: "PostgreSql",
-        connectionString,
+        parts: {
+          host: form.host.trim(),
+          port: portNumber,
+          database: form.database.trim(),
+          username: form.username.trim() || undefined,
+          password: form.password || undefined,
+          options: form.options,
+        },
       }),
     onSuccess: () => {
-      setConnectionString("");
-      setSaveCount((n) => n + 1);
-      refresh();
+      setForm((current) => ({ ...current, password: "" }));
+      setFormVersion((n) => n + 1);
+      return refresh();
     },
   });
   const check = useMutation({
-    mutationFn: () => checkTenantConnection(tenantId, serviceCode.trim(), name.trim()),
+    mutationFn: () => checkTenantConnection(tenantId, serviceCode, name),
     onSuccess: refresh,
   });
   const initialize = useMutation({
     mutationFn: () => initializeTenant(tenantId),
   });
 
-  const connections = list.data ?? [];
-  const existing = connections.find(
-    (c) => c.serviceCode === serviceCode.trim() && c.name === name.trim(),
-  );
-  const hasTarget = serviceCode.trim().length > 0 && name.trim().length > 0;
-  const canSave = hasTarget && connectionString.length > 0;
   const isEveryCheckSucceeded =
     connections.length > 0 && connections.every((c) => c.lastCheckStatus === "Succeeded");
 
+  function onField<K extends keyof ConnectionForm>(field: K, value: ConnectionForm[K]) {
+    setForm((current) => ({ ...current, [field]: value }));
+  }
+
+  function onSelect(connection: TenantConnectionDto) {
+    setForm(toForm(connection));
+    setFormVersion((n) => n + 1);
+    setPasteText("");
+    setPasteError(null);
+  }
+
+  function onNew() {
+    setForm(EMPTY);
+    setFormVersion((n) => n + 1);
+    setPasteText("");
+    setPasteError(null);
+  }
+
+  function onParse() {
+    const result = parseConnectionString(pasteText);
+    if (!result.ok) {
+      setPasteError(result.reason);
+      return;
+    }
+
+    setPasteError(null);
+    setForm((current) => ({
+      ...current,
+      host: result.value.host,
+      port: result.value.port || DEFAULT_PORT,
+      database: result.value.database,
+      username: result.value.username,
+      password: result.value.password,
+      options: result.value.options,
+    }));
+    setFormVersion((n) => n + 1);
+    setPasteText("");
+  }
+
   return {
+    canManage,
+    isEditing,
+    onToggleEdit: () => setEditing((value) => !value),
     connections,
     isLoading: list.isLoading,
-    serviceCode,
-    setServiceCode,
-    name,
-    setName,
-    connectionString,
-    setConnectionString,
-    existingMaskedValue: existing?.maskedValue ?? null,
-    isExisting: existing !== undefined,
-    secretKey: `${serviceCode}/${name}/${saveCount}`,
+    isUnavailable: list.isError,
+    onReload: () => void list.refetch(),
+    form,
+    onField,
+    formVersion,
+    existing,
+    pasteText,
+    onPasteTextChange: (value: string) => {
+      setPasteText(value);
+      setPasteError(null);
+    },
+    pasteError,
+    onParse,
+    onSelect,
+    onNew,
+    isPortValid,
     canSave,
-    canCheck: hasTarget,
+    canCheck: existing !== undefined,
     canInitialize: isEveryCheckSucceeded,
     onSave: () => save.mutate(),
     onCheck: () => check.mutate(),
