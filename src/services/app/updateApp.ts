@@ -9,7 +9,7 @@ export interface UpdateAppInput {
   isActive: boolean;
 }
 
-/** `PUT /tenancy/admin/apps/{id}`, `app:manage`. Whole resource; the code never changes. */
+/** `PUT /tenancy/admin/apps/{id}`, `tenant-service:apps:manage`. Whole resource; the code never changes. */
 export async function updateApp(id: string, input: UpdateAppInput): Promise<void> {
   const response = await httpClient.put<ApiResponse<object>>(`${BASE_PATH}/${id}`, input);
   unwrapApiResponse(response);

@@ -8,7 +8,7 @@ export type ConfigOwner = "apps" | "tenant-apps";
 
 const base = (owner: ConfigOwner, id: string) => `/tenancy/admin/${owner}/${id}`;
 
-/** `GET /tenancy/admin/tenant-apps/{id}`, `tenant:view`. */
+/** `GET /tenancy/admin/tenant-apps/{id}`, `tenant-service:tenants:view`. */
 export async function getTenantApp(id: string): Promise<TenantAppDetailDto> {
   const response = await httpClient.get<ApiResponse<TenantAppDetailDto>>(base("tenant-apps", id));
   return unwrapApiResponse(response);
@@ -20,7 +20,7 @@ export async function getConfigOwner(owner: ConfigOwner, id: string): Promise<Co
   return unwrapApiResponse(response);
 }
 
-/** `PATCH .../settings/registration`, `tenant:manage`. A null or missing property keeps the stored value. */
+/** `PATCH .../settings/registration`, `tenant-service:tenants:manage`. A null or missing property keeps the stored value. */
 export async function patchRegistration(
   owner: ConfigOwner,
   id: string, patch: RegistrationSettings): Promise<void> {
@@ -28,7 +28,7 @@ export async function patchRegistration(
   unwrapApiResponse(response);
 }
 
-/** `DELETE .../settings/registration`, `tenant:manage`. The level above decides again. */
+/** `DELETE .../settings/registration`, `tenant-service:tenants:manage`. The level above decides again. */
 export async function resetRegistration(
   owner: ConfigOwner,
   id: string): Promise<void> {
@@ -40,7 +40,7 @@ export async function resetRegistration(
 export const BASE_LANGUAGE = "base";
 
 /**
- * `GET .../resources`, `tenant:view`. The language travels in `Accept-Language`; the server
+ * `GET .../resources`, `tenant-service:tenants:view`. The language travels in `Accept-Language`; the server
  * answers with the language it used, which is the default one when this one is not supported.
  */
 export async function getResource(
@@ -52,7 +52,7 @@ export async function getResource(
   return unwrapApiResponse(response);
 }
 
-/** `PATCH .../resources/{language}`, `tenant:manage`. `base` targets the shared content; objects merge, a null removes its key. */
+/** `PATCH .../resources/{language}`, `tenant-service:tenants:manage`. `base` targets the shared content; objects merge, a null removes its key. */
 export async function mergeResource(
   owner: ConfigOwner,
   id: string,
@@ -63,7 +63,7 @@ export async function mergeResource(
   unwrapApiResponse(response);
 }
 
-/** `PATCH .../settings/language`, `tenant:manage`. A missing property keeps the stored value. */
+/** `PATCH .../settings/language`, `tenant-service:tenants:manage`. A missing property keeps the stored value. */
 export async function patchLanguage(
   owner: ConfigOwner,
   id: string, patch: { defaultLanguage?: string | null }): Promise<void> {
@@ -71,7 +71,7 @@ export async function patchLanguage(
   unwrapApiResponse(response);
 }
 
-/** `DELETE .../settings/language`, `tenant:manage`. The app decides again. */
+/** `DELETE .../settings/language`, `tenant-service:tenants:manage`. The app decides again. */
 export async function resetLanguage(
   owner: ConfigOwner,
   id: string): Promise<void> {

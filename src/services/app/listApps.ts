@@ -10,7 +10,7 @@ export interface ListAppsParams {
   pageSize: number;
 }
 
-/** `GET /tenancy/admin/apps`, `app:view`. The service returns every app, so search and paging happen here. */
+/** `GET /tenancy/admin/apps`, `tenant-service:apps:view`. The service returns every app, so search and paging happen here. */
 export async function listApps(params: ListAppsParams): Promise<PaginatedResult<AppSummaryDto>> {
   const response = await httpClient.get<ApiResponse<AppSummaryDto[]>>(BASE_PATH);
   const apps = unwrapApiResponse(response);

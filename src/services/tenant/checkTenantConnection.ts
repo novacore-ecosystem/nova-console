@@ -4,7 +4,7 @@ import { httpClient, unwrapApiResponse } from "@/shared/lib/api/client";
 import { BASE_PATH } from "./_base";
 import type { ConnectionCheckResultDto } from "./types";
 
-/** `POST /tenancy/admin/tenants/{id}/connections/check`, `tenant:manage`. Opens a real connection. */
+/** `POST /tenancy/admin/tenants/{id}/connections/check`, `tenant-service:tenants:manage`. Opens a real connection. */
 export async function checkTenantConnection(
   tenantId: string,
   serviceCode: string,

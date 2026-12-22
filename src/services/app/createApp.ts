@@ -9,7 +9,7 @@ export interface CreateAppInput {
   description?: string | null;
 }
 
-/** `POST /tenancy/admin/apps`, `app:manage`. Code is immutable once created. */
+/** `POST /tenancy/admin/apps`, `tenant-service:apps:manage`. Code is immutable once created. */
 export async function createApp(input: CreateAppInput): Promise<string> {
   const response = await httpClient.post<ApiResponse<string>>(BASE_PATH, input);
   return unwrapApiResponse(response);

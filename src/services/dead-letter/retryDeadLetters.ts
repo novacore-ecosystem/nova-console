@@ -4,7 +4,7 @@ import { httpClient, unwrapApiResponse } from "@/shared/lib/api/client";
 import { basePath, type DeadLetterService } from "./_base";
 import type { RetryDeadLettersSummaryDto } from "./types";
 
-/** `POST /{service}/deadletters/retry` — real endpoint, `system:messaging-requeue`. Retries a caller-supplied set of dead-lettered messages. */
+/** `POST /{service}/deadletters/retry` — real endpoint, root (the per-service `dead-letters:manage` keys). Retries a caller-supplied set of dead-lettered messages. */
 export async function retryDeadLetters(
   service: DeadLetterService,
   ids: string[],

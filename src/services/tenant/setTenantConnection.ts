@@ -4,7 +4,7 @@ import { httpClient, unwrapApiResponse } from "@/shared/lib/api/client";
 import { BASE_PATH } from "./_base";
 import type { SetTenantConnectionInput } from "./types";
 
-/** `PUT /tenancy/admin/tenants/{id}/connections`, `tenant:manage`. The connection string is write-only. */
+/** `PUT /tenancy/admin/tenants/{id}/connections`, `tenant-service:tenants:manage`. The connection string is write-only. */
 export async function setTenantConnection(
   tenantId: string,
   input: SetTenantConnectionInput,

@@ -18,13 +18,13 @@ export type NavigationConfig = NavigationGroup[];
 /**
  * Only routes that actually exist. Add a group's entries in the same commit that adds
  * the route itself — see docs/rules/architecture.md's router-as-boundary rule. `Tenants`
- * gates on the real `tenant:view` permission (see docs/reference/domain-mapping.md — the
+ * gates on the real `tenant-service:tenants:view` permission (see docs/reference/domain-mapping.md — the
  * backend now has granular Tenant permission keys). The Dashboard page itself needs no
  * permission. There is no Security nav entry: TenantClient has no standalone management
  * surface — its one real capability (rotate) lives on the Tenant detail page's Security tab.
  * There is no Permission Management entry either — it's only reachable from Tenant Detail
- * (contextual to one tenant, not a global list). `system` holds Applications (`app:view`,
- * the new Auth-service App Management CRUD), Dead Letters (`system:messaging-view`, the
+ * (contextual to one tenant, not a global list). `system` holds Applications (`tenant-service:apps:view`,
+ * the new Auth-service App Management CRUD), Dead Letters (root (the per-service `dead-letters:view` keys), the
  * generic cross-service dead-letter-queue endpoint mounted identically in 10 backend
  * services), and Settings (Appearance, wired to `AdminProvider`'s theme mode; see
  * docs/reference/design-system.md) — don't add further entries here just because the
@@ -115,7 +115,7 @@ export function buildNavigationConfig(t: AppTranslate): NavigationConfig {
           id: "dead-letters",
           label: t("nav.items.deadLetters", "Dead Letters"),
           href: "/dead-letters",
-          permission: Permissions.System.MessagingView,
+          permission: Permissions.Root,
           icon: <Inbox className="h-4 w-4" />,
         },
         {

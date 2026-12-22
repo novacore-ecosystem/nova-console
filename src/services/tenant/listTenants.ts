@@ -12,7 +12,7 @@ export interface ListTenantsParams {
 
 type TenantListItem = Omit<TenantSummaryDto, "isActive">;
 
-/** `GET /tenancy/admin/tenants?search&page&pageSize`, `tenant:view`. Search + pagination happen server-side. */
+/** `GET /tenancy/admin/tenants?search&page&pageSize`, `tenant-service:tenants:view`. Search + pagination happen server-side. */
 export async function listTenants(params: ListTenantsParams): Promise<PaginatedResult<TenantSummaryDto>> {
   const response = await httpClient.get<ApiResponse<PaginatedResult<TenantListItem>>>(BASE_PATH, {
     query: { search: params.search || undefined, page: params.page, pageSize: params.pageSize },

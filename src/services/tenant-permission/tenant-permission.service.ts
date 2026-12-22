@@ -6,7 +6,7 @@ import { BASE_PATH } from "@/services/tenant/_base";
 /**
  * Real backend adapter for the tenant permission boundary - replaces
  * `tenant-permission.dev-adapter.ts`. Backs `GET/PUT /auth/tenants/{id}/permissions`
- * (`tenant:view`/`tenant:manage`) added alongside `AccountAuthorizationGuard.
+ * (`tenant-service:tenants:view`/`tenant-service:tenants:manage`) added alongside `AccountAuthorizationGuard.
  * EnsureWithinTenantBoundary` on the Auth service - see that service's
  * `Auth.Application/Features/Tenants/{Queries/GetTenantPermissions,Commands/AssignTenantPermissions}`.
  */

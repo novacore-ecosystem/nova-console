@@ -44,7 +44,7 @@ export function DeadLetterTable({
   const { t } = useAppTranslation();
   const { locale } = useLocale();
   const checkPermission = usePermissionCheck();
-  const canRequeue = checkPermission(Permissions.System.MessagingRequeue);
+  const canRequeue = checkPermission(Permissions.Root);
 
   const columns: DataTableColumn<DeadLetterListItemDto>[] = [
     { id: "consumerName", header: t("deadLetter.table.consumer", "Consumer"), sortable: true },

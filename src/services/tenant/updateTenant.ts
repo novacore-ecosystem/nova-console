@@ -9,7 +9,7 @@ export interface UpdateTenantInput {
   faviconUrl?: string | null;
 }
 
-/** `PUT /tenancy/admin/tenants/{id}`, `tenant:manage`. No `code` field — it's immutable. */
+/** `PUT /tenancy/admin/tenants/{id}`, `tenant-service:tenants:manage`. No `code` field — it's immutable. */
 export async function updateTenant(id: string, input: UpdateTenantInput): Promise<void> {
   const response = await httpClient.put<ApiResponse<object>>(`${BASE_PATH}/${id}`, input);
   unwrapApiResponse(response);

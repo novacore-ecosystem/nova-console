@@ -29,7 +29,7 @@ export function DeadLetterDetailDialog({ service, id, onClose }: DeadLetterDetai
   const { t } = useAppTranslation();
   const { locale } = useLocale();
   const checkPermission = usePermissionCheck();
-  const canRequeue = checkPermission(Permissions.System.MessagingRequeue);
+  const canRequeue = checkPermission(Permissions.Root);
   const { detail, isLoading, isError, payloadText, headersText, retry, isRetrying, retryError } =
     useDeadLetterDetailDialog(service, id);
 

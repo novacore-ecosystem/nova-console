@@ -1,17 +1,13 @@
-/** Permission keys the console checks, as the services define them */
+/** Permission keys the console checks, as the services define them: service, resource, action */
 export const Permissions = {
   Root: "system:root",
   App: {
-    View: "app:view",
-    Manage: "app:manage",
+    View: "tenant-service:apps:view",
+    Manage: "tenant-service:apps:manage",
   },
   Tenant: {
-    View: "tenant:view",
-    Manage: "tenant:manage",
-  },
-  System: {
-    MessagingView: "system:messaging-view",
-    MessagingRequeue: "system:messaging-requeue",
+    View: "tenant-service:tenants:view",
+    Manage: "tenant-service:tenants:manage",
   },
 } as const;
 
@@ -22,6 +18,4 @@ export const PERMISSION_VALUES: string[] = [
   Permissions.App.Manage,
   Permissions.Tenant.View,
   Permissions.Tenant.Manage,
-  Permissions.System.MessagingView,
-  Permissions.System.MessagingRequeue,
 ];

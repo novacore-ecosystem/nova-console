@@ -13,7 +13,7 @@ import { useDeadLetterListPage } from "./useDeadLetterListPage";
 export function DeadLetterListPage() {
   const { t } = useAppTranslation();
   const checkPermission = usePermissionCheck();
-  const canRequeue = checkPermission(Permissions.System.MessagingRequeue);
+  const canRequeue = checkPermission(Permissions.Root);
   const {
     service,
     setService,
