@@ -40,3 +40,14 @@ export interface ConnectionCheckResultDto {
   checkedAt: string;
   error: string | null;
 }
+
+/** Mirrors Tenancy's `TenantConnectionDto`; the connection string is masked. */
+export interface TenantConnectionDto {
+  serviceCode: string;
+  name: string;
+  provider: string;
+  maskedValue: string;
+  lastCheckStatus: ConnectionCheckStatus | null;
+  lastCheckedAt: string | null;
+  lastCheckError: string | null;
+}

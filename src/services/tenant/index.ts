@@ -11,3 +11,6 @@ export type {
   ConnectionCheckResultDto,
   ConnectionCheckStatus,
 } from "./types";
+export { listTenantConnections } from "./listTenantConnections";
+export { initializeTenant } from "./initializeTenant";
+export type { TenantConnectionDto } from "./types";
