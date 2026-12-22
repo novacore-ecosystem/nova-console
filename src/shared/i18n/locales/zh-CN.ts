@@ -412,6 +412,11 @@ export const zhCN = {
       title: "新建租户",
     },
     connections: {
+      initialize: "初始化数据库",
+      initRequested: "已请求初始化，各服务将在后台执行。",
+      statusSucceeded: "已连接",
+      statusFailed: "失败",
+      statusUnchecked: "未检查",
       check: "检查连接",
       failed: "连接失败：{{error}}",
       hint: "此租户某个服务的 PostgreSQL 连接。已保存的值不会再次显示；如需修改，请输入新值。",

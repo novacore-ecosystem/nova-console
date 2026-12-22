@@ -414,6 +414,11 @@ export const en = {
       title: "New tenant",
     },
     connections: {
+      initialize: "Initialize database",
+      initRequested: "Initialization requested. Services apply it in the background.",
+      statusSucceeded: "Connected",
+      statusFailed: "Failed",
+      statusUnchecked: "Not checked",
       check: "Check connection",
       failed: "Connection failed: {{error}}",
       hint: "PostgreSQL connection of one service for this tenant. The saved value is never shown again; to change it, enter a new one.",

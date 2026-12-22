@@ -38,6 +38,9 @@ export function TenantConnectionsPanel({ tenantId }: { tenantId: string }) {
         {panel.isSaved ? (
           <p className="text-sm text-muted-foreground">{t("tenant.connections.saved", "Saved. Check the connection before initializing the database.")}</p>
         ) : null}
+        {panel.isInitRequested ? (
+          <p role="status" className="text-sm text-muted-foreground">{t("tenant.connections.initRequested", "Initialization requested. Services apply it in the background.")}</p>
+        ) : null}
         {panel.result ? (
           <p role="status" className={panel.result.status === "Succeeded" ? "text-sm text-emerald-600" : "text-sm text-destructive"}>
             {panel.result.status === "Succeeded"
@@ -45,12 +48,28 @@ export function TenantConnectionsPanel({ tenantId }: { tenantId: string }) {
               : t("tenant.connections.failed", "Connection failed: {{error}}", { error: panel.result.error ?? "" })}
           </p>
         ) : null}
+        <ul className="grid gap-1 text-sm">
+          {panel.connections.map((c) => (
+            <li key={`${c.serviceCode}/${c.name}`} className="flex flex-wrap items-center gap-2">
+              <span className="font-medium">{c.serviceCode}</span>
+              <span className="text-muted-foreground">{c.name} · {c.maskedValue}</span>
+              <span className={c.lastCheckStatus === "Succeeded" ? "text-emerald-600" : "text-muted-foreground"}>
+                {c.lastCheckStatus
+                  ? t(`tenant.connections.status${c.lastCheckStatus}`, c.lastCheckStatus)
+                  : t("tenant.connections.statusUnchecked", "Not checked")}
+              </span>
+            </li>
+          ))}
+        </ul>
         <FormActions>
           <Button type="button" variant="outline" disabled={!panel.canCheck || panel.isChecking || panel.isSaving} onClick={panel.onCheck}>
             {t("tenant.connections.check", "Check connection")}
           </Button>
           <Button type="button" disabled={!panel.canSave || panel.isSaving} onClick={panel.onSave}>
             {t("common.actions.save", "Save")}
+          </Button>
+          <Button type="button" disabled={!panel.canInitialize || panel.isInitializing} onClick={panel.onInitialize}>
+            {t("tenant.connections.initialize", "Initialize database")}
           </Button>
         </FormActions>
       </div>

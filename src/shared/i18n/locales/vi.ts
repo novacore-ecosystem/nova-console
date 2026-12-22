@@ -417,6 +417,11 @@ export const vi = {
       title: "Tenant mới",
     },
     connections: {
+      initialize: "Khởi tạo CSDL",
+      initRequested: "Đã yêu cầu khởi tạo. Các dịch vụ sẽ xử lý ở nền.",
+      statusSucceeded: "Đã kết nối",
+      statusFailed: "Thất bại",
+      statusUnchecked: "Chưa kiểm tra",
       check: "Kiểm tra kết nối",
       failed: "Kết nối thất bại: {{error}}",
       hint: "Kết nối PostgreSQL của một dịch vụ cho tenant này. Giá trị đã lưu không bao giờ hiển thị lại; muốn đổi hãy nhập giá trị mới.",
