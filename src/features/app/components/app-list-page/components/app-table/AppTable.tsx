@@ -1,7 +1,7 @@
 import Link from "next/link";
-import { DataTable, type DataTableColumn, type DataTablePaginationState, StatusBadge } from "@novacore-ecosystem/frontend-next-shadcn";
+import { DataTable, RelativeTime, type DataTableColumn, type DataTablePaginationState, StatusBadge } from "@novacore-ecosystem/frontend-next-shadcn";
 
-import { useAppTranslation } from "@/shared/i18n";
+import { useAppTranslation, useLocale } from "@/shared/i18n";
 import { AppActions } from "./components/app-actions";
 import type { AppSummaryDto } from "@/services/app";
 
@@ -16,6 +16,7 @@ export interface AppTableProps {
 
 export function AppTable({ apps, loading, error, onRetry, pagination, onPaginationChange }: AppTableProps) {
   const { t } = useAppTranslation();
+  const { locale } = useLocale();
 
   const columns: DataTableColumn<AppSummaryDto>[] = [
     { id: "code", header: t("app.table.code", "Code") },
@@ -37,6 +38,21 @@ export function AppTable({ apps, loading, error, onRetry, pagination, onPaginati
         ) : (
           <StatusBadge label={t("app.status.inactive", "Inactive")} tone="neutral" />
         ),
+    },
+    {
+      id: "kind",
+      header: t("app.table.kind", "Type"),
+      cell: (app) =>
+        app.isSystem ? (
+          <StatusBadge label={t("app.kind.system", "System")} tone="info" />
+        ) : (
+          <span className="text-muted-foreground">{t("app.kind.custom", "Custom")}</span>
+        ),
+    },
+    {
+      id: "createdAt",
+      header: t("app.table.createdAt", "Created"),
+      cell: (app) => <RelativeTime date={app.createdAt} mode="absolute" locale={locale} />,
     },
     {
       id: "actions",

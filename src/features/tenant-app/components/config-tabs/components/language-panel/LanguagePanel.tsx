@@ -40,7 +40,7 @@ export function LanguagePanel({ owner, tenantAppId, onDirtyChange }: LanguagePan
       ) : p.isError ? (
         <ErrorState description={t("tenantApp.loadError", "Failed to load.")} onRetry={() => p.refetch()} />
       ) : (
-        <div className="grid max-w-xl gap-4">
+        <div className="grid gap-4">
           <p className="text-sm text-muted-foreground">
             {t(
               "tenantApp.language.affects",

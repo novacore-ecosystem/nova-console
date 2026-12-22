@@ -41,6 +41,8 @@ export const zhCN = {
       title: "放弃未保存的更改？",
     },
     tab: {
+      language: "语言",
+      registration: "注册",
       translations: "翻译",
       content: "外观与内容",
       operational: "运行",
@@ -48,6 +50,10 @@ export const zhCN = {
     loadError: "加载失败。",
   },
   app: {
+    kind: {
+      custom: "自定义",
+      system: "系统",
+    },
     actions: {
       activate: "启用",
       deactivate: "停用",
@@ -97,6 +103,8 @@ export const zhCN = {
       inactive: "未启用",
     },
     table: {
+      createdAt: "创建时间",
+      kind: "类型",
       code: "代码",
       name: "名称",
       status: "状态",

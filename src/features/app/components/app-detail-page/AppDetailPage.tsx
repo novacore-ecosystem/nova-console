@@ -2,8 +2,6 @@
 
 import {
   AdminBreadcrumb,
-  Button,
-  ContentPanel,
   ErrorState,
   LoadingState,
   PageContainer,
@@ -19,7 +17,6 @@ import { useAppTranslation } from "@/shared/i18n";
 import { useAppDetailPage } from "./useAppDetailPage";
 import { AppOverviewPanel } from "./components/app-overview-panel";
 import { ConfigTabs } from "@/features/tenant-app";
-import { AppIdentityForm } from "@/features/app/shared/components/app-identity-form";
 
 export interface AppDetailPageProps {
   appId: string;
@@ -27,7 +24,7 @@ export interface AppDetailPageProps {
 
 export function AppDetailPage({ appId }: AppDetailPageProps) {
   const { t } = useAppTranslation();
-  const { app, isLoading, isError, action, startEditing, stopEditing } = useAppDetailPage(appId);
+  const { app, isLoading, isError } = useAppDetailPage(appId);
 
   if (isLoading) return <LoadingState />;
   if (isError || !app) return <ErrorState title={t("app.detail.notFound", "Application not found.")} />;
@@ -47,11 +44,7 @@ export function AppDetailPage({ appId }: AppDetailPageProps) {
             ) : (
               <StatusBadge label={t("app.status.inactive", "Inactive")} tone="neutral" />
             )}
-            {action === "detail" ? (
-              <Button variant="outline" size="sm" onClick={startEditing}>
-                {t("common.actions.edit", "Edit")}
-              </Button>
-            ) : null}
+            {app.isSystem ? <StatusBadge label={t("app.kind.system", "System")} tone="info" /> : null}
           </div>
         }
       />
@@ -61,13 +54,7 @@ export function AppDetailPage({ appId }: AppDetailPageProps) {
           <TabsTrigger value="config">{t("app.detail.tabConfig", "Configuration")}</TabsTrigger>
         </TabsList>
         <TabsContent value="overview">
-          {action === "update" ? (
-            <ContentPanel>
-              <AppIdentityForm mode="update" app={app} onSuccess={stopEditing} onCancel={stopEditing} />
-            </ContentPanel>
-          ) : (
-            <AppOverviewPanel app={app} />
-          )}
+          <AppOverviewPanel app={app} />
         </TabsContent>
         <TabsContent value="config">
           <ConfigTabs owner="apps" id={app.id} />

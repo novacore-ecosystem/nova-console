@@ -38,6 +38,8 @@ export const en = {
       title: "Discard unsaved changes?",
     },
     tab: {
+      language: "Language",
+      registration: "Registration",
       translations: "Translations",
       content: "Appearance and content",
       operational: "Operation",
@@ -45,6 +47,10 @@ export const en = {
     loadError: "Failed to load.",
   },
   app: {
+    kind: {
+      custom: "Custom",
+      system: "System",
+    },
     actions: {
       activate: "Activate",
       deactivate: "Deactivate",
@@ -95,6 +101,8 @@ export const en = {
       inactive: "Inactive",
     },
     table: {
+      createdAt: "Created",
+      kind: "Type",
       code: "Code",
       name: "Name",
       status: "Status",

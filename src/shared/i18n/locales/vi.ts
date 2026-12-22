@@ -41,6 +41,8 @@ export const vi = {
       title: "Bỏ các thay đổi chưa lưu?",
     },
     tab: {
+      language: "Ngôn ngữ",
+      registration: "Đăng ký",
       translations: "Bản dịch",
       content: "Giao diện và nội dung",
       operational: "Vận hành",
@@ -48,6 +50,10 @@ export const vi = {
     loadError: "Không tải được.",
   },
   app: {
+    kind: {
+      custom: "Tùy chỉnh",
+      system: "Hệ thống",
+    },
     actions: {
       activate: "Kích hoạt",
       deactivate: "Vô hiệu hóa",
@@ -98,6 +104,8 @@ export const vi = {
       inactive: "Không hoạt động",
     },
     table: {
+      createdAt: "Ngày tạo",
+      kind: "Loại",
       code: "Mã",
       name: "Tên",
       status: "Trạng thái",

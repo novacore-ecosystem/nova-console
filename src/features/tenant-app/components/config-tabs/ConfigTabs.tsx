@@ -36,12 +36,15 @@ export function ConfigTabs({ owner, id }: ConfigTabsProps) {
     <>
       <Tabs value={page.tab} onValueChange={page.changeTab}>
         <TabsList>
-          <TabsTrigger value="operational">{t("tenantApp.tab.operational", "Operation")}</TabsTrigger>
+          <TabsTrigger value="registration">{t("tenantApp.tab.registration", "Registration")}</TabsTrigger>
+          <TabsTrigger value="language">{t("tenantApp.tab.language", "Language")}</TabsTrigger>
           <TabsTrigger value="content">{t("tenantApp.tab.content", "Appearance and content")}</TabsTrigger>
           <TabsTrigger value="translations">{t("tenantApp.tab.translations", "Translations")}</TabsTrigger>
         </TabsList>
-        <TabsContent value="operational">
+        <TabsContent value="registration">
           <OperationalPanel owner={owner} tenantAppId={id} onDirtyChange={guard.dirtyOf("registration")} />
+        </TabsContent>
+        <TabsContent value="language">
           <LanguagePanel owner={owner} tenantAppId={id} onDirtyChange={guard.dirtyOf("language")} />
         </TabsContent>
         <TabsContent value="content">

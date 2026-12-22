@@ -56,16 +56,18 @@ export function OperationalPanel({ owner, tenantAppId, onDirtyChange }: Operatio
       ) : p.isError ? (
         <ErrorState description={t("tenantApp.loadError", "Failed to load.")} onRetry={() => p.refetch()} />
       ) : (
-        <div className="grid max-w-xl gap-4">
+        <div className="grid gap-4">
           <p className="text-sm text-muted-foreground">
             {t("tenantApp.registration.affects", "Affects: sign-up and the first sign-in of new users.")}
           </p>
-          {rows.map((row) => (
-            <label key={row.key} className="flex items-center justify-between gap-4 text-sm">
-              <span>{row.label}</span>
-              <Switch checked={row.checked} onCheckedChange={row.set} />
-            </label>
-          ))}
+          <div className="grid gap-3 md:grid-cols-2 xl:grid-cols-3">
+            {rows.map((row) => (
+              <label key={row.key} className="flex items-center justify-between gap-4 rounded-lg border border-border p-4 text-sm">
+                <span>{row.label}</span>
+                <Switch checked={row.checked} onCheckedChange={row.set} />
+              </label>
+            ))}
+          </div>
           {p.error ? (
             <p role="alert" className="text-sm text-destructive">
               {p.error}

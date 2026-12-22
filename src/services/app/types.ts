@@ -4,6 +4,9 @@ export interface AppSummaryDto {
   code: string;
   name: string;
   isActive: boolean;
+  /** Part of the platform itself; only seeding sets it */
+  isSystem: boolean;
+  createdAt: string;
   revision: number;
 }
 
@@ -14,6 +17,8 @@ export interface AppDetailDto {
   name: string;
   description: string | null;
   isActive: boolean;
+  isSystem: boolean;
+  createdAt: string;
   revision: number;
   settingsJson: string;
   languages: Array<string | null>;
