@@ -15,3 +15,5 @@ Uses frontend-foundation 2026-12-002 and frontend-nextjs 2026-12-001.
 
 ## Notes
 Depends on backend returning masked values (tenant 2026-12-006).
+
+Progress 2026-12-22: connection string input is already write-only (see 2026-12-008). The tenant/app-tenant configuration JSON editors are untouched: they need the backend to return masked values first (tenant 2026-12-006) and the shared SecretField (frontend-nextjs 2026-12-001).
