@@ -416,6 +416,18 @@ export const vi = {
       submit: "Tạo tenant",
       title: "Tenant mới",
     },
+    syncEvents: {
+      open: "Sự kiện đồng bộ",
+      title: "Sự kiện đồng bộ",
+      neverRun: "Chưa chạy",
+      statusSucceeded: "Thành công",
+      statusFailed: "Thất bại",
+      runs: "Số lần chạy: {{count}}",
+      rerun: "Để chạy lại, dùng Khởi tạo CSDL. Việc nạp dữ liệu an toàn khi lặp lại.",
+      code: {
+        "tenant-initialize": "Khởi tạo dữ liệu tenant",
+      },
+    },
     connections: {
       initialize: "Khởi tạo CSDL",
       initRequested: "Đã yêu cầu khởi tạo. Các dịch vụ sẽ xử lý ở nền.",

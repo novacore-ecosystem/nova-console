@@ -413,6 +413,18 @@ export const en = {
       submit: "Create tenant",
       title: "New tenant",
     },
+    syncEvents: {
+      open: "Sync events",
+      title: "Sync events",
+      neverRun: "Never run",
+      statusSucceeded: "Succeeded",
+      statusFailed: "Failed",
+      runs: "Runs: {{count}}",
+      rerun: "To run it again, use Initialize database. Seeding is safe to repeat.",
+      code: {
+        "tenant-initialize": "Initialize tenant data",
+      },
+    },
     connections: {
       initialize: "Initialize database",
       initRequested: "Initialization requested. Services apply it in the background.",

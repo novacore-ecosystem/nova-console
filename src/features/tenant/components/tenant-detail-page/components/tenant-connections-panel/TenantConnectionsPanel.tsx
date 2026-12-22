@@ -3,6 +3,7 @@
 import { Button, FormActions, FormField, Input, PageSection } from "@novacore-ecosystem/frontend-next-shadcn";
 
 import { useAppTranslation } from "@/shared/i18n";
+import { TenantSyncEventsDialog } from "./components";
 import { useTenantConnectionsPanel } from "./useTenantConnectionsPanel";
 
 export function TenantConnectionsPanel({ tenantId }: { tenantId: string }) {
@@ -71,6 +72,7 @@ export function TenantConnectionsPanel({ tenantId }: { tenantId: string }) {
           <Button type="button" disabled={!panel.canInitialize || panel.isInitializing} onClick={panel.onInitialize}>
             {t("tenant.connections.initialize", "Initialize database")}
           </Button>
+          <TenantSyncEventsDialog tenantId={tenantId} />
         </FormActions>
       </div>
     </PageSection>

@@ -411,6 +411,18 @@ export const zhCN = {
       submit: "创建租户",
       title: "新建租户",
     },
+    syncEvents: {
+      open: "同步事件",
+      title: "同步事件",
+      neverRun: "从未运行",
+      statusSucceeded: "成功",
+      statusFailed: "失败",
+      runs: "运行次数：{{count}}",
+      rerun: "如需重新运行，请使用初始化数据库。种子数据可重复执行。",
+      code: {
+        "tenant-initialize": "初始化租户数据",
+      },
+    },
     connections: {
       initialize: "初始化数据库",
       initRequested: "已请求初始化，各服务将在后台执行。",
