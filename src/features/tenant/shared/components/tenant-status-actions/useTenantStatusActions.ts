@@ -2,6 +2,8 @@
 
 import { useState } from "react";
 
+import { usePermissionCheck } from "@/features/auth";
+import { Permissions } from "@/shared/authorization/permissions";
 import { useSetTenantStatusMutation } from "@/features/tenant/api/tenant.queries";
 import type { TenantStatus } from "@/services/tenant";
 import { useErrorText } from "@/shared/i18n";
@@ -10,6 +12,7 @@ export function useTenantStatusActions(tenantId: string) {
   const errorText = useErrorText();
   const [target, setTarget] = useState<TenantStatus | null>(null);
   const mutation = useSetTenantStatusMutation(tenantId);
+  const canManage = usePermissionCheck()(Permissions.Tenant.Manage);
 
   const request = (status: TenantStatus) => {
     mutation.reset();
@@ -24,6 +27,7 @@ export function useTenantStatusActions(tenantId: string) {
   };
 
   return {
+    canManage,
     target,
     request,
     confirm,

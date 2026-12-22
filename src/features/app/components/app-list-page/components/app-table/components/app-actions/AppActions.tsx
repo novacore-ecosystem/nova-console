@@ -12,7 +12,9 @@ export interface AppActionsProps {
 
 export function AppActions({ app }: AppActionsProps) {
   const { t } = useAppTranslation();
-  const { toggleActive, isToggling } = useAppActions(app);
+  const { canManage, toggleActive, isToggling } = useAppActions(app);
+
+  if (!canManage) return null;
 
   return (
     <div className="flex items-center gap-2">

@@ -10,3 +10,4 @@ to it, they don't restate it.
 - [hooks.md](hooks.md) — component/hook pairing, query hooks vs behavior hooks
 - [localization.md](localization.md) — no hardcoded text, translation resolution rule
 - [state-and-data.md](state-and-data.md) — server/client/local state ownership, API layering
+- [authorization-guard.md](authorization-guard.md) — session permissions from /me, menu, page and action checks

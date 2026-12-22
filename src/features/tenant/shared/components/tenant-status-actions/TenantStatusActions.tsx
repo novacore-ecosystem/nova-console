@@ -14,7 +14,9 @@ export interface TenantStatusActionsProps {
 
 export function TenantStatusActions({ tenantId, name, status }: TenantStatusActionsProps) {
   const { t } = useAppTranslation();
-  const { target, request, confirm, cancel, isPending, error } = useTenantStatusActions(tenantId);
+  const { canManage, target, request, confirm, cancel, isPending, error } = useTenantStatusActions(tenantId);
+
+  if (!canManage) return null;
 
   return (
     <div className="flex items-center gap-2">

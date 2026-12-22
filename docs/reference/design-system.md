@@ -341,3 +341,11 @@ this pass; only the switcher UI was missing).
    own; add the app's `content` glob to `nova-console`'s `tailwind.config.ts` comment as a
    reminder of every consumer that needs the same superset-scanning treatment, or revisit
    the approach if a third consumer makes per-app content globs unwieldy.
+
+## Spacing, icons and refresh (rules)
+
+- **Gaps.** `PageContainer` stacks its children with a gap, so sections never touch. Do not add margins between page blocks. Inside a block: a title and its content sit close (about 0.5rem); unrelated blocks sit further apart (1 to 1.5rem).
+- **Button icons.** An icon in a button follows the text size (16px, 14px in small buttons). Never size an icon close to the button height.
+- **Refresh.** Every refresh or reload button is a `RefreshButton`: it is disabled for 3 to 5 seconds after a click and shows the countdown.
+- **Load failures.** A region that cannot load (dashboard panel, side list) shows `LoadUnavailable`: the same quiet empty-box look as a list with no rows, a short "could not load" line and a refresh button. No red alert, no warning icon. Reserve `ErrorState` for a page whose main content is missing (not found).
+- **Edit mode.** Detail pages have no page-level edit mode. Each tab or section has a gear (`PanelEditButton`) at the top right of its body that switches only that section to edit.
