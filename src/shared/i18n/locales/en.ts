@@ -494,6 +494,11 @@ export const en = {
       title: "Storage",
     },
     apps: {
+      linkPlaceholder: "Choose an app",
+      linkNone: "Every active app is already linked.",
+      linkField: "Application",
+      linkTitle: "Link an app",
+      link: "Link app",
       activate: "Activate",
       suspend: "Suspend",
       empty: "This tenant has no apps yet.",

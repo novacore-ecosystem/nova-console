@@ -497,6 +497,11 @@ export const vi = {
       title: "Lưu trữ",
     },
     apps: {
+      linkPlaceholder: "Chọn một ứng dụng",
+      linkNone: "Mọi ứng dụng đang hoạt động đều đã được liên kết.",
+      linkField: "Ứng dụng",
+      linkTitle: "Liên kết một ứng dụng",
+      link: "Liên kết ứng dụng",
       activate: "Kích hoạt",
       suspend: "Tạm ngưng",
       empty: "Tenant này chưa có ứng dụng nào.",

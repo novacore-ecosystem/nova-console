@@ -492,6 +492,11 @@ export const zhCN = {
       title: "存储",
     },
     apps: {
+      linkPlaceholder: "选择应用",
+      linkNone: "所有启用的应用都已关联。",
+      linkField: "应用",
+      linkTitle: "关联应用",
+      link: "关联应用",
       activate: "激活",
       suspend: "暂停",
       empty: "该租户暂无应用。",

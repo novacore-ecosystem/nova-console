@@ -3,6 +3,8 @@
 import { useEffect, useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 
+import { usePermissionCheck } from "@/features/auth";
+import { Permissions } from "@/shared/authorization/permissions";
 import { getTenantQuota, patchTenantQuota, resetTenantQuota } from "@/services/storage-quota";
 import { useErrorText } from "@/shared/i18n";
 
@@ -16,6 +18,8 @@ export function useTenantStoragePanel(tenantId: string) {
 
   const query = useQuery({ queryKey: key, queryFn: () => getTenantQuota(tenantId), gcTime: 0, staleTime: 0 });
   const quota = query.data;
+  const canEdit = usePermissionCheck()(Permissions.Tenant.Manage);
+  const [isEditing, setEditing] = useState(false);
 
   const [quotaMb, setQuotaMb] = useState("");
   const [maxFileMb, setMaxFileMb] = useState("");
@@ -32,7 +36,10 @@ export function useTenantStoragePanel(tenantId: string) {
         quotaBytes: Math.round(Number(quotaMb) * MB),
         maxFileSizeBytes: Math.round(Number(maxFileMb) * MB),
       }),
-    onSuccess: () => queryClient.invalidateQueries({ queryKey: key }),
+    onSuccess: () => {
+      setEditing(false);
+      return queryClient.invalidateQueries({ queryKey: key });
+    },
   });
   const reset = useMutation({
     mutationFn: () => resetTenantQuota(tenantId),
@@ -47,6 +54,9 @@ export function useTenantStoragePanel(tenantId: string) {
 
   return {
     quota,
+    canEdit,
+    isEditing,
+    onToggleEdit: () => setEditing((value) => !value),
     isLoading: query.isLoading,
     isError: query.isError,
     refetch: query.refetch,

@@ -1,4 +1,5 @@
 export { listTenantApps } from "./listTenantApps";
+export { grantTenantApp } from "./grantTenantApp";
 export { setTenantAppStatus } from "./setTenantAppStatus";
 export {
   getTenantApp,

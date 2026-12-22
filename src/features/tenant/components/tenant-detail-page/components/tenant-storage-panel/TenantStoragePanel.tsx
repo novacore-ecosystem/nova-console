@@ -2,6 +2,7 @@
 
 import { Button, ErrorState, FormActions, FormField, Input, PageSection, SkeletonList } from "@novacore-ecosystem/frontend-next-shadcn";
 
+import { PanelEditButton } from "@/shared/components";
 import { useAppTranslation } from "@/shared/i18n";
 import { useTenantStoragePanel } from "./useTenantStoragePanel";
 
@@ -12,7 +13,14 @@ export function TenantStoragePanel({ tenantId }: { tenantId: string }) {
   const panel = useTenantStoragePanel(tenantId);
 
   return (
-    <PageSection title={t("tenant.storage.title", "Storage")}>
+    <PageSection
+      title={t("tenant.storage.title", "Storage")}
+      actions={
+        panel.canEdit ? (
+          <PanelEditButton isEditing={panel.isEditing} onToggle={panel.onToggleEdit} />
+        ) : undefined
+      }
+    >
       {panel.isLoading ? (
         <SkeletonList rows={2} />
       ) : panel.isError || !panel.quota ? (
@@ -24,20 +32,21 @@ export function TenantStoragePanel({ tenantId }: { tenantId: string }) {
             {panel.quota.isDefault ? ` · ${t("tenant.storage.isDefault", "Platform default")}` : ""}
           </p>
           <FormField label={t("tenant.storage.quota", "Quota (MB)")} htmlFor="quotaMb">
-            <Input id="quotaMb" type="number" min={1} value={panel.quotaMb} onChange={(e) => panel.setQuotaMb(e.target.value)} />
+            <Input id="quotaMb" type="number" disabled={!panel.isEditing} min={1} value={panel.quotaMb} onChange={(e) => panel.setQuotaMb(e.target.value)} />
           </FormField>
           <FormField
             label={t("tenant.storage.maxFile", "Largest file (MB)")}
             htmlFor="maxFileMb"
             error={panel.isValid ? undefined : t("tenant.storage.invalid", "Largest file must be within the quota.")}
           >
-            <Input id="maxFileMb" type="number" min={1} value={panel.maxFileMb} onChange={(e) => panel.setMaxFileMb(e.target.value)} />
+            <Input id="maxFileMb" type="number" disabled={!panel.isEditing} min={1} value={panel.maxFileMb} onChange={(e) => panel.setMaxFileMb(e.target.value)} />
           </FormField>
           {panel.error ? (
             <p role="alert" className="text-sm text-destructive">
               {panel.error}
             </p>
           ) : null}
+          {panel.isEditing ? (
           <FormActions>
             <Button type="button" variant="outline" disabled={panel.isSaving || panel.quota.isDefault} onClick={panel.reset}>
               {t("tenant.storage.reset", "Use platform default")}
@@ -46,6 +55,7 @@ export function TenantStoragePanel({ tenantId }: { tenantId: string }) {
               {t("common.actions.save", "Save")}
             </Button>
           </FormActions>
+          ) : null}
         </div>
       )}
     </PageSection>

@@ -1,9 +1,12 @@
 "use client";
 
 import Link from "next/link";
-import { Button, EmptyState, ErrorState, PageSection, SkeletonList, StatusBadge } from "@novacore-ecosystem/frontend-next-shadcn";
+import { Button, EmptyState, PageSection, SkeletonList, StatusBadge } from "@novacore-ecosystem/frontend-next-shadcn";
+import { Plus } from "lucide-react";
 
+import { LoadUnavailable } from "@/shared/components";
 import { useAppTranslation } from "@/shared/i18n";
+import { LinkAppDialog } from "./components";
 import { useTenantAppsPanel } from "./useTenantAppsPanel";
 import type { TenantAppStatus } from "@/services/tenant-app";
 
@@ -11,16 +14,26 @@ const TONES = { Active: "success", Suspended: "warning", Revoked: "neutral" } as
 
 export function TenantAppsPanel({ tenantId }: { tenantId: string }) {
   const { t } = useAppTranslation();
-  const { apps, isLoading, isError, refetch, setStatus, isChanging } = useTenantAppsPanel(tenantId);
+  const { apps, canManage, isLinkOpen, onOpenLink, onLinkOpenChange, isLoading, isError, refetch, setStatus, isChanging } = useTenantAppsPanel(tenantId);
 
   const next = (status: TenantAppStatus): TenantAppStatus => (status === "Active" ? "Suspended" : "Active");
 
   return (
-    <PageSection title={t("tenant.apps.title", "Apps")}>
+    <PageSection
+      title={t("tenant.apps.title", "Apps")}
+      actions={
+        canManage ? (
+          <Button size="sm" onClick={onOpenLink}>
+            <Plus />
+            {t("tenant.apps.link", "Link app")}
+          </Button>
+        ) : undefined
+      }
+    >
       {isLoading ? (
         <SkeletonList rows={3} />
       ) : isError ? (
-        <ErrorState description={t("tenant.apps.loadError", "Failed to load apps.")} onRetry={() => refetch()} />
+        <LoadUnavailable onRetry={() => refetch()} />
       ) : apps.length === 0 ? (
         <EmptyState title={t("tenant.apps.empty", "This tenant has no apps yet.")} />
       ) : (
@@ -32,7 +45,7 @@ export function TenantAppsPanel({ tenantId }: { tenantId: string }) {
               </Link>
               <span className="text-muted-foreground">{app.appCode}</span>
               <StatusBadge label={t(`tenantApp.status.${app.status}`, app.status)} tone={TONES[app.status]} />
-              {app.status !== "Revoked" ? (
+              {canManage && app.status !== "Revoked" ? (
                 <Button variant="ghost" size="sm" disabled={isChanging} onClick={() => setStatus(app.id, next(app.status))}>
                   {app.status === "Active"
                     ? t("tenant.apps.suspend", "Suspend")
@@ -43,6 +56,12 @@ export function TenantAppsPanel({ tenantId }: { tenantId: string }) {
           ))}
         </ul>
       )}
+      <LinkAppDialog
+        tenantId={tenantId}
+        linkedAppCodes={apps.map((app) => app.appCode)}
+        open={isLinkOpen}
+        onOpenChange={onLinkOpenChange}
+      />
     </PageSection>
   );
 }

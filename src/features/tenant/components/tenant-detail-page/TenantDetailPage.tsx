@@ -2,8 +2,6 @@
 
 import {
   AdminBreadcrumb,
-  Button,
-  ContentPanel,
   ErrorState,
   LoadingState,
   PageContainer,
@@ -21,7 +19,6 @@ import { TenantAppsPanel } from "./components/tenant-apps-panel";
 import { TenantStoragePanel } from "./components/tenant-storage-panel";
 import { TenantConnectionsPanel } from "./components/tenant-connections-panel";
 import { TenantStatusBadge } from "@/features/tenant/components/tenant-status-badge";
-import { TenantIdentityForm } from "@/features/tenant/shared/components/tenant-identity-form";
 
 export interface TenantDetailPageProps {
   tenantId: string;
@@ -29,7 +26,7 @@ export interface TenantDetailPageProps {
 
 export function TenantDetailPage({ tenantId }: TenantDetailPageProps) {
   const { t } = useAppTranslation();
-  const { tenant, isLoading, isError, action, startEditing, stopEditing } = useTenantDetailPage(tenantId);
+  const { tenant, isLoading, isError } = useTenantDetailPage(tenantId);
 
   if (isLoading) return <LoadingState />;
   if (isError || !tenant) return <ErrorState title={t("tenant.detail.notFound", "Tenant not found.")} />;
@@ -47,11 +44,6 @@ export function TenantDetailPage({ tenantId }: TenantDetailPageProps) {
         actions={
           <div className="flex items-center gap-2">
             <TenantStatusBadge status={tenant.status} />
-            {action === "detail" ? (
-              <Button variant="outline" size="sm" onClick={startEditing}>
-                {t("common.actions.edit", "Edit")}
-              </Button>
-            ) : null}
           </div>
         }
       />
@@ -64,13 +56,7 @@ export function TenantDetailPage({ tenantId }: TenantDetailPageProps) {
           <TabsTrigger value="connections">{t("tenant.detail.tabConnections", "Connections")}</TabsTrigger>
         </TabsList>
         <TabsContent value="overview">
-          {action === "update" ? (
-            <ContentPanel>
-              <TenantIdentityForm mode="update" tenant={tenant} onSuccess={stopEditing} onCancel={stopEditing} />
-            </ContentPanel>
-          ) : (
-            <TenantOverviewPanel tenant={tenant} />
-          )}
+          <TenantOverviewPanel tenant={tenant} />
         </TabsContent>
         <TabsContent value="apps">
           <TenantAppsPanel tenantId={tenant.id} />

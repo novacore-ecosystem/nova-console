@@ -42,7 +42,7 @@ export function TenantListPage() {
   return (
     <PageContainer>
       <TenantListHeader />
-      <StatCardRow freshness={freshness} className="mb-4">
+      <StatCardRow freshness={freshness}>
         <StatCard
           label={t("dashboard.stats.totalTenants", "Total tenants")}
           value={totalTenants}
@@ -63,7 +63,7 @@ export function TenantListPage() {
         />
       </StatCardRow>
       <TenantFilters
-        className="mb-2"
+        className=""
         search={search}
         onSearchChange={setSearch}
         isFetching={isFetching}

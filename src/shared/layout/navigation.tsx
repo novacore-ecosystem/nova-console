@@ -4,7 +4,6 @@ import {
   Inbox,
   LayoutDashboard,
   Package,
-  Plus,
   Settings,
   Languages,
 } from "lucide-react";
@@ -58,13 +57,6 @@ export function buildNavigationConfig(t: AppTranslate): NavigationConfig {
           href: "/tenants",
           permission: Permissions.Tenant.View,
           icon: <Building2 className="h-4 w-4" />,
-        },
-        {
-          id: "tenants-new",
-          label: t("nav.items.newTenant", "New tenant"),
-          href: "/tenants/new",
-          permission: Permissions.Tenant.Manage,
-          icon: <Plus className="h-4 w-4" />,
         },
       ],
     },
