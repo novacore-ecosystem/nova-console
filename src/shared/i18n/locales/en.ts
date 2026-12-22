@@ -109,11 +109,25 @@ export const en = {
     },
   },
   auth: {
+    brand: {
+      footer: "NovaCore Ecosystem. Authorized operators only.",
+      accessText: "Permissions follow the service that owns them, with root kept apart.",
+      accessTitle: "Access you can trust",
+      isolationText: "Each tenant runs on its own database, checked before it goes live.",
+      isolationTitle: "Isolated by design",
+      tenantsText: "Create tenants, assign apps and watch capacity from one place.",
+      tenantsTitle: "Every tenant, one console",
+      subline: "NovaCore's central console for tenants, apps, subscriptions and security.",
+      headline: "Run the whole platform from one place.",
+    },
     accessDenied: {
       description: "You don't have permission to view this page.",
       title: "Access denied",
     },
     login: {
+      help: "Trouble signing in? Contact a platform administrator.",
+      subtitle: "Sign in with your operator account to continue.",
+      title: "Welcome back",
       username: "Username",
       email: "Email",
       password: "Password",

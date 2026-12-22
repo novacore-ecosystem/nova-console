@@ -112,11 +112,25 @@ export const vi = {
     },
   },
   auth: {
+    brand: {
+      footer: "Hệ sinh thái NovaCore. Chỉ dành cho người vận hành được cấp phép.",
+      accessText: "Quyền thuộc về dịch vụ sở hữu chúng, quyền root được tách riêng.",
+      accessTitle: "Quyền truy cập đáng tin cậy",
+      isolationText: "Mỗi tenant chạy trên cơ sở dữ liệu riêng và được kiểm tra trước khi hoạt động.",
+      isolationTitle: "Cách ly từ thiết kế",
+      tenantsText: "Tạo tenant, gán ứng dụng và theo dõi dung lượng tại một nơi.",
+      tenantsTitle: "Mọi tenant, một bảng điều khiển",
+      subline: "Bảng điều khiển trung tâm của NovaCore cho tenant, ứng dụng, gói đăng ký và bảo mật.",
+      headline: "Vận hành toàn bộ nền tảng từ một nơi.",
+    },
     accessDenied: {
       description: "Bạn không có quyền xem trang này.",
       title: "Truy cập bị từ chối",
     },
     login: {
+      help: "Không đăng nhập được? Hãy liên hệ quản trị viên nền tảng.",
+      subtitle: "Đăng nhập bằng tài khoản vận hành để tiếp tục.",
+      title: "Chào mừng trở lại",
       username: "Tên đăng nhập",
       email: "Email",
       password: "Mật khẩu",

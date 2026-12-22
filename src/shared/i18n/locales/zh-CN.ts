@@ -111,11 +111,25 @@ export const zhCN = {
     },
   },
   auth: {
+    brand: {
+      footer: "NovaCore 生态系统。仅限授权运营人员。",
+      accessText: "权限归属于所属服务，root 权限单独隔离。",
+      accessTitle: "值得信赖的访问控制",
+      isolationText: "每个租户使用独立数据库，上线前先检查。",
+      isolationTitle: "设计即隔离",
+      tenantsText: "在一处创建租户、分配应用并监控容量。",
+      tenantsTitle: "所有租户，一个控制台",
+      subline: "NovaCore 的中央控制台，用于管理租户、应用、订阅和安全。",
+      headline: "在一个地方管理整个平台。",
+    },
     accessDenied: {
       description: "您没有查看此页面的权限。",
       title: "拒绝访问",
     },
     login: {
+      help: "无法登录？请联系平台管理员。",
+      subtitle: "请使用运营账号登录以继续。",
+      title: "欢迎回来",
       username: "用户名",
       email: "邮箱",
       password: "密码",
