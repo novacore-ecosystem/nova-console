@@ -1,8 +1,9 @@
 "use client";
 
-import { ErrorState, PageSection, SkeletonList, StatCard, StatCardRow } from "@novacore-ecosystem/frontend-next-shadcn";
+import { PageSection, SkeletonList, StatCard, StatCardRow } from "@novacore-ecosystem/frontend-next-shadcn";
 import { AppWindow, Database, HardDrive } from "lucide-react";
 
+import { LoadUnavailable } from "@/shared/components";
 import { useAppTranslation } from "@/shared/i18n";
 import { usePlatformCapacity } from "@/features/dashboard/components/dashboard-page/usePlatformCapacity";
 import { formatBytes } from "@/features/dashboard/components/dashboard-page/formatBytes";
@@ -19,10 +20,7 @@ export function PlatformCapacityPanel() {
       {capacity.isLoading ? (
         <SkeletonList rows={2} />
       ) : capacity.isError || !capacity.storage ? (
-        <ErrorState
-          description={t("dashboard.capacity.loadError", "Failed to load capacity.")}
-          onRetry={capacity.refetch}
-        />
+        <LoadUnavailable onRetry={capacity.refetch} />
       ) : (
         <>
           <StatCardRow>

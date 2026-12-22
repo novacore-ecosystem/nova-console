@@ -1,6 +1,7 @@
 import Link from "next/link";
-import { ErrorState, PageSection, SkeletonList } from "@novacore-ecosystem/frontend-next-shadcn";
+import { PageSection, SkeletonList } from "@novacore-ecosystem/frontend-next-shadcn";
 
+import { LoadUnavailable } from "@/shared/components";
 import { useAppTranslation } from "@/shared/i18n";
 import { TenantStatusBadge } from "@/features/tenant/components/tenant-status-badge";
 import type { TenantSummaryDto } from "@/features/tenant";
@@ -27,10 +28,7 @@ export function RecentTenantsPanel({ tenants, isLoading, isError, onRetry }: Rec
       {isLoading ? (
         <SkeletonList rows={4} />
       ) : isError ? (
-        <ErrorState
-          description={t("dashboard.recentTenants.loadError", "Failed to load tenants.")}
-          onRetry={onRetry}
-        />
+        <LoadUnavailable onRetry={onRetry} />
       ) : (
         <ul className="divide-y divide-border rounded-lg border border-border">
           {tenants.map((tenant) => (

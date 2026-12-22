@@ -1,8 +1,9 @@
 "use client";
 
 import Link from "next/link";
-import { EmptyState, ErrorState, PageSection, SkeletonList } from "@novacore-ecosystem/frontend-next-shadcn";
+import { EmptyState, PageSection, SkeletonList } from "@novacore-ecosystem/frontend-next-shadcn";
 
+import { LoadUnavailable } from "@/shared/components";
 import { useAppTranslation } from "@/shared/i18n";
 import { usePlatformCapacity } from "@/features/dashboard/components/dashboard-page/usePlatformCapacity";
 import { TenantStatusBadge } from "@/features/tenant/components/tenant-status-badge";
@@ -31,7 +32,7 @@ export function TenantUsagePanel() {
       {capacity.isLoading ? (
         <SkeletonList rows={4} />
       ) : capacity.isError ? (
-        <ErrorState description={t("dashboard.usage.loadError", "Failed to load usage.")} onRetry={capacity.refetch} />
+        <LoadUnavailable onRetry={capacity.refetch} />
       ) : rows.length === 0 ? (
         <EmptyState title={t("dashboard.usage.empty", "No tenants yet.")} />
       ) : (
