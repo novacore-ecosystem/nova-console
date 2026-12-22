@@ -413,6 +413,17 @@ export const en = {
       submit: "Create tenant",
       title: "New tenant",
     },
+    connections: {
+      check: "Check connection",
+      failed: "Connection failed: {{error}}",
+      hint: "PostgreSQL connection of one service for this tenant. The saved value is never shown again; to change it, enter a new one.",
+      name: "Connection name",
+      ok: "Connection works.",
+      saved: "Saved. Check the connection before initializing the database.",
+      service: "Service code",
+      title: "Database connections",
+      value: "New connection string",
+    },
     delete: {
       description:
         '"{{name}}" will be permanently removed from the tenant list. This cannot be undone.',
@@ -421,6 +432,7 @@ export const en = {
     detail: {
       notFound: "Tenant not found.",
       tabConfiguration: "Configuration",
+      tabConnections: "Connections",
       tabOverview: "Overview",
       tabPermissions: "Permission scope",
       tabScopes: "Scopes",

@@ -19,6 +19,7 @@ import { useTenantDetailPage } from "./useTenantDetailPage";
 import { TenantOverviewPanel } from "./components/tenant-overview-panel";
 import { TenantAppsPanel } from "./components/tenant-apps-panel";
 import { TenantStoragePanel } from "./components/tenant-storage-panel";
+import { TenantConnectionsPanel } from "./components/tenant-connections-panel";
 import { TenantStatusBadge } from "@/features/tenant/components/tenant-status-badge";
 import { TenantIdentityForm } from "@/features/tenant/shared/components/tenant-identity-form";
 
@@ -60,6 +61,7 @@ export function TenantDetailPage({ tenantId }: TenantDetailPageProps) {
           <TabsTrigger value="overview">{t("tenant.detail.tabOverview", "Overview")}</TabsTrigger>
           <TabsTrigger value="apps">{t("tenant.detail.tabApps", "Apps")}</TabsTrigger>
           <TabsTrigger value="storage">{t("tenant.detail.tabStorage", "Storage")}</TabsTrigger>
+          <TabsTrigger value="connections">{t("tenant.detail.tabConnections", "Connections")}</TabsTrigger>
         </TabsList>
         <TabsContent value="overview">
           {action === "update" ? (
@@ -75,6 +77,9 @@ export function TenantDetailPage({ tenantId }: TenantDetailPageProps) {
         </TabsContent>
         <TabsContent value="storage">
           <TenantStoragePanel tenantId={tenant.id} />
+        </TabsContent>
+        <TabsContent value="connections">
+          <TenantConnectionsPanel tenantId={tenant.id} />
         </TabsContent>
       </Tabs>
     </PageContainer>

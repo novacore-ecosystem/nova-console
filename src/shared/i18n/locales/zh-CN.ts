@@ -411,6 +411,17 @@ export const zhCN = {
       submit: "创建租户",
       title: "新建租户",
     },
+    connections: {
+      check: "检查连接",
+      failed: "连接失败：{{error}}",
+      hint: "此租户某个服务的 PostgreSQL 连接。已保存的值不会再次显示；如需修改，请输入新值。",
+      name: "连接名称",
+      ok: "连接正常。",
+      saved: "已保存。初始化数据库之前请先检查连接。",
+      service: "服务代码",
+      title: "数据库连接",
+      value: "新的连接字符串",
+    },
     delete: {
       description: "“{{name}}”将被从租户列表中永久删除。此操作无法撤销。",
       title: "删除租户？",
@@ -418,6 +429,7 @@ export const zhCN = {
     detail: {
       notFound: "未找到租户。",
       tabConfiguration: "配置",
+      tabConnections: "连接",
       tabOverview: "概览",
       tabPermissions: "权限范围",
       tabScopes: "范围",

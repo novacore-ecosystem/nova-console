@@ -416,6 +416,17 @@ export const vi = {
       submit: "Tạo tenant",
       title: "Tenant mới",
     },
+    connections: {
+      check: "Kiểm tra kết nối",
+      failed: "Kết nối thất bại: {{error}}",
+      hint: "Kết nối PostgreSQL của một dịch vụ cho tenant này. Giá trị đã lưu không bao giờ hiển thị lại; muốn đổi hãy nhập giá trị mới.",
+      name: "Tên kết nối",
+      ok: "Kết nối hoạt động.",
+      saved: "Đã lưu. Hãy kiểm tra kết nối trước khi khởi tạo cơ sở dữ liệu.",
+      service: "Mã dịch vụ",
+      title: "Kết nối cơ sở dữ liệu",
+      value: "Chuỗi kết nối mới",
+    },
     delete: {
       description: '"{{name}}" sẽ bị xóa vĩnh viễn khỏi danh sách tenant. Không thể hoàn tác.',
       title: "Xóa tenant?",
@@ -423,6 +434,7 @@ export const vi = {
     detail: {
       notFound: "Không tìm thấy tenant.",
       tabConfiguration: "Cấu hình",
+      tabConnections: "Kết nối",
       tabOverview: "Tổng quan",
       tabPermissions: "Phạm vi quyền",
       tabScopes: "Phạm vi",
