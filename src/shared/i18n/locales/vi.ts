@@ -139,7 +139,12 @@ export const vi = {
     },
   },
   common: {
+    unavailable: {
+      description: "Hãy thử lại sau giây lát.",
+      title: "Không tải được dữ liệu",
+    },
     actions: {
+      refresh: "Làm mới",
       copied: "Đã sao chép",
       copy: "Sao chép",
       dismiss: "Bỏ qua",
@@ -193,6 +198,13 @@ export const vi = {
       "Quản lý tenant, phạm vi quyền của tenant và gói đăng ký từ thanh điều hướng bên trái.",
   },
   deadLetter: {
+    tabs: {
+      countFailed: "Không đọc được số lượng",
+    },
+    search: {
+      topic: "Lọc theo topic",
+      consumer: "Lọc theo consumer",
+    },
     actions: {
       retry: "Thử lại",
       retryAll: "Thử lại tất cả kết quả khớp",

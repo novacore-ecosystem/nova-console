@@ -1,17 +1,24 @@
-import type { ApiResponse, CriteriaRequest, PaginatedResult } from "@novacore-ecosystem/frontend-foundation";
-
-import { httpClient, unwrapApiResponse } from "@/shared/lib/api/client";
+import { httpClient } from "@/shared/lib/api/client";
 import { basePath, type DeadLetterService } from "./_base";
-import type { DeadLetterListItemDto } from "./types";
+import type { DeadLetterPageDto, DeadLetterSearchParams } from "./types";
 
-/** `POST /{service}/deadletters/search` — real endpoint, root (the per-service `dead-letters:view` keys). Body is the real `CriteriaRequest` contract; always implicitly scoped to `Status == DeadLetter` server-side. */
+/** `GET /{service}/deadletters`, a plain body without the API envelope */
 export async function searchDeadLetters(
   service: DeadLetterService,
-  request: CriteriaRequest,
-): Promise<PaginatedResult<DeadLetterListItemDto>> {
-  const response = await httpClient.post<ApiResponse<PaginatedResult<DeadLetterListItemDto>>>(
-    `${basePath(service)}/search`,
-    request,
-  );
-  return unwrapApiResponse(response);
+  params: DeadLetterSearchParams,
+): Promise<DeadLetterPageDto> {
+  return httpClient.get<DeadLetterPageDto>(basePath(service), {
+    query: {
+      skip: params.skip,
+      take: params.take,
+      consumerName: params.consumerName || undefined,
+      topic: params.topic || undefined,
+    },
+  });
+}
+
+/** Number of dead letters of a service, read as a page of one row */
+export async function countDeadLetters(service: DeadLetterService): Promise<number> {
+  const page = await searchDeadLetters(service, { skip: 0, take: 1 });
+  return page.total;
 }

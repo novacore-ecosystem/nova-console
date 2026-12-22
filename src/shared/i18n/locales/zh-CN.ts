@@ -138,7 +138,12 @@ export const zhCN = {
     },
   },
   common: {
+    unavailable: {
+      description: "请稍后重试。",
+      title: "无法加载数据",
+    },
     actions: {
+      refresh: "刷新",
       copied: "已复制",
       copy: "复制",
       dismiss: "忽略",
@@ -191,6 +196,13 @@ export const zhCN = {
     summary: "通过左侧导航管理租户、租户权限范围和订阅。",
   },
   deadLetter: {
+    tabs: {
+      countFailed: "无法读取数量",
+    },
+    search: {
+      topic: "按主题筛选",
+      consumer: "按消费者筛选",
+    },
     actions: {
       retry: "重试",
       retryAll: "重试全部匹配项",

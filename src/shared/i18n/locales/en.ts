@@ -136,7 +136,12 @@ export const en = {
     },
   },
   common: {
+    unavailable: {
+      description: "Try again in a moment.",
+      title: "Could not load data",
+    },
     actions: {
+      refresh: "Refresh",
       copied: "Copied",
       copy: "Copy",
       dismiss: "Dismiss",
@@ -190,6 +195,13 @@ export const en = {
       "Manage tenants, tenant permission scopes, and subscriptions from the navigation on the left.",
   },
   deadLetter: {
+    tabs: {
+      countFailed: "Could not read the count",
+    },
+    search: {
+      topic: "Filter by topic",
+      consumer: "Filter by consumer",
+    },
     actions: {
       retry: "Retry",
       retryAll: "Retry all matching",

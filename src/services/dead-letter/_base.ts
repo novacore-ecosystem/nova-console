@@ -1,24 +1,19 @@
 /**
- * The 10 backend services that mount the generic `BuildingBlock.Web` dead-letter
- * management endpoints (`AddDeadLetterManagement()` — confirmed by source audit; `content`
- * and `chat` do not). Matches the gateway's `Gateway:Services:{Key}:Path` prefixes exactly
- * (lowercase, e.g. `/api/order/`).
+ * Services that mount the shared dead-letter endpoints. `path` is the gateway
+ * prefix of the service (`/api/<path>`), `key` is the stable tab id
  */
 export const DEAD_LETTER_SERVICES = [
-  "audit",
-  "auth",
-  "inventory",
-  "notification",
-  "order",
-  "payment",
-  "product",
-  "promotion",
-  "shipping",
-  "user",
+  { key: "audit", path: "audit" },
+  { key: "chat", path: "chat" },
+  { key: "content", path: "content" },
+  { key: "inventory", path: "inventory" },
+  { key: "notification", path: "notifications" },
+  { key: "product", path: "product" },
 ] as const;
 
-export type DeadLetterService = (typeof DEAD_LETTER_SERVICES)[number];
+export type DeadLetterService = (typeof DEAD_LETTER_SERVICES)[number]["key"];
 
 export function basePath(service: DeadLetterService): string {
-  return `/${service}/deadletters`;
+  const found = DEAD_LETTER_SERVICES.find((x) => x.key === service);
+  return `/${found?.path ?? service}/deadletters`;
 }

@@ -75,20 +75,20 @@ export function DeadLetterDetailDialog({ service, id, onClose }: DeadLetterDetai
             <dl className="grid grid-cols-2 gap-x-8 gap-y-3 text-sm">
               <div>
                 <dt className="text-muted-foreground">{t("deadLetter.table.consumer", "Consumer")}</dt>
-                <dd>{detail.consumerName}</dd>
+                <dd>{detail.message.consumerName}</dd>
               </div>
               <div>
                 <dt className="text-muted-foreground">{t("deadLetter.table.topic", "Topic")}</dt>
-                <dd>{detail.topic}</dd>
+                <dd>{detail.message.topic}</dd>
               </div>
               <div>
                 <dt className="text-muted-foreground">{t("deadLetter.table.retryCount", "Retries")}</dt>
-                <dd>{detail.retryCount}</dd>
+                <dd>{detail.message.retryCount}</dd>
               </div>
               <div>
                 <dt className="text-muted-foreground">{t("deadLetter.table.createdAt", "Created")}</dt>
                 <dd>
-                  <RelativeTime date={detail.createdAt} mode="absolute" locale={locale} />
+                  <RelativeTime date={detail.message.createdAt} mode="absolute" locale={locale} />
                 </dd>
               </div>
             </dl>
