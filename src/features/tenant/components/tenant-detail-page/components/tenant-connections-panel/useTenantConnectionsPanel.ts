@@ -94,21 +94,23 @@ export function useTenantConnectionsPanel(tenantId: string) {
   const needsPassword = existing === undefined;
   const canSave = hasTarget && hasEndpoint && isPortValid && (!needsPassword || form.password.length > 0);
 
+  const saveConnection = () =>
+    setTenantConnection(tenantId, {
+      serviceCode,
+      name,
+      provider: "PostgreSql",
+      parts: {
+        host: form.host.trim(),
+        port: portNumber,
+        database: form.database.trim(),
+        username: form.username.trim() || undefined,
+        password: form.password || undefined,
+        options: form.options,
+      },
+    });
+
   const save = useMutation({
-    mutationFn: () =>
-      setTenantConnection(tenantId, {
-        serviceCode,
-        name,
-        provider: "PostgreSql",
-        parts: {
-          host: form.host.trim(),
-          port: portNumber,
-          database: form.database.trim(),
-          username: form.username.trim() || undefined,
-          password: form.password || undefined,
-          options: form.options,
-        },
-      }),
+    mutationFn: saveConnection,
     onSuccess: () => {
       setForm((current) => ({ ...current, password: "" }));
       setFormVersion((n) => n + 1);
@@ -116,8 +118,16 @@ export function useTenantConnectionsPanel(tenantId: string) {
     },
   });
   const check = useMutation({
-    mutationFn: () => checkTenantConnection(tenantId, serviceCode, name),
-    onSuccess: refresh,
+    mutationFn: async () => {
+      // the check reads the saved value, so unsaved edits go first
+      if (canSave) await saveConnection();
+      return checkTenantConnection(tenantId, serviceCode, name);
+    },
+    onSuccess: () => {
+      setForm((current) => ({ ...current, password: "" }));
+      setFormVersion((n) => n + 1);
+      return refresh();
+    },
   });
   const initialize = useMutation({
     mutationFn: () => initializeTenant(tenantId),
@@ -189,7 +199,7 @@ export function useTenantConnectionsPanel(tenantId: string) {
     onNew,
     isPortValid,
     canSave,
-    canCheck: existing !== undefined,
+    canCheck: existing !== undefined || canSave,
     canInitialize: isEveryCheckSucceeded,
     onSave: () => save.mutate(),
     onCheck: () => check.mutate(),
