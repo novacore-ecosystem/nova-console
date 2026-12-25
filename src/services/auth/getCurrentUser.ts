@@ -3,6 +3,8 @@ import { MeEndpoints } from "@novacore-ecosystem/frontend-foundation";
 import { httpClient } from "@/shared/lib/api/client";
 import { Permissions } from "@/shared/authorization/permissions";
 
+import { ACCOUNTS_PATH } from "./_base";
+
 export interface CurrentUser {
   id: string;
   name: string;
@@ -19,7 +21,10 @@ export interface CurrentUser {
  * A root account always carries the root key even when the list omits it
  */
 export async function getCurrentUser(): Promise<CurrentUser> {
-  const me = await httpClient.execute(MeEndpoints.get);
+  const me = await httpClient.execute({
+    ...MeEndpoints.get,
+    path: `${ACCOUNTS_PATH}${MeEndpoints.get.path}`,
+  });
   const permissions = [...(me.permissions ?? [])];
   if (me.isRoot && !permissions.includes(Permissions.Root))
     permissions.push(Permissions.Root);

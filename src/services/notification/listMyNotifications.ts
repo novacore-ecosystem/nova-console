@@ -1,6 +1,7 @@
 import { NotificationEndpoints, type ApiResponse } from "@novacore-ecosystem/frontend-foundation";
 
 import { httpClient, unwrapApiResponse } from "@/shared/lib/api/client";
+import { NOTIFICATIONS_PATH } from "./_base";
 import {
   mapNotificationSummary,
   type RawNotificationSummary,
@@ -19,7 +20,7 @@ export async function listMyNotifications(params: {
   limit: number;
 }): Promise<CursorPage<NotificationDto>> {
   const response = await httpClient.get<ApiResponse<CursorPage<RawNotificationSummary>>>(
-    NotificationEndpoints.list.path,
+    `${NOTIFICATIONS_PATH}${NotificationEndpoints.list.path}`,
     {
       query: { cursor: params.cursor ?? undefined, limit: params.limit },
     },

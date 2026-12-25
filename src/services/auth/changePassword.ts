@@ -2,6 +2,8 @@ import { MeEndpoints, type ChangePasswordRequest } from "@novacore-ecosystem/fro
 
 import { httpClient } from "@/shared/lib/api/client";
 
+import { ACCOUNTS_PATH } from "./_base";
+
 export type ChangePasswordRequestDto = ChangePasswordRequest;
 
 /**
@@ -11,5 +13,11 @@ export type ChangePasswordRequestDto = ChangePasswordRequest;
  * promise as "session ended".
  */
 export async function changePassword(request: ChangePasswordRequestDto): Promise<void> {
-  await httpClient.execute(MeEndpoints.changePassword, request);
+  await httpClient.execute(
+    {
+      ...MeEndpoints.changePassword,
+      path: `${ACCOUNTS_PATH}${MeEndpoints.changePassword.path}`,
+    },
+    request,
+  );
 }
