@@ -3,6 +3,8 @@
  * prefix of the service (`/api/<path>`), `key` is the stable tab id
  */
 export const DEAD_LETTER_SERVICES = [
+  { key: "tenant", path: "tenancy" },
+  { key: "account", path: "accounts" },
   { key: "audit", path: "audit" },
   { key: "chat", path: "chat" },
   { key: "content", path: "content" },
