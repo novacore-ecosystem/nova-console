@@ -598,7 +598,6 @@ export const vi = {
       failed: "Kết nối thất bại: {{error}}",
       hint: "Kết nối PostgreSQL của một dịch vụ cho tenant này. Giá trị đã lưu không bao giờ hiển thị lại; muốn đổi hãy nhập giá trị mới.",
       name: "Tên kết nối",
-      nameHint: "Chữ thường, ví dụ default",
       nameInvalid: "Dùng chữ thường, số, - hoặc _.",
       ok: "Kết nối hoạt động.",
       saved: "Đã lưu. Hãy kiểm tra kết nối trước khi khởi tạo cơ sở dữ liệu.",

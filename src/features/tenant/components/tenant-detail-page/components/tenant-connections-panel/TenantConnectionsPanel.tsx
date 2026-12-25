@@ -116,7 +116,7 @@ export function TenantConnectionsPanel({ tenantId }: { tenantId: string }) {
                 </div>
               </FormField>
 
-              <div className="grid gap-4 sm:grid-cols-2">
+              <div className="grid items-start gap-4 sm:grid-cols-2">
                 <FormField label={t("tenant.connections.service", "Service")} htmlFor="serviceCode">
                   <Select
                     id="serviceCode"
@@ -129,7 +129,6 @@ export function TenantConnectionsPanel({ tenantId }: { tenantId: string }) {
                 <FormField
                   label={t("tenant.connections.name", "Connection name")}
                   htmlFor="connectionName"
-                  description={t("tenant.connections.nameHint", "Lowercase, e.g. default")}
                   error={panel.isNameValid ? undefined : t("tenant.connections.nameInvalid", "Use lowercase letters, digits, - or _.")}
                 >
                   <Input id="connectionName" value={form.name} onChange={(e) => panel.onField("name", e.target.value)} />

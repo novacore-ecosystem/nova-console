@@ -593,7 +593,6 @@ export const zhCN = {
       failed: "连接失败：{{error}}",
       hint: "此租户某个服务的 PostgreSQL 连接。已保存的值不会再次显示；如需修改，请输入新值。",
       name: "连接名称",
-      nameHint: "小写，例如 default",
       nameInvalid: "请使用小写字母、数字、- 或 _。",
       ok: "连接正常。",
       saved: "已保存。初始化数据库之前请先检查连接。",

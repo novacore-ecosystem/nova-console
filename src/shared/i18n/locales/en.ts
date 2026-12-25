@@ -595,7 +595,6 @@ export const en = {
       failed: "Connection failed: {{error}}",
       hint: "PostgreSQL connection of one service for this tenant. The saved value is never shown again; to change it, enter a new one.",
       name: "Connection name",
-      nameHint: "Lowercase, e.g. default",
       nameInvalid: "Use lowercase letters, digits, - or _.",
       ok: "Connection works.",
       saved: "Saved. Check the connection before initializing the database.",
