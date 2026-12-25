@@ -94,40 +94,33 @@ export function useTenantConnectionsPanel(tenantId: string) {
   const needsPassword = existing === undefined;
   const canSave = hasTarget && hasEndpoint && isPortValid && (!needsPassword || form.password.length > 0);
 
-  const saveConnection = () =>
-    setTenantConnection(tenantId, {
-      serviceCode,
-      name,
-      provider: "PostgreSql",
-      parts: {
-        host: form.host.trim(),
-        port: portNumber,
-        database: form.database.trim(),
-        username: form.username.trim() || undefined,
-        password: form.password || undefined,
-        options: form.options,
-      },
-    });
+  const parts = {
+    host: form.host.trim(),
+    port: portNumber,
+    database: form.database.trim(),
+    username: form.username.trim() || undefined,
+    password: form.password || undefined,
+    options: form.options,
+  };
 
   const save = useMutation({
-    mutationFn: saveConnection,
-    onSuccess: () => {
+    mutationFn: () =>
+      setTenantConnection(tenantId, {
+        serviceCode,
+        name,
+        provider: "PostgreSql",
+        parts,
+      }),
+    onSuccess: async () => {
       setForm((current) => ({ ...current, password: "" }));
       setFormVersion((n) => n + 1);
+      // records the status shown in the list, which gates initialization
+      await checkTenantConnection(tenantId, serviceCode, name).catch(() => undefined);
       return refresh();
     },
   });
   const check = useMutation({
-    mutationFn: async () => {
-      // the check reads the saved value, so unsaved edits go first
-      if (canSave) await saveConnection();
-      return checkTenantConnection(tenantId, serviceCode, name);
-    },
-    onSuccess: () => {
-      setForm((current) => ({ ...current, password: "" }));
-      setFormVersion((n) => n + 1);
-      return refresh();
-    },
+    mutationFn: () => checkTenantConnection(tenantId, serviceCode, name, parts),
   });
   const initialize = useMutation({
     mutationFn: () => initializeTenant(tenantId),
@@ -199,7 +192,7 @@ export function useTenantConnectionsPanel(tenantId: string) {
     onNew,
     isPortValid,
     canSave,
-    canCheck: existing !== undefined || canSave,
+    canCheck: canSave,
     canInitialize: isEveryCheckSucceeded,
     onSave: () => save.mutate(),
     onCheck: () => check.mutate(),
