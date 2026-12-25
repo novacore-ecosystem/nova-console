@@ -19,6 +19,9 @@ import { TENANT_SERVICE_OPTIONS } from "./tenant-connections-panel.constants";
 const DEFAULT_NAME = "default";
 const DEFAULT_PORT = "5432";
 
+/** Mirrors the server rule: lowercase letters and digits separated by - or _ */
+const NAME_FORMAT = /^[a-z][a-z0-9]*([_-][a-z0-9]+)*$/;
+
 export interface ConnectionForm {
   serviceCode: string;
   name: string;
@@ -86,7 +89,8 @@ export function useTenantConnectionsPanel(tenantId: string) {
   const serviceCode = form.serviceCode.trim();
   const name = form.name.trim();
   const existing = connections.find((c) => c.serviceCode === serviceCode && c.name === name);
-  const hasTarget = serviceCode.length > 0 && name.length > 0;
+  const isNameValid = NAME_FORMAT.test(name) && name.length <= 50;
+  const hasTarget = serviceCode.length > 0 && isNameValid;
   const hasEndpoint = form.host.trim().length > 0 && form.database.trim().length > 0;
   const portNumber = form.port.trim() ? Number(form.port) : undefined;
   const isPortValid = portNumber === undefined
@@ -191,6 +195,7 @@ export function useTenantConnectionsPanel(tenantId: string) {
     onSelect,
     onNew,
     isPortValid,
+    isNameValid: name.length === 0 || isNameValid,
     canSave,
     canCheck: canSave,
     canInitialize: isEveryCheckSucceeded,

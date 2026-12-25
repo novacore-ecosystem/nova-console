@@ -126,7 +126,12 @@ export function TenantConnectionsPanel({ tenantId }: { tenantId: string }) {
                     onValueChange={(value) => panel.onField("serviceCode", value)}
                   />
                 </FormField>
-                <FormField label={t("tenant.connections.name", "Connection name")} htmlFor="connectionName">
+                <FormField
+                  label={t("tenant.connections.name", "Connection name")}
+                  htmlFor="connectionName"
+                  description={t("tenant.connections.nameHint", "Lowercase, e.g. default")}
+                  error={panel.isNameValid ? undefined : t("tenant.connections.nameInvalid", "Use lowercase letters, digits, - or _.")}
+                >
                   <Input id="connectionName" value={form.name} onChange={(e) => panel.onField("name", e.target.value)} />
                 </FormField>
                 <FormField label={t("tenant.connections.host", "Host")} htmlFor="connHost">
