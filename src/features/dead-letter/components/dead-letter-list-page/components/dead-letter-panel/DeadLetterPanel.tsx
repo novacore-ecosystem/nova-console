@@ -20,12 +20,13 @@ import { useDeadLetterPanel } from "./useDeadLetterPanel";
 export interface DeadLetterPanelProps {
   service: DeadLetterService;
   onChanged: () => void;
+  onTotalKnown: (total: number) => void;
 }
 
-export function DeadLetterPanel({ service, onChanged }: DeadLetterPanelProps) {
+export function DeadLetterPanel({ service, onChanged, onTotalKnown }: DeadLetterPanelProps) {
   const { t } = useAppTranslation();
   const canRequeue = usePermissionCheck()(Permissions.Root);
-  const panel = useDeadLetterPanel(service, onChanged);
+  const panel = useDeadLetterPanel(service, onChanged, onTotalKnown);
 
   if (panel.isUnavailable)
     return (

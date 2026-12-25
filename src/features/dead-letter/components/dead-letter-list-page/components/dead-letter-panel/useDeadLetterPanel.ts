@@ -14,7 +14,11 @@ import { useErrorText } from "@/shared/i18n";
 
 const PAGE_SIZE = 20;
 
-export function useDeadLetterPanel(service: DeadLetterService, onChanged: () => void) {
+export function useDeadLetterPanel(
+  service: DeadLetterService,
+  onChanged: () => void,
+  onTotalKnown: (total: number) => void,
+) {
   const errorText = useErrorText();
   const [consumer, setConsumer] = useState("");
   const [topic, setTopic] = useState("");
@@ -38,6 +42,11 @@ export function useDeadLetterPanel(service: DeadLetterService, onChanged: () => 
     consumerName: consumerTerm.trim() || undefined,
     topic: topicTerm.trim() || undefined,
   });
+
+  const knownTotal = query.data?.total;
+  useEffect(() => {
+    if (knownTotal !== undefined) onTotalKnown(knownTotal);
+  }, [knownTotal, onTotalKnown]);
 
   const retryOne = useRetryDeadLetterMutation(service);
   const retryMany = useRetryDeadLettersMutation(service);

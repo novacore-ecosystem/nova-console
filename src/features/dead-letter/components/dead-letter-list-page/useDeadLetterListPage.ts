@@ -23,25 +23,47 @@ export function useDeadLetterListPage() {
   const [isCounting, setCounting] = useState(false);
   const runId = useRef(0);
 
-  // Counts are read one service at a time so a slow service never blocks the rest
+  // Every service is counted at once; one slow or failing service never blocks the rest
   const loadCounts = useCallback(async () => {
     const id = ++runId.current;
     setCounting(true);
-    setCounts(initialCounts());
 
-    for (const service of DEAD_LETTER_SERVICES) {
-      let next: CountState;
-      try {
-        next = { status: "ready", total: await countDeadLetters(service.key) };
-      } catch {
-        next = { status: "failed" };
-      }
-      if (id !== runId.current) return;
+    // A known number stays on screen while it is read again
+    setCounts((current) =>
+      Object.fromEntries(
+        DEAD_LETTER_SERVICES.map((x) => [
+          x.key,
+          current[x.key].status === "ready" ? current[x.key] : { status: "loading" },
+        ]),
+      ) as CountMap,
+    );
 
-      setCounts((current) => ({ ...current, [service.key]: next }));
-    }
+    await Promise.all(
+      DEAD_LETTER_SERVICES.map(async (service) => {
+        let next: CountState;
+        try {
+          next = { status: "ready", total: await countDeadLetters(service.key) };
+        } catch {
+          next = { status: "failed" };
+        }
+        if (id !== runId.current) return;
 
-    setCounting(false);
+        setCounts((current) => ({ ...current, [service.key]: next }));
+      }),
+    );
+
+    if (id === runId.current) setCounting(false);
+  }, []);
+
+  // The search of a tab knows the total of its filter, so it refills the badge
+  const onTotalKnown = useCallback((service: DeadLetterService, total: number) => {
+    setCounts((current) => {
+      const known = current[service];
+      const isSame = known.status === "ready" && known.total === total;
+      if (isSame) return current;
+
+      return { ...current, [service]: { status: "ready", total } };
+    });
   }, []);
 
   useEffect(() => {
@@ -58,5 +80,6 @@ export function useDeadLetterListPage() {
     counts,
     isCounting,
     onRefreshCounts: loadCounts,
+    onTotalKnown,
   };
 }

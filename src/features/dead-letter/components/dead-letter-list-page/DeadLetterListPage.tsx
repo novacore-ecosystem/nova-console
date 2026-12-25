@@ -18,8 +18,15 @@ import { useDeadLetterListPage } from "./useDeadLetterListPage";
 
 export function DeadLetterListPage() {
   const { t } = useAppTranslation();
-  const { services, active, onActiveChange, counts, isCounting, onRefreshCounts } =
-    useDeadLetterListPage();
+  const {
+    services,
+    active,
+    onActiveChange,
+    counts,
+    isCounting,
+    onRefreshCounts,
+    onTotalKnown,
+  } = useDeadLetterListPage();
 
   return (
     <PageContainer>
@@ -70,7 +77,12 @@ export function DeadLetterListPage() {
         </TabsList>
       </Tabs>
 
-      <DeadLetterPanel key={active} service={active} onChanged={onRefreshCounts} />
+      <DeadLetterPanel
+        key={active}
+        service={active}
+        onChanged={onRefreshCounts}
+        onTotalKnown={(total) => onTotalKnown(active, total)}
+      />
 
       <HowTo title={t("deadLetter.list.howToTitle", "Managing dead letters")}>
         {t(
