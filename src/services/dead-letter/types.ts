@@ -16,6 +16,11 @@ export interface DeadLetterPageDto {
   total: number;
 }
 
+/** Total of every dead letter of a service */
+export interface DeadLetterCountDto {
+  total: number;
+}
+
 export interface DeadLetterSearchParams {
   skip: number;
   take: number;

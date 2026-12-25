@@ -16,9 +16,3 @@ export async function searchDeadLetters(
     },
   });
 }
-
-/** Number of dead letters of a service, read as a page of one row */
-export async function countDeadLetters(service: DeadLetterService): Promise<number> {
-  const page = await searchDeadLetters(service, { skip: 0, take: 1 });
-  return page.total;
-}
