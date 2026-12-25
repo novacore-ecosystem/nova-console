@@ -1,10 +1,10 @@
 "use client";
 
 import { useQuery } from "@tanstack/react-query";
-import { PageSection, RefreshButton, SkeletonList, StatCard, StatCardRow } from "@novacore-ecosystem/frontend-next-shadcn";
+import { PageSection, SkeletonList, StatCard, StatCardRow } from "@novacore-ecosystem/frontend-next-shadcn";
 import { UserCheck, UserX, Users } from "lucide-react";
 
-import { LoadUnavailable } from "@/shared/components";
+import { AppRefreshButton, LoadUnavailable } from "@/shared/components";
 import { useAppTranslation, useLocale } from "@/shared/i18n";
 import { getUserStats } from "@/services/platform";
 
@@ -27,7 +27,7 @@ export function UserStatsPanel() {
     <PageSection
       title={t("dashboard.users.title", "Users")}
       actions={
-        <RefreshButton
+        <AppRefreshButton
           label={t("dashboard.users.refresh", "Refresh")}
           isRefreshing={query.isFetching}
           cooldownSeconds={5}

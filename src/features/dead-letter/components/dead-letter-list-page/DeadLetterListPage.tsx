@@ -5,13 +5,13 @@ import {
   HowTo,
   PageContainer,
   PageHeader,
-  RefreshButton,
   Tabs,
   TabsList,
   TabsTrigger,
 } from "@novacore-ecosystem/frontend-next-shadcn";
 import { AlertCircle } from "lucide-react";
 
+import { AppRefreshButton } from "@/shared/components";
 import { useAppTranslation } from "@/shared/i18n";
 import { DeadLetterPanel } from "./components/dead-letter-panel";
 import { useDeadLetterListPage } from "./useDeadLetterListPage";
@@ -38,7 +38,7 @@ export function DeadLetterListPage() {
         )}
         breadcrumb={<AdminBreadcrumb items={[{ label: t("deadLetter.list.title", "Dead Letters") }]} />}
         actions={
-          <RefreshButton
+          <AppRefreshButton
             label={t("common.actions.refresh", "Refresh")}
             isRefreshing={isCounting}
             cooldownSeconds={5}

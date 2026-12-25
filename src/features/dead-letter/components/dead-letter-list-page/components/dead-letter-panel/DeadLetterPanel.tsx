@@ -5,12 +5,12 @@ import {
   ConfirmDialog,
   ContentPanel,
   Input,
-  RefreshButton,
   UnavailableState,
 } from "@novacore-ecosystem/frontend-next-shadcn";
 
 import { usePermissionCheck } from "@/features/auth";
 import { Permissions } from "@/shared/authorization/permissions";
+import { AppRefreshButton } from "@/shared/components";
 import { useAppTranslation } from "@/shared/i18n";
 import type { DeadLetterService } from "@/services/dead-letter";
 import { DeadLetterDetailDialog } from "../dead-letter-detail-dialog";
@@ -34,7 +34,7 @@ export function DeadLetterPanel({ service, onChanged, onTotalKnown }: DeadLetter
         title={t("common.unavailable.title", "Could not load data")}
         description={t("common.unavailable.description", "Try again in a moment.")}
         action={
-          <RefreshButton
+          <AppRefreshButton
             label={t("common.actions.refresh", "Refresh")}
             cooldownSeconds={5}
             onRefresh={panel.onReload}
@@ -59,7 +59,7 @@ export function DeadLetterPanel({ service, onChanged, onTotalKnown }: DeadLetter
           onChange={(event) => panel.onTopicChange(event.target.value)}
         />
         <div className="ml-auto flex items-center gap-2">
-          <RefreshButton
+          <AppRefreshButton
             isRefreshing={panel.isFetching}
             cooldownSeconds={3}
             onRefresh={panel.onReload}
