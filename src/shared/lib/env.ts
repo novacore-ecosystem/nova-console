@@ -41,12 +41,12 @@ export const env = {
    */
   appCode: process.env.NEXT_PUBLIC_APP_CODE || null,
   /**
-   * Notification service `GlobalHub` SignalR endpoint, via the gateway's `/ws/v1/notification/`
-   * route (which strips that prefix and forwards `/hubs/global`). Auth rides the same `AccessToken`
+   * Notification service `GlobalHub` SignalR endpoint, via the gateway, which forwards
+   * `/hubs/notifications` unchanged. Auth rides the same `AccessToken`
    * cookie as REST (`withCredentials`), so this origin must be able to receive that cookie.
    */
   notificationHubUrl: hubUrl(
     process.env.NEXT_PUBLIC_NOTIFICATION_HUB_URL,
-    "/ws/v1/notification/hubs/global",
+    "/hubs/notifications",
   ),
 } as const;
