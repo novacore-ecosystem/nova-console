@@ -14,6 +14,7 @@ import {
 } from "@/services/tenant";
 import { useErrorText } from "@/shared/i18n";
 import { parseConnectionString } from "./connection-string";
+import { TENANT_SERVICE_OPTIONS } from "./tenant-connections-panel.constants";
 
 const DEFAULT_NAME = "default";
 const DEFAULT_PORT = "5432";
@@ -78,6 +79,10 @@ export function useTenantConnectionsPanel(tenantId: string) {
   const refresh = () => queryClient.invalidateQueries({ queryKey: key });
 
   const connections = list.data ?? [];
+  const isKnownService = TENANT_SERVICE_OPTIONS.some((o) => o.value === form.serviceCode);
+  const serviceOptions = form.serviceCode === "" || isKnownService
+    ? TENANT_SERVICE_OPTIONS
+    : [...TENANT_SERVICE_OPTIONS, { value: form.serviceCode, label: form.serviceCode }];
   const serviceCode = form.serviceCode.trim();
   const name = form.name.trim();
   const existing = connections.find((c) => c.serviceCode === serviceCode && c.name === name);
@@ -168,6 +173,7 @@ export function useTenantConnectionsPanel(tenantId: string) {
     isLoading: list.isLoading,
     isUnavailable: list.isError,
     onReload: () => void list.refetch(),
+    serviceOptions,
     form,
     onField,
     formVersion,

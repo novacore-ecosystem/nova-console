@@ -7,6 +7,7 @@ import {
   Input,
   PageSection,
   SecretField,
+  Select,
   Skeleton,
   Textarea,
 } from "@novacore-ecosystem/frontend-next-shadcn";
@@ -116,8 +117,14 @@ export function TenantConnectionsPanel({ tenantId }: { tenantId: string }) {
               </FormField>
 
               <div className="grid gap-4 sm:grid-cols-2">
-                <FormField label={t("tenant.connections.service", "Service code")} htmlFor="serviceCode">
-                  <Input id="serviceCode" value={form.serviceCode} placeholder="account_service" onChange={(e) => panel.onField("serviceCode", e.target.value)} />
+                <FormField label={t("tenant.connections.service", "Service")} htmlFor="serviceCode">
+                  <Select
+                    id="serviceCode"
+                    value={form.serviceCode || undefined}
+                    options={panel.serviceOptions}
+                    placeholder={t("tenant.connections.servicePlaceholder", "Select a service")}
+                    onValueChange={(value) => panel.onField("serviceCode", value)}
+                  />
                 </FormField>
                 <FormField label={t("tenant.connections.name", "Connection name")} htmlFor="connectionName">
                   <Input id="connectionName" value={form.name} onChange={(e) => panel.onField("name", e.target.value)} />
