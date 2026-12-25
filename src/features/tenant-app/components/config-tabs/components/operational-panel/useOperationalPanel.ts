@@ -50,6 +50,9 @@ export function useOperationalPanel(owner: ConfigOwner, tenantAppId: string, onD
     onDirtyChange(isDirty);
   }, [isDirty, onDirtyChange]);
 
+  // a closed panel holds no edits, so leaving it never asks to discard
+  useEffect(() => () => onDirtyChange(false), [onDirtyChange]);
+
   const save = useMutation({
     mutationFn: () =>
       patchRegistration(owner, tenantAppId, {
@@ -77,6 +80,7 @@ export function useOperationalPanel(owner: ConfigOwner, tenantAppId: string, onD
     save: () => save.mutate(),
     reset: () => reset.mutate(),
     isSaving: save.isPending || reset.isPending,
+    isSaved: save.isSuccess,
     error: errorText(save.error ?? reset.error),
   };
 }

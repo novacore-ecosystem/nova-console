@@ -4,12 +4,11 @@ import { Button, ErrorState, FormActions, PageSection, Select, SkeletonList, Sta
 
 import type { ConfigOwner } from "@/services/tenant-app";
 import { useAppTranslation } from "@/shared/i18n";
+import { SavedNotice } from "@/shared/components";
+import { LANGUAGE_OPTIONS } from "@/features/tenant-app/components/config-tabs/shared/tenant-app.constants";
 import { useLanguagePanel } from "./useLanguagePanel";
 
-const OPTIONS = [
-  { value: "en", label: "English" },
-  { value: "vi", label: "Tiếng Việt" },
-];
+const OPTIONS = LANGUAGE_OPTIONS;
 
 export interface LanguagePanelProps {
   owner: ConfigOwner;
@@ -55,6 +54,7 @@ export function LanguagePanel({ owner, tenantAppId, onDirtyChange }: LanguagePan
               onValueChange={p.setValue}
             />
           </div>
+          <SavedNotice show={p.isSaved} label={t("common.saved", "Saved")} />
           {p.error ? (
             <p role="alert" className="text-sm text-destructive">
               {p.error}

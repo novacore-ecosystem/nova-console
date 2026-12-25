@@ -32,6 +32,9 @@ export function useLanguagePanel(owner: ConfigOwner, tenantAppId: string, onDirt
     onDirtyChange(isDirty);
   }, [isDirty, onDirtyChange]);
 
+  // a closed panel holds no edits, so leaving it never asks to discard
+  useEffect(() => () => onDirtyChange(false), [onDirtyChange]);
+
   const save = useMutation({
     mutationFn: () => patchLanguage(owner, tenantAppId, { defaultLanguage: value }),
     onSuccess: () => query.refetch(),
@@ -53,6 +56,7 @@ export function useLanguagePanel(owner: ConfigOwner, tenantAppId: string, onDirt
     save: () => save.mutate(),
     reset: () => reset.mutate(),
     isSaving: save.isPending || reset.isPending,
+    isSaved: save.isSuccess,
     error: errorText(save.error ?? reset.error),
   };
 }

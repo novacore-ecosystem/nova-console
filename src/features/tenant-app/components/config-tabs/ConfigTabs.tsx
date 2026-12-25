@@ -13,17 +13,15 @@ import {
 import { useAppTranslation } from "@/shared/i18n";
 import type { ConfigOwner } from "@/services/tenant-app";
 import { useConfigTabs } from "./useConfigTabs";
-import { OperationalPanel } from "./components/operational-panel";
-import { LanguagePanel } from "./components/language-panel";
-import { JsonResourcePanel } from "./shared/components/json-resource-panel";
-import { TranslationsPanel } from "./components/translations-panel";
+import { BackendConfig } from "./components/backend-config";
+import { FrontendConfig } from "./components/frontend-config";
 
 export interface ConfigTabsProps {
   owner: ConfigOwner;
   id: string;
 }
 
-/** The three config areas of an app or a tenant app; only the open one is mounted, so it reads fresh */
+/** Configuration of an app or a tenant app, split into what the backend reads and what the frontend shows */
 export function ConfigTabs({ owner, id }: ConfigTabsProps) {
   const { t } = useAppTranslation();
   const page = useConfigTabs(owner, id);
@@ -36,33 +34,20 @@ export function ConfigTabs({ owner, id }: ConfigTabsProps) {
     <>
       <Tabs value={page.tab} onValueChange={page.changeTab}>
         <TabsList>
-          <TabsTrigger value="registration">{t("tenantApp.tab.registration", "Registration")}</TabsTrigger>
-          <TabsTrigger value="language">{t("tenantApp.tab.language", "Language")}</TabsTrigger>
-          <TabsTrigger value="content">{t("tenantApp.tab.content", "Appearance and content")}</TabsTrigger>
-          <TabsTrigger value="translations">{t("tenantApp.tab.translations", "Translations")}</TabsTrigger>
+          <TabsTrigger value="backend">{t("tenantApp.tab.backend", "Backend")}</TabsTrigger>
+          <TabsTrigger value="frontend">{t("tenantApp.tab.frontend", "Frontend")}</TabsTrigger>
         </TabsList>
-        <TabsContent value="registration">
-          <OperationalPanel owner={owner} tenantAppId={id} onDirtyChange={guard.dirtyOf("registration")} />
+        <TabsContent value="backend">
+          <BackendConfig owner={owner} tenantAppId={id} guard={guard.request} dirtyOf={guard.dirtyOf} />
         </TabsContent>
-        <TabsContent value="language">
-          <LanguagePanel owner={owner} tenantAppId={id} onDirtyChange={guard.dirtyOf("language")} />
-        </TabsContent>
-        <TabsContent value="content">
-          <JsonResourcePanel
-            owner={owner}
-            tenantAppId={id}
-            language="base"
-            part="configuration"
-            onDirtyChange={guard.dirtyOf("resource")}
-          />
-        </TabsContent>
-        <TabsContent value="translations">
-          <TranslationsPanel
+        <TabsContent value="frontend">
+          <FrontendConfig
             owner={owner}
             tenantAppId={id}
             languages={page.languages}
             guard={guard.request}
-            onDirtyChange={guard.dirtyOf("resource")}
+            dirtyOf={guard.dirtyOf}
+            onLanguagesChanged={page.refetchLanguages}
           />
         </TabsContent>
       </Tabs>

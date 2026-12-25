@@ -11,6 +11,7 @@ export {
   resetLanguage,
   getResource,
   mergeResource,
+  removeResource,
   BASE_LANGUAGE,
 } from "./tenantAppConfig";
 export type {

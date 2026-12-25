@@ -66,6 +66,9 @@ export function useJsonResource(
     onDirtyChange(isDirty);
   }, [isDirty, onDirtyChange]);
 
+  // a closed panel holds no edits, so leaving it never asks to discard
+  useEffect(() => () => onDirtyChange(false), [onDirtyChange]);
+
   const save = useMutation({
     mutationFn: () => mergeResource(owner, tenantAppId, language, { [part]: patch ?? {} }),
     onSuccess: () => query.refetch(),
@@ -83,6 +86,7 @@ export function useJsonResource(
     discard: () => stored !== null && setText(stored),
     save: () => save.mutate(),
     isSaving: save.isPending,
+    isSaved: save.isSuccess,
     error: errorText(save.error),
   };
 }

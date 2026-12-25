@@ -4,6 +4,7 @@ import { Button, ErrorState, FormActions, PageSection, SkeletonList, StatusBadge
 
 import type { ConfigOwner } from "@/services/tenant-app";
 import { useAppTranslation } from "@/shared/i18n";
+import { SavedNotice } from "@/shared/components";
 import { useOperationalPanel } from "./useOperationalPanel";
 
 export interface OperationalPanelProps {
@@ -68,6 +69,7 @@ export function OperationalPanel({ owner, tenantAppId, onDirtyChange }: Operatio
               </label>
             ))}
           </div>
+          <SavedNotice show={p.isSaved} label={t("common.saved", "Saved")} />
           {p.error ? (
             <p role="alert" className="text-sm text-destructive">
               {p.error}

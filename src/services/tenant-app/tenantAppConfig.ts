@@ -78,3 +78,12 @@ export async function resetLanguage(
   const response = await httpClient.delete<ApiResponse<unknown>>(`${base(owner, id)}/settings/language`);
   unwrapApiResponse(response);
 }
+
+/** `DELETE .../resources/{language}`, `tenant-service:tenants:manage`. Removes the content of one language. */
+export async function removeResource(
+  owner: ConfigOwner,
+  id: string,
+  language: string): Promise<void> {
+  const response = await httpClient.delete<ApiResponse<unknown>>(`${base(owner, id)}/resources/${language}`);
+  unwrapApiResponse(response);
+}

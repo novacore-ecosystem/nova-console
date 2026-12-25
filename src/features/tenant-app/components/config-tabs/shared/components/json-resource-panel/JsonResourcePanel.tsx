@@ -4,6 +4,7 @@ import { Button, ErrorState, FormActions, SkeletonList, Textarea } from "@novaco
 
 import type { ConfigOwner } from "@/services/tenant-app";
 import { useAppTranslation } from "@/shared/i18n";
+import { SavedNotice } from "@/shared/components";
 import { useJsonResource, type ResourcePart } from "@/features/tenant-app/components/tenant-app-page/useJsonResource";
 
 export interface JsonResourcePanelProps {
@@ -37,6 +38,7 @@ export function JsonResourcePanel({ owner, tenantAppId, language, part, onDirtyC
       {r.parseError === "object" ? (
         <p className="text-sm text-destructive">{t("tenantApp.json.object", "The root must be an object.")}</p>
       ) : null}
+      <SavedNotice show={r.isSaved} label={t("common.saved", "Saved")} />
       {r.error ? (
         <p role="alert" className="text-sm text-destructive">
           {r.error}
