@@ -79,7 +79,7 @@ export function TenantConnectionsPanel({ tenantId }: { tenantId: string }) {
                       <span className={c.lastCheckStatus === "Succeeded" ? "text-xs text-emerald-600" : "text-xs text-muted-foreground"}>
                         {c.lastCheckStatus
                           ? t(`tenant.connections.status${c.lastCheckStatus}`, c.lastCheckStatus)
-                          : t("tenant.connections.statusUnchecked", "Not checked")}
+                          : t("tenant.connections.statusUnchecked", "Inactive")}
                       </span>
                     </button>
                   </li>
@@ -190,10 +190,13 @@ export function TenantConnectionsPanel({ tenantId }: { tenantId: string }) {
 
               <FormActions>
                 <Button type="button" disabled={!panel.canSave || panel.isSaving} loading={panel.isSaving} onClick={panel.onSave}>
-                  {t("common.actions.save", "Save")}
+                  {t("tenant.connections.saveDraft", "Save draft")}
                 </Button>
                 <Button type="button" variant="outline" disabled={!panel.canCheck || panel.isChecking} loading={panel.isChecking} onClick={panel.onCheck}>
                   {t("tenant.connections.check", "Check connection")}
+                </Button>
+                <Button type="button" disabled={!panel.canCheck || panel.isActivating} loading={panel.isActivating} onClick={panel.onActivate}>
+                  {t("tenant.connections.activate", "Save and activate")}
                 </Button>
               </FormActions>
             </div>

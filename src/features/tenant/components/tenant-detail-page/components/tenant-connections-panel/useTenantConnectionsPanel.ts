@@ -10,6 +10,7 @@ import {
   initializeTenant,
   listTenantConnections,
   setTenantConnection,
+  type ConnectionCheckResultDto,
   type TenantConnectionDto,
 } from "@/services/tenant";
 import { useErrorText } from "@/shared/i18n";
@@ -71,6 +72,7 @@ export function useTenantConnectionsPanel(tenantId: string) {
   const [pasteText, setPasteText] = useState("");
   const [pasteError, setPasteError] = useState<string | null>(null);
   const [formVersion, setFormVersion] = useState(0);
+  const [result, setResult] = useState<ConnectionCheckResultDto>();
 
   const list = useQuery({
     queryKey: key,
@@ -118,13 +120,30 @@ export function useTenantConnectionsPanel(tenantId: string) {
     onSuccess: async () => {
       setForm((current) => ({ ...current, password: "" }));
       setFormVersion((n) => n + 1);
-      // records the status shown in the list, which gates initialization
-      await checkTenantConnection(tenantId, serviceCode, name).catch(() => undefined);
       return refresh();
     },
   });
   const check = useMutation({
     mutationFn: () => checkTenantConnection(tenantId, serviceCode, name, parts),
+    onSuccess: setResult,
+  });
+  // Saves, then checks the saved value; only a connection that passed is served to the services
+  const activate = useMutation({
+    mutationFn: async () => {
+      await setTenantConnection(tenantId, {
+        serviceCode,
+        name,
+        provider: "PostgreSql",
+        parts,
+      });
+      return checkTenantConnection(tenantId, serviceCode, name);
+    },
+    onSuccess: (checked) => {
+      setResult(checked);
+      setForm((current) => ({ ...current, password: "" }));
+      setFormVersion((n) => n + 1);
+      return refresh();
+    },
   });
   const initialize = useMutation({
     mutationFn: () => initializeTenant(tenantId),
@@ -201,13 +220,15 @@ export function useTenantConnectionsPanel(tenantId: string) {
     canInitialize: isEveryCheckSucceeded,
     onSave: () => save.mutate(),
     onCheck: () => check.mutate(),
+    onActivate: () => activate.mutate(),
+    isActivating: activate.isPending,
     onInitialize: () => initialize.mutate(),
     isSaving: save.isPending,
     isChecking: check.isPending,
     isInitializing: initialize.isPending,
     isSaved: save.isSuccess,
     isInitRequested: initialize.isSuccess,
-    result: check.data,
-    error: errorText(save.error ?? check.error ?? initialize.error),
+    result,
+    error: errorText(save.error ?? check.error ?? activate.error ?? initialize.error),
   };
 }
