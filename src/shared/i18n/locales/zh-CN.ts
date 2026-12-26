@@ -4,6 +4,15 @@ import type { en } from "./en";
 /** Simplified Chinese translation of `en.ts`. */
 export const zhCN = {
   tenantApp: {
+    firstAdmin: {
+      create: "创建管理员",
+      created: "邀请已发送。",
+      description: "创建此应用的 system-admin 账号。先创建默认角色；管理员会收到包含设置密码验证码的邮件。",
+      email: "邮箱",
+      inactive: "请先启用应用，再创建首个管理员。",
+      name: "名称",
+      title: "首个管理员账号",
+    },
     note: {
       error: "无法保存备注。",
       placeholder: "租户为何拥有此应用、合同信息及其他需要记住的事项",

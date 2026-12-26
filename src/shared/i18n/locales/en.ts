@@ -1,6 +1,15 @@
 /** English — the source of truth: `vi`/`zh-CN` are type-checked against this shape, so a missing key is a compile error. */
 export const en = {
   tenantApp: {
+    firstAdmin: {
+      create: "Create admin",
+      created: "Invitation sent.",
+      description: "Creates the system-admin account of this app. The app roles are seeded first; the admin gets an email with a code to set the password.",
+      email: "Email",
+      inactive: "Activate the app before creating its first admin.",
+      name: "Name",
+      title: "First admin account",
+    },
     note: {
       error: "Could not save the note.",
       placeholder: "Why this tenant has the app, contract details, anything worth remembering",

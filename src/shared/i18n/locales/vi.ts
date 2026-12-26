@@ -4,6 +4,15 @@ import type { en } from "./en";
 /** Vietnamese translation of `en.ts`. */
 export const vi = {
   tenantApp: {
+    firstAdmin: {
+      create: "Tạo quản trị viên",
+      created: "Đã gửi lời mời.",
+      description: "Tạo tài khoản system-admin của ứng dụng này. Vai trò mặc định được tạo trước; quản trị viên nhận email chứa mã để đặt mật khẩu.",
+      email: "Email",
+      inactive: "Hãy kích hoạt ứng dụng trước khi tạo quản trị viên đầu tiên.",
+      name: "Tên",
+      title: "Tài khoản quản trị đầu tiên",
+    },
     note: {
       error: "Không thể lưu ghi chú.",
       placeholder: "Vì sao tenant có app này, thông tin hợp đồng, điều cần nhớ",
