@@ -44,17 +44,31 @@ export function DeadLetterTable({
   const canRequeue = usePermissionCheck()(Permissions.Root);
 
   const columns: DataTableColumn<DeadLetterListItemDto>[] = [
-    { id: "consumerName", header: t("deadLetter.table.consumer", "Consumer") },
-    { id: "topic", header: t("deadLetter.table.topic", "Topic") },
-    { id: "retryCount", header: t("deadLetter.table.retryCount", "Retries") },
+    {
+      id: "consumerName",
+      header: t("deadLetter.table.consumer", "Consumer"),
+      className: "whitespace-nowrap",
+    },
+    {
+      id: "topic",
+      header: t("deadLetter.table.topic", "Topic"),
+      className: "whitespace-nowrap",
+    },
+    {
+      id: "retryCount",
+      header: t("deadLetter.table.retryCount", "Retries"),
+      className: "whitespace-nowrap",
+    },
     {
       id: "createdAt",
       header: t("deadLetter.table.createdAt", "Created"),
+      className: "whitespace-nowrap",
       cell: (row) => <RelativeTime date={row.createdAt} mode="relative" locale={locale} />,
     },
     {
       id: "lastRetryAt",
       header: t("deadLetter.table.lastRetryAt", "Last retry"),
+      className: "whitespace-nowrap",
       cell: (row) =>
         row.lastRetryAt ? (
           <RelativeTime date={row.lastRetryAt} mode="relative" locale={locale} />
@@ -65,6 +79,7 @@ export function DeadLetterTable({
     {
       id: "lastError",
       header: t("deadLetter.table.lastError", "Last error"),
+      className: "min-w-48",
       cell: (row) =>
         row.lastError ? (
           <span className="block max-w-xs truncate text-destructive" title={row.lastError}>
@@ -77,6 +92,7 @@ export function DeadLetterTable({
     {
       id: "actions",
       header: "",
+      className: "whitespace-nowrap",
       cell: (row) => (
         <div className="flex items-center gap-2">
           <Button variant="ghost" size="sm" onClick={() => onView(row.id)}>
