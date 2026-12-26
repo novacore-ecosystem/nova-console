@@ -559,6 +559,8 @@ export const vi = {
       link: "Liên kết ứng dụng",
       activate: "Kích hoạt",
       suspend: "Tạm ngưng",
+      roles: "Role",
+      scope: "Phạm vi quyền",
       empty: "Tenant này chưa có ứng dụng nào.",
       loadError: "Không tải được ứng dụng.",
       title: "Ứng dụng",
@@ -791,6 +793,32 @@ export const vi = {
       title: "Phạm vi quyền",
     },
   },
+  tenantRole: {
+    empty: "Chưa có role tĩnh — role được tạo khi liên kết app.",
+    holders: {
+      email: "Email",
+      empty: "Chưa có ai giữ role này.",
+      invite: "Mời người giữ role",
+      inviteError: "Không thể gửi lời mời.",
+      inviting: "Đang mời…",
+      name: "Tên",
+      title: "Ai đang giữ role này",
+    },
+    loadError: "Không thể tải role của app này.",
+    noClient: "App này chưa có client key đang hoạt động nên không truy cập được role.",
+    page: {
+      description: "Role tĩnh của {{name}} trong từng app — Root đặt quyền của system-admin và người giữ role này.",
+      title: "Role của app",
+    },
+    permissions: {
+      loadError: "Không thể tải danh mục quyền.",
+      title: "Quyền của role này",
+    },
+    role: {
+      label: "Role",
+    },
+  },
+
   translation: {
     actions: {
       reset: "Đặt lại",

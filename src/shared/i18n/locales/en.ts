@@ -556,6 +556,8 @@ export const en = {
       link: "Link app",
       activate: "Activate",
       suspend: "Suspend",
+      roles: "Roles",
+      scope: "Permission scope",
       empty: "This tenant has no apps yet.",
       loadError: "Failed to load apps.",
       title: "Apps",
@@ -789,6 +791,32 @@ export const en = {
       title: "Permission scope",
     },
   },
+  tenantRole: {
+    empty: "No static roles yet — they are created when the app is linked.",
+    holders: {
+      email: "Email",
+      empty: "Nobody holds this role yet.",
+      invite: "Invite holder",
+      inviteError: "Could not send the invitation.",
+      inviting: "Inviting…",
+      name: "Name",
+      title: "Who holds this role",
+    },
+    loadError: "Failed to load the roles of this app.",
+    noClient: "This app has no active client key, so its roles can't be reached.",
+    page: {
+      description: "Static roles of {{name}} in each app — Root sets what system-admin can do and who holds it.",
+      title: "App roles",
+    },
+    permissions: {
+      loadError: "Failed to load the permission catalog.",
+      title: "Permissions of this role",
+    },
+    role: {
+      label: "Role",
+    },
+  },
+
   translation: {
     actions: {
       reset: "Reset",

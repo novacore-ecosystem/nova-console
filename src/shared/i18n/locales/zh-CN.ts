@@ -554,6 +554,8 @@ export const zhCN = {
       link: "关联应用",
       activate: "激活",
       suspend: "暂停",
+      roles: "角色",
+      scope: "权限范围",
       empty: "该租户暂无应用。",
       loadError: "加载应用失败。",
       title: "应用",
@@ -783,6 +785,32 @@ export const zhCN = {
       title: "权限范围",
     },
   },
+  tenantRole: {
+    empty: "暂无静态角色——关联应用时会自动创建。",
+    holders: {
+      email: "邮箱",
+      empty: "还没有人持有此角色。",
+      invite: "邀请持有人",
+      inviteError: "无法发送邀请。",
+      inviting: "正在邀请…",
+      name: "姓名",
+      title: "谁持有此角色",
+    },
+    loadError: "无法加载此应用的角色。",
+    noClient: "此应用没有有效的客户端密钥，无法访问其角色。",
+    page: {
+      description: "{{name}} 在各应用中的静态角色——Root 设置 system-admin 的权限和持有人。",
+      title: "应用角色",
+    },
+    permissions: {
+      loadError: "无法加载权限目录。",
+      title: "此角色的权限",
+    },
+    role: {
+      label: "角色",
+    },
+  },
+
   translation: {
     actions: {
       reset: "重置",
