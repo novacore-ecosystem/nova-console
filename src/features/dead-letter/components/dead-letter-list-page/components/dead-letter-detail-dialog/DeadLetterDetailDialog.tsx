@@ -34,20 +34,34 @@ export function DeadLetterDetailDialog({ service, id, onClose }: DeadLetterDetai
     useDeadLetterDetailDialog(service, id);
 
   const historyColumns: DataTableColumn<DeadLetterRetryHistoryEntryDto>[] = [
-    { id: "retryNumber", header: t("deadLetter.detail.retryNumber", "#") },
-    { id: "result", header: t("deadLetter.detail.result", "Result") },
+    {
+      id: "retryNumber",
+      header: t("deadLetter.detail.retryNumber", "#"),
+      className: "whitespace-nowrap",
+    },
+    {
+      id: "result",
+      header: t("deadLetter.detail.result", "Result"),
+      className: "whitespace-nowrap",
+    },
     {
       id: "startedAt",
       header: t("deadLetter.detail.startedAt", "Started"),
+      className: "whitespace-nowrap",
       cell: (row) => <RelativeTime date={row.startedAt} mode="relative" locale={locale} />,
     },
-    { id: "operator", header: t("deadLetter.detail.operator", "Operator"), cell: (row) => row.operator ?? "—" },
+    {
+      id: "operator",
+      header: t("deadLetter.detail.operator", "Operator"),
+      className: "whitespace-nowrap",
+      cell: (row) => row.operator ?? "—",
+    },
     {
       id: "exception",
       header: t("deadLetter.detail.exception", "Error"),
       cell: (row) =>
         row.exception ? (
-          <span className="block max-w-xs truncate text-destructive" title={row.exception}>
+          <span className="block whitespace-pre-wrap break-words text-destructive">
             {row.exception}
           </span>
         ) : (
@@ -92,6 +106,15 @@ export function DeadLetterDetailDialog({ service, id, onClose }: DeadLetterDetai
                 </dd>
               </div>
             </dl>
+
+            {detail.message.lastError ? (
+              <div>
+                <p className="mb-1 text-sm font-medium">{t("deadLetter.table.lastError", "Last error")}</p>
+                <pre className="max-h-48 overflow-auto whitespace-pre-wrap break-words rounded-md border border-destructive/30 bg-destructive/5 p-3 font-mono text-xs text-destructive">
+                  {detail.message.lastError}
+                </pre>
+              </div>
+            ) : null}
 
             <div>
               <p className="mb-1 text-sm font-medium">{t("deadLetter.detail.payload", "Payload")}</p>
