@@ -7,6 +7,23 @@ export const zhCN = {
     backend: {
       nav: "后端设置",
     },
+    clients: {
+      copy: "复制",
+      create: "创建密钥",
+      createError: "无法创建密钥。",
+      creating: "正在创建…",
+      empty: "还没有客户端密钥。",
+      name: "名称",
+      namePlaceholder: "例如：管理站点",
+      revoke: "撤销",
+      revokeDescription: "使用此密钥的应用将停止工作，直到获得新密钥。已撤销的密钥无法重新启用。",
+      revokeTitle: "撤销此密钥？",
+      status: {
+        Active: "有效",
+        Revoked: "已撤销",
+      },
+      title: "客户端密钥",
+    },
     content: {
       howTo: "使用说明",
       step1: "这是所有语言共用的一个 JSON 对象：应用的名称、徽标、颜色和固定内容。",

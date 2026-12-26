@@ -7,6 +7,23 @@ export const vi = {
     backend: {
       nav: "Cài đặt backend",
     },
+    clients: {
+      copy: "Sao chép",
+      create: "Tạo key",
+      createError: "Không thể tạo key.",
+      creating: "Đang tạo…",
+      empty: "Chưa có client key nào.",
+      name: "Tên",
+      namePlaceholder: "ví dụ: Trang quản trị",
+      revoke: "Thu hồi",
+      revokeDescription: "Các ứng dụng đang dùng key này sẽ ngừng hoạt động cho đến khi có key mới. Key đã thu hồi không thể kích hoạt lại.",
+      revokeTitle: "Thu hồi key này?",
+      status: {
+        Active: "Đang hoạt động",
+        Revoked: "Đã thu hồi",
+      },
+      title: "Client key",
+    },
     content: {
       howTo: "Hướng dẫn",
       step1: "Đây là một đối tượng JSON dùng chung cho mọi ngôn ngữ: tên, logo, màu sắc và nội dung cố định của ứng dụng.",

@@ -4,6 +4,23 @@ export const en = {
     backend: {
       nav: "Backend settings",
     },
+    clients: {
+      copy: "Copy",
+      create: "Create key",
+      createError: "Could not create the key.",
+      creating: "Creating…",
+      empty: "No client key yet.",
+      name: "Name",
+      namePlaceholder: "e.g. Admin site",
+      revoke: "Revoke",
+      revokeDescription: "Apps using it stop working until they get a new key. A revoked key cannot be reactivated.",
+      revokeTitle: "Revoke this key?",
+      status: {
+        Active: "Active",
+        Revoked: "Revoked",
+      },
+      title: "Client keys",
+    },
     content: {
       howTo: "How to",
       step1: "This is one JSON object shared by every language: name, logo, colors and fixed content of the app.",

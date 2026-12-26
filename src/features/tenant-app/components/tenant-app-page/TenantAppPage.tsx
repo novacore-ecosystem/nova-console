@@ -5,6 +5,7 @@ import { AdminBreadcrumb, ErrorState, LoadingState, PageContainer, PageHeader } 
 import { useAppTranslation } from "@/shared/i18n";
 import { useTenantAppPage } from "./useTenantAppPage";
 import { ConfigTabs } from "@/features/tenant-app/components/config-tabs";
+import { TenantAppClientsPanel } from "./components";
 
 export function TenantAppPage({ tenantAppId }: { tenantAppId: string }) {
   const { t } = useAppTranslation();
@@ -31,6 +32,7 @@ export function TenantAppPage({ tenantAppId }: { tenantAppId: string }) {
         }
       />
       <ConfigTabs owner="tenant-apps" id={tenantApp.id} />
+      <TenantAppClientsPanel tenantAppId={tenantApp.id} />
     </PageContainer>
   );
 }
