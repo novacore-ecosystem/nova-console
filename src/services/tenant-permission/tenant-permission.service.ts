@@ -1,55 +1,46 @@
 import type { ApiResponse } from "@novacore-ecosystem/frontend-foundation";
 
 import { httpClient, unwrapApiResponse } from "@/shared/lib/api/client";
-import { BASE_PATH } from "@/services/tenant/_base";
 
 /**
- * Real backend adapter for the tenant permission boundary - replaces
- * `tenant-permission.dev-adapter.ts`. Backs `GET/PUT /tenancy/admin/tenants/{id}/permissions` and
- * `PUT /tenancy/admin/tenants/{id}/permission-boundary` of the tenant service
- * (`tenant-service:tenants:view`/`tenant-service:tenants:manage`).
+ * Permission scope of one tenant app grant. Backs `GET/PUT /tenancy/admin/tenant-apps/{id}/permissions`
+ * and `PUT /tenancy/admin/tenant-apps/{id}/permission-boundary` (`tenant-service:tenants:view` / `:manage`).
+ * The id is the tenant app grant id, not the tenant id.
  */
 
-interface TenantPermissionsResponseDto {
+const BASE_PATH = "/tenancy/admin/tenant-apps";
+
+export interface TenantAppPermissionScopeDto {
   permissionKeys: string[];
   boundaryEnabled: boolean;
+  version: number;
 }
 
-export async function getTenantPermissionScope(tenantId: string): Promise<string[]> {
-  const response = await httpClient.get<ApiResponse<TenantPermissionsResponseDto>>(
-    `${BASE_PATH}/${tenantId}/permissions`,
+export async function getTenantAppPermissionScope(tenantAppId: string): Promise<TenantAppPermissionScopeDto> {
+  const response = await httpClient.get<ApiResponse<TenantAppPermissionScopeDto>>(
+    `${BASE_PATH}/${tenantAppId}/permissions`,
   );
-  return unwrapApiResponse(response).permissionKeys;
-}
-
-export async function getTenantPermissionBoundaryEnabled(tenantId: string): Promise<boolean> {
-  const response = await httpClient.get<ApiResponse<TenantPermissionsResponseDto>>(
-    `${BASE_PATH}/${tenantId}/permissions`,
-  );
-  return unwrapApiResponse(response).boundaryEnabled;
+  return unwrapApiResponse(response);
 }
 
 /**
  * Applies an explicit `{ grant, revoke }` delta - matches
- * `@novacore-ecosystem/frontend-next-shadcn`'s `PermissionAssignmentService.assignPermissions` contract
- * exactly (see its docs' "Grant/revoke semantics" section).
+ * `@novacore-ecosystem/frontend-next-shadcn`'s `PermissionAssignmentService.assignPermissions` contract.
  */
-export async function mutateTenantPermissionScope(
-  tenantId: string,
+export async function mutateTenantAppPermissionScope(
+  tenantAppId: string,
   { grant, revoke }: { grant: string[]; revoke: string[] },
 ): Promise<void> {
-  const response = await httpClient.put<ApiResponse<object>>(`${BASE_PATH}/${tenantId}/permissions`, {
+  const response = await httpClient.put<ApiResponse<object>>(`${BASE_PATH}/${tenantAppId}/permissions`, {
     grant,
     revoke,
   });
   unwrapApiResponse(response);
 }
 
-/** ROOT's own opt-in switch for whether the tenant boundary is enforced at all - see
- * TenantMetadata.PermissionBoundaryEnabled. Defaults false backend-side, so a tenant is
- * unrestricted until ROOT explicitly enables enforcement here. */
-export async function setTenantPermissionBoundaryEnabled(tenantId: string, enabled: boolean): Promise<void> {
-  const response = await httpClient.put<ApiResponse<object>>(`${BASE_PATH}/${tenantId}/permission-boundary`, {
+/** Whether the scope is enforced at all; off by default, so an app grant is unrestricted until Root enables it */
+export async function setTenantAppPermissionBoundaryEnabled(tenantAppId: string, enabled: boolean): Promise<void> {
+  const response = await httpClient.put<ApiResponse<object>>(`${BASE_PATH}/${tenantAppId}/permission-boundary`, {
     enabled,
   });
   unwrapApiResponse(response);

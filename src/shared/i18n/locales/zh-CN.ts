@@ -762,13 +762,17 @@ export const zhCN = {
     },
   },
   tenantPermission: {
+    apps: {
+      empty: "此租户尚无应用——请先关联应用。",
+      label: "应用",
+    },
     boundary: {
       description:
-        "关闭时，{{name}} 的角色和用户可被授予任意平台权限——下方的范围会被保存，但尚未强制执行。",
+        "关闭时，{{name}} 在 {{app}} 中的角色和用户可被授予任意平台权限——下方的范围会被保存，但尚未强制执行。",
       title: "强制执行此边界",
     },
     page: {
-      description: "Root 已授予 {{name}} 的权限——其自身的角色和用户只能从这一集合中分配。",
+      description: "Root 已授予 {{name}} 在各应用中的权限——其自身的角色和用户只能从这一集合中分配。",
       title: "权限范围",
     },
     summary: {

@@ -1,6 +1,6 @@
 export {
-  getTenantPermissionScope,
-  getTenantPermissionBoundaryEnabled,
-  mutateTenantPermissionScope,
-  setTenantPermissionBoundaryEnabled,
+  getTenantAppPermissionScope,
+  mutateTenantAppPermissionScope,
+  setTenantAppPermissionBoundaryEnabled,
+  type TenantAppPermissionScopeDto,
 } from "./tenant-permission.service";

@@ -1,55 +1,54 @@
 "use client";
 
-import { useQueryClient } from "@tanstack/react-query";
 import {
   AccessControlProvider,
   AdminBreadcrumb,
+  ContentPanel,
+  EmptyState,
   ErrorState,
+  FormField,
   LoadingState,
   PageContainer,
   PageHeader,
   PermissionAssignment,
-  ContentPanel,
+  Select,
   Switch,
 } from "@novacore-ecosystem/frontend-next-shadcn";
 
 import { useAppTranslation } from "@/shared/i18n";
-import { useTenantQuery } from "@/features/tenant";
-import {
-  tenantPermissionKeys,
-  useTenantPermissionBoundaryEnabledQuery,
-  useSetTenantPermissionBoundaryEnabledMutation,
-} from "@/features/tenant-permission/api/tenant-permission.queries";
 import { tenantPermissionAssignmentService } from "@/features/tenant-permission/api/tenant-permission-assignment.service";
 import { rootPermissionCatalog } from "@/features/tenant-permission/root-permission-catalog";
+import { useTenantPermissionPage } from "./useTenantPermissionPage";
 
 export interface TenantPermissionPageProps {
   tenantId: string;
 }
 
 /**
- * The Root → Tenant link of the permission model (see docs brief) — Tenant → its own roles/users
- * has no UI yet, nova-console has no Role/User management screens to constrain.
- *
- * Built on the shared Access Control module's `PermissionAssignment` (the same component
- * Role/Position/User permission editing uses elsewhere in NovaCore) rather than a local
- * reimplementation — this page's only job is to supply Root's full permission catalog and the
- * subject id; loading, dirty-state tracking, search, select-all/deselect-all, and the explicit
- * grant/revoke save contract all come from the shared component. Its `AccessControlProvider` is
- * mounted locally (not app-wide in `providers.tsx`) — this page is the only current consumer.
+ * Root sets, per app of a tenant, which platform permissions that tenant may use in that app.
+ * The permission picker is the shared Access Control `PermissionAssignment`, keyed by the tenant
+ * app grant id; Root's full catalog is the option list.
  */
 export function TenantPermissionPage({ tenantId }: TenantPermissionPageProps) {
   const { t } = useAppTranslation();
-  const queryClient = useQueryClient();
-  const tenantQuery = useTenantQuery(tenantId);
-  const boundaryEnabledQuery = useTenantPermissionBoundaryEnabledQuery(tenantId);
-  const setBoundaryEnabled = useSetTenantPermissionBoundaryEnabledMutation(tenantId);
+  const {
+    tenant,
+    isLoading,
+    isError,
+    apps,
+    selectedApp,
+    onSelectApp,
+    boundaryEnabled,
+    isBoundaryLoading,
+    isBoundaryChanging,
+    onBoundaryChange,
+    onSaved,
+  } = useTenantPermissionPage(tenantId);
 
-  if (tenantQuery.isLoading) return <LoadingState />;
-  if (tenantQuery.isError || !tenantQuery.data) {
+  if (isLoading) return <LoadingState />;
+  if (isError || !tenant) {
     return <ErrorState title={t("tenant.detail.notFound", "Tenant not found.")} />;
   }
-  const tenant = tenantQuery.data;
 
   return (
     <PageContainer>
@@ -57,7 +56,7 @@ export function TenantPermissionPage({ tenantId }: TenantPermissionPageProps) {
         title={t("tenantPermission.page.title", "Permission scope")}
         description={t(
           "tenantPermission.page.description",
-          `Permissions Root has granted to ${tenant.name} — its own roles and users can only ever be assigned from this set.`,
+          `Permissions Root has granted to ${tenant.name} in each app — its own roles and users can only ever be assigned from this set.`,
           { name: tenant.name },
         )}
         breadcrumb={
@@ -70,35 +69,51 @@ export function TenantPermissionPage({ tenantId }: TenantPermissionPageProps) {
           />
         }
       />
-      <ContentPanel className="mb-4 flex items-center justify-between gap-4">
-        <div>
-          <p className="text-sm font-medium text-foreground">
-            {t("tenantPermission.boundary.title", "Enforce this boundary")}
-          </p>
-          <p className="text-sm text-muted-foreground">
-            {t(
-              "tenantPermission.boundary.description",
-              `While off, ${tenant.name}'s roles and users can be granted any platform permission — the scope below is saved but not yet enforced.`,
-              { name: tenant.name },
-            )}
-          </p>
-        </div>
-        <Switch
-          checked={boundaryEnabledQuery.data ?? false}
-          disabled={boundaryEnabledQuery.isLoading || setBoundaryEnabled.isPending}
-          onCheckedChange={(enabled) => setBoundaryEnabled.mutate(enabled)}
-        />
-      </ContentPanel>
-      <ContentPanel>
-        <AccessControlProvider services={{ assignments: tenantPermissionAssignmentService }}>
-          <PermissionAssignment
-            permissions={rootPermissionCatalog}
-            subjectType="tenant"
-            subjectId={tenantId}
-            onSaved={(permissionIds) => queryClient.setQueryData(tenantPermissionKeys.scope(tenantId), permissionIds)}
-          />
-        </AccessControlProvider>
-      </ContentPanel>
+      {!selectedApp ? (
+        <EmptyState title={t("tenantPermission.apps.empty", "This tenant has no app yet — link an app first.")} />
+      ) : (
+        <>
+          <ContentPanel className="mb-4">
+            <FormField label={t("tenantPermission.apps.label", "App")} htmlFor="tenant-permission-app">
+              <Select
+                value={selectedApp.id}
+                onValueChange={onSelectApp}
+                options={apps.map((app) => ({ value: app.id, label: `${app.appName} (${app.appCode})` }))}
+              />
+            </FormField>
+          </ContentPanel>
+          <ContentPanel className="mb-4 flex items-center justify-between gap-4">
+            <div>
+              <p className="text-sm font-medium text-foreground">
+                {t("tenantPermission.boundary.title", "Enforce this boundary")}
+              </p>
+              <p className="text-sm text-muted-foreground">
+                {t(
+                  "tenantPermission.boundary.description",
+                  `While off, ${tenant.name}'s roles and users in ${selectedApp.appName} can be granted any platform permission — the scope below is saved but not yet enforced.`,
+                  { name: tenant.name, app: selectedApp.appName },
+                )}
+              </p>
+            </div>
+            <Switch
+              checked={boundaryEnabled}
+              disabled={isBoundaryLoading || isBoundaryChanging}
+              onCheckedChange={onBoundaryChange}
+            />
+          </ContentPanel>
+          <ContentPanel>
+            <AccessControlProvider services={{ assignments: tenantPermissionAssignmentService }}>
+              <PermissionAssignment
+                key={selectedApp.id}
+                permissions={rootPermissionCatalog}
+                subjectType="tenant"
+                subjectId={selectedApp.id}
+                onSaved={onSaved}
+              />
+            </AccessControlProvider>
+          </ContentPanel>
+        </>
+      )}
     </PageContainer>
   );
 }

@@ -769,14 +769,18 @@ export const vi = {
     },
   },
   tenantPermission: {
+    apps: {
+      empty: "Tenant này chưa có app nào — hãy liên kết app trước.",
+      label: "App",
+    },
     boundary: {
       description:
-        "Khi tắt, vai trò và người dùng của {{name}} có thể được cấp bất kỳ quyền nào của nền tảng — phạm vi bên dưới được lưu nhưng chưa được áp dụng.",
+        "Khi tắt, vai trò và người dùng của {{name}} trong {{app}} có thể được cấp bất kỳ quyền nào của nền tảng — phạm vi bên dưới được lưu nhưng chưa được áp dụng.",
       title: "Áp dụng ranh giới này",
     },
     page: {
       description:
-        "Các quyền Root đã cấp cho {{name}} — vai trò và người dùng của tenant chỉ có thể được gán từ tập này.",
+        "Các quyền Root đã cấp cho {{name}} trong từng app — vai trò và người dùng của tenant chỉ có thể được gán từ tập này.",
       title: "Phạm vi quyền",
     },
     summary: {

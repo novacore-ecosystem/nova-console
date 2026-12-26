@@ -767,14 +767,18 @@ export const en = {
     },
   },
   tenantPermission: {
+    apps: {
+      empty: "This tenant has no app yet — link an app first.",
+      label: "App",
+    },
     boundary: {
       description:
-        "While off, {{name}}'s roles and users can be granted any platform permission — the scope below is saved but not yet enforced.",
+        "While off, {{name}}'s roles and users in {{app}} can be granted any platform permission — the scope below is saved but not yet enforced.",
       title: "Enforce this boundary",
     },
     page: {
       description:
-        "Permissions Root has granted to {{name}} — its own roles and users can only ever be assigned from this set.",
+        "Permissions Root has granted to {{name}} in each app — its own roles and users can only ever be assigned from this set.",
       title: "Permission scope",
     },
     summary: {
