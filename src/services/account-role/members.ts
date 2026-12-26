@@ -25,3 +25,26 @@ export async function inviteMember(
   );
   unwrapApiResponse(response);
 }
+
+/** `GET /accounts/admin/members?search=`, `account-service:accounts:view`. First page of matches. */
+export async function searchMembers(clientKey: string, search: string): Promise<MemberPageDto> {
+  const response = await httpClient.get<ApiResponse<MemberPageDto>>(
+    `${BASE_PATH}/members?search=${encodeURIComponent(search)}&pageSize=10`,
+    asClient(clientKey),
+  );
+  return unwrapApiResponse(response);
+}
+
+/** `PUT /accounts/admin/members/{id}/roles`, `account-service:accounts:manage`. Applies a delta of role ids. */
+export async function changeMemberRoles(
+  clientKey: string,
+  memberId: string,
+  delta: { grant?: string[]; revoke?: string[] },
+): Promise<void> {
+  const response = await httpClient.put<ApiResponse<unknown>>(
+    `${BASE_PATH}/members/${memberId}/roles`,
+    delta,
+    asClient(clientKey),
+  );
+  unwrapApiResponse(response);
+}
