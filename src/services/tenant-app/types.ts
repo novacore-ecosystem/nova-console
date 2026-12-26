@@ -9,6 +9,7 @@ export interface TenantAppListItemDto {
   status: TenantAppStatus;
   expiresAt: string | null;
   revision: number;
+  note: string | null;
 }
 
 /** Mirrors Tenancy's `TenantAppDetailDto`; `settingsJson` holds only the operational groups. */
@@ -22,6 +23,7 @@ export interface TenantAppDetailDto {
   revision: number;
   settingsJson: string;
   languages: Array<string | null>;
+  note: string | null;
 }
 
 /** Mirrors Tenancy's `ResourceDto`: what one level stores for a language, not the merged result. */
