@@ -1,6 +1,12 @@
 /** English — the source of truth: `vi`/`zh-CN` are type-checked against this shape, so a missing key is a compile error. */
 export const en = {
   tenantApp: {
+    note: {
+      error: "Could not save the note.",
+      placeholder: "Why this tenant has the app, contract details, anything worth remembering",
+      save: "Save note",
+      title: "Note",
+    },
     backend: {
       nav: "Backend settings",
     },

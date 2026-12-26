@@ -4,6 +4,12 @@ import type { en } from "./en";
 /** Simplified Chinese translation of `en.ts`. */
 export const zhCN = {
   tenantApp: {
+    note: {
+      error: "无法保存备注。",
+      placeholder: "租户为何拥有此应用、合同信息及其他需要记住的事项",
+      save: "保存备注",
+      title: "备注",
+    },
     backend: {
       nav: "后端设置",
     },

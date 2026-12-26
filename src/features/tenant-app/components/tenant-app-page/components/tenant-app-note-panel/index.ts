@@ -1,0 +1,1 @@
+export { TenantAppNotePanel } from "./TenantAppNotePanel";

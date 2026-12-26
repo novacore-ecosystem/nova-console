@@ -40,9 +40,16 @@ export function TenantAppsPanel({ tenantId }: { tenantId: string }) {
         <ul className="divide-y divide-border rounded-lg border border-border">
           {apps.map((app) => (
             <li key={app.id} className="flex items-center justify-between gap-3 px-3 py-2 text-sm">
-              <Link href={`/tenant-apps/${app.id}`} className="font-medium underline-offset-4 hover:underline">
-                {app.appName}
-              </Link>
+              <span className="min-w-0 flex-1">
+                <Link href={`/tenant-apps/${app.id}`} className="font-medium underline-offset-4 hover:underline">
+                  {app.appName}
+                </Link>
+                {app.note ? (
+                  <span className="block truncate text-xs italic text-muted-foreground" title={app.note}>
+                    {app.note}
+                  </span>
+                ) : null}
+              </span>
               <span className="text-muted-foreground">{app.appCode}</span>
               <Link href={`/tenants/${tenantId}/permissions`} className="text-xs underline-offset-4 hover:underline">
                 {t("tenant.apps.scope", "Permission scope")}

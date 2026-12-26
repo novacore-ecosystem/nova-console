@@ -4,6 +4,12 @@ import type { en } from "./en";
 /** Vietnamese translation of `en.ts`. */
 export const vi = {
   tenantApp: {
+    note: {
+      error: "Không thể lưu ghi chú.",
+      placeholder: "Vì sao tenant có app này, thông tin hợp đồng, điều cần nhớ",
+      save: "Lưu ghi chú",
+      title: "Ghi chú",
+    },
     backend: {
       nav: "Cài đặt backend",
     },
