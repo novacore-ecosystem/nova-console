@@ -216,7 +216,7 @@ export const vi = {
     },
   },
   common: {
-    saved: "ÄÃ£ lÆ°u",
+    saved: "Đã lưu",
     unavailable: {
       description: "Hãy thử lại sau giây lát.",
       title: "Không tải được dữ liệu",
