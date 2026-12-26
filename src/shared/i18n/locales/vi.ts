@@ -638,6 +638,23 @@ export const vi = {
       },
     },
     connections: {
+      dialog: {
+        back: "Quay lại",
+        editTitle: "Sửa kết nối",
+        newTitle: "Kết nối mới",
+        pickTitle: "Kết nối mới — chọn hệ cơ sở dữ liệu",
+      },
+      engine: {
+        PostgreSql: "Cơ sở dữ liệu quan hệ mã nguồn mở",
+      },
+      group: {
+        none: "Không nhóm",
+        service: "Nhóm theo service",
+        status: "Nhóm theo trạng thái",
+      },
+      noMatch: "Không có kết nối nào khớp với tìm kiếm.",
+      recheck: "Kiểm tra",
+      search: "Tìm theo service, tên, host hoặc database",
       parse: {
         port: "Cổng phải là số từ 1 đến 65535.",
         database: "Chuỗi kết nối không có cơ sở dữ liệu.",

@@ -635,6 +635,23 @@ export const en = {
       },
     },
     connections: {
+      dialog: {
+        back: "Back",
+        editTitle: "Edit connection",
+        newTitle: "New connection",
+        pickTitle: "New connection — choose a database",
+      },
+      engine: {
+        PostgreSql: "Open-source relational database",
+      },
+      group: {
+        none: "No grouping",
+        service: "Group by service",
+        status: "Group by status",
+      },
+      noMatch: "No connection matches the search.",
+      recheck: "Check",
+      search: "Search service, name, host or database",
       parse: {
         port: "The port must be a number from 1 to 65535.",
         database: "The connection string has no database.",

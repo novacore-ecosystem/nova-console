@@ -633,6 +633,23 @@ export const zhCN = {
       },
     },
     connections: {
+      dialog: {
+        back: "返回",
+        editTitle: "编辑连接",
+        newTitle: "新建连接",
+        pickTitle: "新建连接——选择数据库",
+      },
+      engine: {
+        PostgreSql: "开源关系型数据库",
+      },
+      group: {
+        none: "不分组",
+        service: "按服务分组",
+        status: "按状态分组",
+      },
+      noMatch: "没有匹配搜索的连接。",
+      recheck: "检查",
+      search: "按服务、名称、主机或数据库搜索",
       parse: {
         port: "端口必须是 1 到 65535 的数字。",
         database: "连接字符串缺少数据库。",
