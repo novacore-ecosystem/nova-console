@@ -48,3 +48,12 @@ export interface ConfigOwnerDto {
   settingsJson: string;
   languages: Array<string | null>;
 }
+
+/** Mirrors Tenancy's `TenantAppClientListItemDto`; only the public key is ever returned. */
+export interface TenantAppClientListItemDto {
+  id: string;
+  name: string;
+  publicKey: string;
+  status: "Active" | "Revoked";
+  expiresAt: string | null;
+}

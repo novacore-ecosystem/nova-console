@@ -1,4 +1,5 @@
 export { listTenantApps } from "./listTenantApps";
+export { listTenantAppClients } from "./listTenantAppClients";
 export { grantTenantApp } from "./grantTenantApp";
 export { setTenantAppStatus } from "./setTenantAppStatus";
 export {
@@ -16,6 +17,7 @@ export {
 } from "./tenantAppConfig";
 export type {
   TenantAppListItemDto,
+  TenantAppClientListItemDto,
   TenantAppStatus,
   TenantAppDetailDto,
   ResourceDto,
