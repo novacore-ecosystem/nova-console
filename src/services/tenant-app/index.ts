@@ -1,5 +1,7 @@
 export { listTenantApps } from "./listTenantApps";
 export { listTenantAppClients } from "./listTenantAppClients";
+export { createTenantAppClient } from "./createTenantAppClient";
+export { revokeTenantAppClient } from "./revokeTenantAppClient";
 export { grantTenantApp } from "./grantTenantApp";
 export { setTenantAppStatus } from "./setTenantAppStatus";
 export {
