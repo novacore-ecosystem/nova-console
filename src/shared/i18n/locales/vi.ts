@@ -796,6 +796,12 @@ export const vi = {
   tenantRole: {
     empty: "Chưa có role tĩnh — role được tạo khi liên kết app.",
     holders: {
+      add: "Thêm",
+      changeError: "Không thể đổi role của thành viên này.",
+      noMatch: "Không có thành viên nào khác khớp.",
+      remove: "Gỡ",
+      search: "Thêm thành viên có sẵn",
+      searchPlaceholder: "Tìm theo tên hoặc email",
       email: "Email",
       empty: "Chưa có ai giữ role này.",
       invite: "Mời người giữ role",

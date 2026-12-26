@@ -794,6 +794,12 @@ export const en = {
   tenantRole: {
     empty: "No static roles yet — they are created when the app is linked.",
     holders: {
+      add: "Add",
+      changeError: "Could not change the role of this member.",
+      noMatch: "No other member matches.",
+      remove: "Remove",
+      search: "Add an existing member",
+      searchPlaceholder: "Search by name or email",
       email: "Email",
       empty: "Nobody holds this role yet.",
       invite: "Invite holder",

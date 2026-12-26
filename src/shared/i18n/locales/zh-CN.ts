@@ -788,6 +788,12 @@ export const zhCN = {
   tenantRole: {
     empty: "暂无静态角色——关联应用时会自动创建。",
     holders: {
+      add: "添加",
+      changeError: "无法更改此成员的角色。",
+      noMatch: "没有其他匹配的成员。",
+      remove: "移除",
+      search: "添加现有成员",
+      searchPlaceholder: "按姓名或邮箱搜索",
       email: "邮箱",
       empty: "还没有人持有此角色。",
       invite: "邀请持有人",
