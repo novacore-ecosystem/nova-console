@@ -4,6 +4,35 @@ import type { en } from "./en";
 /** Vietnamese translation of `en.ts`. */
 export const vi = {
   tenantApp: {
+    backend: {
+      nav: "Cài đặt backend",
+    },
+    content: {
+      howTo: "Hướng dẫn",
+      step1: "Đây là một đối tượng JSON dùng chung cho mọi ngôn ngữ: tên, logo, màu sắc và nội dung cố định của ứng dụng.",
+      step2: "Chỉ sửa các khóa cần thiết. Khóa bị xóa vẫn giữ nguyên giá trị cũ cho đến khi bạn đặt thành null.",
+      step3: "Bấm Lưu. Văn bản thay đổi theo ngôn ngữ nằm trong tab Bản dịch.",
+      title: "Giao diện và nội dung",
+    },
+    currency: {
+      affects: "Ảnh hưởng: giá và số tiền hiển thị cho người dùng.",
+      field: "Tiền tệ",
+      title: "Tiền tệ",
+    },
+    dateFormat: {
+      affects: "Ảnh hưởng: cách ngày và giờ được viết trên màn hình.",
+      field: "Định dạng",
+      title: "Định dạng ngày giờ",
+    },
+    timezone: {
+      affects: "Ảnh hưởng: thời gian hiển thị trong danh sách, báo cáo và tin nhắn.",
+      field: "Múi giờ",
+      title: "Múi giờ",
+    },
+    mock: {
+      note: "Cài đặt này chưa được các service lưu; thay đổi ở đây chỉ nằm trên trang này.",
+      preview: "Xem trước",
+    },
     tenant: "Tenant",
     subtitle: "Cấu hình của ứng dụng này cho tenant",
     notFound: "Không tìm thấy ứng dụng của tenant.",
@@ -13,12 +42,24 @@ export const vi = {
       syntax: "JSON không hợp lệ.",
     },
     translations: {
+      deleteDescription: "Toàn bộ văn bản của ngôn ngữ này sẽ bị xóa. Không thể hoàn tác.",
+      deleteTitle: "Xóa ngôn ngữ này?",
+      howTo: "Hướng dẫn",
+      pickToAdd: "Chọn ngôn ngữ để thêm",
+      step1: "Chọn một ngôn ngữ rồi bấm Thêm ngôn ngữ.",
+      step2: "Viết văn bản dạng đối tượng JSON: khóa là mã văn bản mà ứng dụng dùng, giá trị là bản dịch.",
+      step3: "Bấm Lưu. Bấm Sửa trên một dòng để chỉnh sau, Xóa để bỏ ngôn ngữ đó.",
+      unsaved: "chưa lưu",
       none: "Chưa có ngôn ngữ nào. Hãy thêm một ngôn ngữ để bắt đầu dịch.",
       add: "Thêm ngôn ngữ",
       pick: "Chọn ngôn ngữ",
       title: "Bản dịch",
     },
     registration: {
+      howTo: "Hướng dẫn",
+      step1: "Bật công tắc để bắt buộc mục đó khi người dùng đăng ký.",
+      step2: "Bấm Lưu. Thay đổi chỉ áp dụng cho các lượt đăng ký mới.",
+      step3: "Đặt lại để kế thừa sẽ bỏ lựa chọn ở đây, cấp phía trên sẽ quyết định lại.",
       affects: "Ảnh hưởng: việc đăng ký và lần đăng nhập đầu tiên của người dùng mới.",
       title: "Đăng ký",
       phone: "Bắt buộc có số điện thoại",
@@ -31,6 +72,9 @@ export const vi = {
       overridden: "Đã ghi đè tại đây",
     },
     language: {
+      howTo: "Hướng dẫn",
+      step1: "Chọn ngôn ngữ dùng khi client không gửi ngôn ngữ hoặc gửi ngôn ngữ không được hỗ trợ.",
+      step2: "Bấm Lưu. Thêm văn bản của ngôn ngữ đó tại Frontend > Bản dịch.",
       pick: "Mặc định của dịch vụ",
       affects: "Ảnh hưởng: ngôn ngữ được trả về khi client không gửi ngôn ngữ hoặc gửi ngôn ngữ không được hỗ trợ.",
       title: "Ngôn ngữ mặc định",
@@ -41,6 +85,8 @@ export const vi = {
       title: "Bỏ các thay đổi chưa lưu?",
     },
     tab: {
+      backend: "Backend",
+      frontend: "Frontend",
       language: "Ngôn ngữ",
       registration: "Đăng ký",
       translations: "Bản dịch",
@@ -147,6 +193,7 @@ export const vi = {
     },
   },
   common: {
+    saved: "ÄÃ£ lÆ°u",
     unavailable: {
       description: "Hãy thử lại sau giây lát.",
       title: "Không tải được dữ liệu",

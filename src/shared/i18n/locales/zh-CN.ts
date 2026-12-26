@@ -4,6 +4,35 @@ import type { en } from "./en";
 /** Simplified Chinese translation of `en.ts`. */
 export const zhCN = {
   tenantApp: {
+    backend: {
+      nav: "后端设置",
+    },
+    content: {
+      howTo: "使用说明",
+      step1: "这是所有语言共用的一个 JSON 对象：应用的名称、徽标、颜色和固定内容。",
+      step2: "只修改需要的键。删除的键会保持原值，直到您将其设为 null。",
+      step3: "点击保存。随语言变化的文本请放在“翻译”中。",
+      title: "外观与内容",
+    },
+    currency: {
+      affects: "影响：向用户显示的价格和金额。",
+      field: "货币",
+      title: "货币",
+    },
+    dateFormat: {
+      affects: "影响：屏幕上日期和时间的写法。",
+      field: "格式",
+      title: "日期和时间格式",
+    },
+    timezone: {
+      affects: "影响：列表、报表和消息中显示的时间。",
+      field: "时区",
+      title: "时区",
+    },
+    mock: {
+      note: "此设置暂未由服务保存；这里的更改仅保留在本页。",
+      preview: "预览",
+    },
     tenant: "租户",
     subtitle: "该应用针对租户的配置",
     notFound: "未找到租户应用。",
@@ -13,12 +42,24 @@ export const zhCN = {
       syntax: "不是有效的 JSON。",
     },
     translations: {
+      deleteDescription: "该语言的所有文本都将被删除，且无法撤销。",
+      deleteTitle: "删除此语言？",
+      howTo: "使用说明",
+      pickToAdd: "选择要添加的语言",
+      step1: "选择一种语言，然后点击添加语言。",
+      step2: "以 JSON 对象编写文本：键是应用使用的文本 ID，值是译文。",
+      step3: "点击保存。点击某行的编辑可稍后修改，点击删除可移除该语言。",
+      unsaved: "尚未保存",
       none: "暂无语言。添加一种语言即可开始翻译。",
       add: "添加语言",
       pick: "选择语言",
       title: "翻译",
     },
     registration: {
+      howTo: "使用说明",
+      step1: "打开开关即可在用户注册时要求填写该项。",
+      step2: "点击保存。更改仅适用于新的注册。",
+      step3: "重置为继承会移除此处的选择，由上一级重新决定。",
       affects: "影响：新用户的注册与首次登录。",
       title: "注册",
       phone: "必须填写手机号码",
@@ -31,6 +72,9 @@ export const zhCN = {
       overridden: "在此覆盖",
     },
     language: {
+      howTo: "使用说明",
+      step1: "选择客户端未指定或指定了不支持的语言时使用的语言。",
+      step2: "点击保存。请在 前端 > 翻译 中添加该语言的文本。",
       pick: "服务默认",
       affects: "影响：客户端未指定或指定了不支持的语言时所返回的语言。",
       title: "默认语言",
@@ -41,6 +85,8 @@ export const zhCN = {
       title: "放弃未保存的更改？",
     },
     tab: {
+      backend: "后端",
+      frontend: "前端",
       language: "语言",
       registration: "注册",
       translations: "翻译",
@@ -146,6 +192,7 @@ export const zhCN = {
     },
   },
   common: {
+    saved: "å·²ä¿å­",
     unavailable: {
       description: "请稍后重试。",
       title: "无法加载数据",

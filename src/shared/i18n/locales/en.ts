@@ -1,6 +1,35 @@
 /** English — the source of truth: `vi`/`zh-CN` are type-checked against this shape, so a missing key is a compile error. */
 export const en = {
   tenantApp: {
+    backend: {
+      nav: "Backend settings",
+    },
+    content: {
+      howTo: "How to",
+      step1: "This is one JSON object shared by every language: name, logo, colors and fixed content of the app.",
+      step2: "Edit only the keys you need. Keys you remove stay as they were until you set them to null.",
+      step3: "Press Save. Texts that change per language belong under Translations.",
+      title: "Appearance and content",
+    },
+    currency: {
+      affects: "Affects: prices and amounts shown to users.",
+      field: "Currency",
+      title: "Currency",
+    },
+    dateFormat: {
+      affects: "Affects: how dates and times are written on screen.",
+      field: "Format",
+      title: "Date and time format",
+    },
+    timezone: {
+      affects: "Affects: times shown in lists, reports and messages.",
+      field: "Time zone",
+      title: "Time zone",
+    },
+    mock: {
+      note: "This setting is not stored by the services yet; changes here stay on this page.",
+      preview: "Preview",
+    },
     tenant: "Tenant",
     subtitle: "Configuration of this app for the tenant",
     notFound: "Tenant app not found.",
@@ -10,12 +39,24 @@ export const en = {
       syntax: "Not valid JSON.",
     },
     translations: {
+      deleteDescription: "All texts of this language are removed. This cannot be undone.",
+      deleteTitle: "Delete this language?",
+      howTo: "How to",
+      pickToAdd: "Choose a language to add",
+      step1: "Pick a language and press Add language.",
+      step2: "Write the texts as a JSON object: the key is the text id the app uses, the value is the translation.",
+      step3: "Press Save. Press Edit on a row to change it later, Delete to remove that language.",
+      unsaved: "not saved yet",
       none: "No language yet. Add one to start translating.",
       add: "Add language",
       pick: "Choose a language",
       title: "Translations",
     },
     registration: {
+      howTo: "How to",
+      step1: "Turn a switch on to require it when a person signs up.",
+      step2: "Press Save. The change applies to new sign-ups only.",
+      step3: "Reset to inherit removes the choice made here, so the level above decides again.",
       affects: "Affects: sign-up and the first sign-in of new users.",
       title: "Registration",
       phone: "Require a phone number",
@@ -28,6 +69,9 @@ export const en = {
       overridden: "Overridden here",
     },
     language: {
+      howTo: "How to",
+      step1: "Pick the language to use when a client names none or one that is not offered.",
+      step2: "Press Save. Add the texts of that language under Frontend > Translations.",
       pick: "Service default",
       affects: "Affects: the language served when a client sends none or one that is not supported.",
       title: "Default language",
@@ -38,6 +82,8 @@ export const en = {
       title: "Discard unsaved changes?",
     },
     tab: {
+      backend: "Backend",
+      frontend: "Frontend",
       language: "Language",
       registration: "Registration",
       translations: "Translations",
@@ -144,6 +190,7 @@ export const en = {
     },
   },
   common: {
+    saved: "Saved",
     unavailable: {
       description: "Try again in a moment.",
       title: "Could not load data",
