@@ -71,6 +71,7 @@ export interface TenantConnectionDto {
   provider: string;
   maskedValue: string;
   parts: ConnectionPartsDto | null;
+  note: string | null;
   lastCheckStatus: ConnectionCheckStatus | null;
   lastCheckedAt: string | null;
   lastCheckError: string | null;
