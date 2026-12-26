@@ -44,6 +44,12 @@ export function TenantAppsPanel({ tenantId }: { tenantId: string }) {
                 {app.appName}
               </Link>
               <span className="text-muted-foreground">{app.appCode}</span>
+              <Link href={`/tenants/${tenantId}/permissions`} className="text-xs underline-offset-4 hover:underline">
+                {t("tenant.apps.scope", "Permission scope")}
+              </Link>
+              <Link href={`/tenants/${tenantId}/roles`} className="text-xs underline-offset-4 hover:underline">
+                {t("tenant.apps.roles", "Roles")}
+              </Link>
               <StatusBadge label={t(`tenantApp.status.${app.status}`, app.status)} tone={TONES[app.status]} />
               {canManage && app.status !== "Revoked" ? (
                 <Button variant="ghost" size="sm" disabled={isChanging} onClick={() => setStatus(app.id, next(app.status))}>
