@@ -93,6 +93,17 @@ export function PostgresConnectionForm(props: ConnectionFormProps) {
         </FormField>
       </div>
 
+      <FormField label={t("tenant.connections.note", "Note")} htmlFor="connNote">
+        <Textarea
+          id="connNote"
+          rows={2}
+          maxLength={500}
+          value={values.note}
+          placeholder={t("tenant.connections.notePlaceholder", "What this connection is for, who owns it, anything worth remembering")}
+          onChange={(e) => form.onField("note", e.target.value)}
+        />
+      </FormField>
+
       <FormField label={t("tenant.connections.password", "Password")} htmlFor="connPassword">
         {form.existing?.parts?.maskedPassword ? (
           <SecretField
@@ -136,6 +147,11 @@ export function PostgresConnectionForm(props: ConnectionFormProps) {
         <Button type="button" variant="ghost" onClick={onClose}>
           {t("common.actions.cancel", "Cancel")}
         </Button>
+        {form.isEditing && form.isNoteChanged ? (
+          <Button type="button" variant="outline" disabled={form.isSavingNote} loading={form.isSavingNote} onClick={form.onSaveNote}>
+            {t("tenant.connections.saveNote", "Save note only")}
+          </Button>
+        ) : null}
         <Button type="button" variant="outline" disabled={!form.canSave || form.isSaving} loading={form.isSaving} onClick={form.onSave}>
           {t("tenant.connections.saveDraft", "Save draft")}
         </Button>

@@ -50,7 +50,7 @@ export function useTenantConnectionsPanel(tenantId: string) {
   const connections = list.data ?? [];
   const term = search.trim().toLowerCase();
   const visible = connections.filter((c) => term === ""
-    || `${c.serviceCode} ${c.name} ${c.parts?.host ?? ""} ${c.parts?.database ?? ""}`.toLowerCase().includes(term));
+    || `${c.serviceCode} ${c.name} ${c.parts?.host ?? ""} ${c.parts?.database ?? ""} ${c.note ?? ""}`.toLowerCase().includes(term));
 
   const serviceLabel = (code: string) => TENANT_SERVICE_OPTIONS.find((o) => o.value === code)?.label ?? code;
   const statusLabel = (status: string) => t(`tenant.connections.status${status}`, status);

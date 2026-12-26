@@ -647,9 +647,12 @@ export const zhCN = {
         service: "按服务分组",
         status: "按状态分组",
       },
+      note: "备注",
+      notePlaceholder: "此连接的用途、负责人及其他需要记住的事项",
+      saveNote: "仅保存备注",
       noMatch: "没有匹配搜索的连接。",
       recheck: "检查",
-      search: "按服务、名称、主机或数据库搜索",
+      search: "按服务、名称、主机、数据库或备注搜索",
       parse: {
         port: "端口必须是 1 到 65535 的数字。",
         database: "连接字符串缺少数据库。",

@@ -652,9 +652,12 @@ export const vi = {
         service: "Nhóm theo service",
         status: "Nhóm theo trạng thái",
       },
+      note: "Ghi chú",
+      notePlaceholder: "Kết nối này dùng để làm gì, ai phụ trách, điều cần nhớ",
+      saveNote: "Chỉ lưu ghi chú",
       noMatch: "Không có kết nối nào khớp với tìm kiếm.",
       recheck: "Kiểm tra",
-      search: "Tìm theo service, tên, host hoặc database",
+      search: "Tìm theo service, tên, host, database hoặc ghi chú",
       parse: {
         port: "Cổng phải là số từ 1 đến 65535.",
         database: "Chuỗi kết nối không có cơ sở dữ liệu.",

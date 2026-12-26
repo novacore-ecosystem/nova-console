@@ -30,6 +30,11 @@ export function ConnectionRow({ connection, canManage, isChecking, onEdit, onChe
       <span className="min-w-0">
         <span className="block truncate font-medium">{connection.serviceCode}</span>
         <span className="block truncate text-xs text-muted-foreground">{connection.name}</span>
+        {connection.note ? (
+          <span className="mt-0.5 block truncate text-xs italic text-muted-foreground" title={connection.note}>
+            {connection.note}
+          </span>
+        ) : null}
       </span>
       <span className="text-xs text-muted-foreground">{engine}</span>
       <span className="min-w-0">

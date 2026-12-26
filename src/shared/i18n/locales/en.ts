@@ -649,9 +649,12 @@ export const en = {
         service: "Group by service",
         status: "Group by status",
       },
+      note: "Note",
+      notePlaceholder: "What this connection is for, who owns it, anything worth remembering",
+      saveNote: "Save note only",
       noMatch: "No connection matches the search.",
       recheck: "Check",
-      search: "Search service, name, host or database",
+      search: "Search service, name, host, database or note",
       parse: {
         port: "The port must be a number from 1 to 65535.",
         database: "The connection string has no database.",

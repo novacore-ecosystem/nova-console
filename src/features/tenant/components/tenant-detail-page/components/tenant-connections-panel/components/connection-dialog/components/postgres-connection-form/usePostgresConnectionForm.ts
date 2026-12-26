@@ -6,6 +6,7 @@ import { useMutation } from "@tanstack/react-query";
 import {
   checkTenantConnection,
   setTenantConnection,
+  setTenantConnectionNote,
   type ConnectionCheckResultDto,
   type TenantConnectionDto,
 } from "@/services/tenant";
@@ -28,6 +29,7 @@ export interface PostgresForm {
   database: string;
   username: string;
   password: string;
+  note: string;
   options: Record<string, string>;
 }
 
@@ -39,6 +41,7 @@ const EMPTY: PostgresForm = {
   database: "",
   username: "",
   password: "",
+  note: "",
   options: {},
 };
 
@@ -53,6 +56,7 @@ function toForm(connection: TenantConnectionDto): PostgresForm {
     database: parts?.database ?? "",
     username: parts?.username ?? "",
     password: "",
+    note: connection.note ?? "",
     options: parts?.options ?? {},
   };
 }
@@ -98,9 +102,18 @@ export function usePostgresConnectionForm({
     options: form.options,
   };
   const input = { serviceCode, name, provider: "PostgreSql" as const, parts };
+  const storedNote = connection?.note ?? "";
+  const trimmedNote = form.note.trim();
+  const isNoteChanged = trimmedNote !== storedNote;
+  const saveNoteIfChanged = async () => {
+    if (isNoteChanged) await setTenantConnectionNote(tenantId, serviceCode, name, trimmedNote || null);
+  };
 
   const save = useMutation({
-    mutationFn: () => setTenantConnection(tenantId, input),
+    mutationFn: async () => {
+      await setTenantConnection(tenantId, input);
+      await saveNoteIfChanged();
+    },
     onSuccess: () => {
       onChanged();
       onClose();
@@ -110,10 +123,18 @@ export function usePostgresConnectionForm({
     mutationFn: () => checkTenantConnection(tenantId, serviceCode, name, parts),
     onSuccess: setResult,
   });
+  const saveNote = useMutation({
+    mutationFn: saveNoteIfChanged,
+    onSuccess: () => {
+      onChanged();
+      onClose();
+    },
+  });
   // Saves, then checks the saved value; only a connection that passed is served to the services
   const activate = useMutation({
     mutationFn: async () => {
       await setTenantConnection(tenantId, input);
+      await saveNoteIfChanged();
       return checkTenantConnection(tenantId, serviceCode, name);
     },
     onSuccess: (checked) => {
@@ -171,6 +192,10 @@ export function usePostgresConnectionForm({
     isPortValid,
     isNameValid: name.length === 0 || isNameValid,
     canSave,
+    isEditing: connection !== null,
+    isNoteChanged,
+    onSaveNote: () => saveNote.mutate(),
+    isSavingNote: saveNote.isPending,
     onSave: () => save.mutate(),
     onCheck: () => check.mutate(),
     onActivate: () => activate.mutate(),
@@ -178,6 +203,6 @@ export function usePostgresConnectionForm({
     isChecking: check.isPending,
     isActivating: activate.isPending,
     result,
-    error: errorText(save.error ?? check.error ?? activate.error),
+    error: errorText(save.error ?? check.error ?? activate.error ?? saveNote.error),
   };
 }
