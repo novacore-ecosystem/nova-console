@@ -8,8 +8,6 @@ import { Permissions } from "@/shared/authorization/permissions";
 import { getTenantQuota, patchTenantQuota, resetTenantQuota } from "@/services/storage-quota";
 import { useErrorText } from "@/shared/i18n";
 
-const MB = 1024 * 1024;
-
 /** Not cached across tab switches: every mount reads the server again */
 export function useTenantStoragePanel(tenantId: string) {
   const errorText = useErrorText();
@@ -21,20 +19,21 @@ export function useTenantStoragePanel(tenantId: string) {
   const canEdit = usePermissionCheck()(Permissions.Tenant.Manage);
   const [isEditing, setEditing] = useState(false);
 
-  const [quotaMb, setQuotaMb] = useState("");
-  const [maxFileMb, setMaxFileMb] = useState("");
+  const [quotaBytes, setQuotaBytes] = useState<number | null>(null);
+  const [maxFileBytes, setMaxFileBytes] = useState<number | null>(null);
 
   useEffect(() => {
     if (!quota) return;
-    setQuotaMb(String(Math.round(quota.quotaBytes / MB)));
-    setMaxFileMb(String(Math.round(quota.maxFileSizeBytes / MB)));
+
+    setQuotaBytes(quota.quotaBytes);
+    setMaxFileBytes(quota.maxFileSizeBytes);
   }, [quota]);
 
   const save = useMutation({
     mutationFn: () =>
       patchTenantQuota(tenantId, {
-        quotaBytes: Math.round(Number(quotaMb) * MB),
-        maxFileSizeBytes: Math.round(Number(maxFileMb) * MB),
+        quotaBytes,
+        maxFileSizeBytes: maxFileBytes,
       }),
     onSuccess: () => {
       setEditing(false);
@@ -46,24 +45,38 @@ export function useTenantStoragePanel(tenantId: string) {
     onSuccess: () => queryClient.invalidateQueries({ queryKey: key }),
   });
 
-  const isValid = Number(quotaMb) > 0 && Number(maxFileMb) > 0 && Number(maxFileMb) <= Number(quotaMb);
+  const isComplete = quotaBytes !== null && maxFileBytes !== null;
+  const isValid = isComplete && maxFileBytes <= quotaBytes;
   const isDirty =
     !!quota &&
-    (Math.round(Number(quotaMb) * MB) !== quota.quotaBytes ||
-      Math.round(Number(maxFileMb) * MB) !== quota.maxFileSizeBytes);
+    (quotaBytes !== quota.quotaBytes || maxFileBytes !== quota.maxFileSizeBytes);
+  const usedPercent = quota?.quotaBytes
+    ? Math.min(100, (quota.usedBytes / quota.quotaBytes) * 100)
+    : 0;
+  const isBelowUsed =
+    !!quota && quotaBytes !== null && quotaBytes < quota.usedBytes;
 
   return {
     quota,
     canEdit,
     isEditing,
-    onToggleEdit: () => setEditing((value) => !value),
+    onToggleEdit: () => {
+      // Leaving edit mode drops what was not saved
+      if (isEditing && quota) {
+        setQuotaBytes(quota.quotaBytes);
+        setMaxFileBytes(quota.maxFileSizeBytes);
+      }
+      setEditing(!isEditing);
+    },
     isLoading: query.isLoading,
     isError: query.isError,
     refetch: query.refetch,
-    quotaMb,
-    setQuotaMb,
-    maxFileMb,
-    setMaxFileMb,
+    quotaBytes,
+    setQuotaBytes,
+    maxFileBytes,
+    setMaxFileBytes,
+    usedPercent,
+    isBelowUsed,
     isValid,
     isDirty,
     save: () => save.mutate(),

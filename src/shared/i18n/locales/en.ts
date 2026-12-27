@@ -595,11 +595,12 @@ export const en = {
     storage: {
       reset: "Use platform default",
       invalid: "Largest file must be within the quota.",
-      maxFile: "Largest file (MB)",
-      quota: "Quota (MB)",
+      maxFile: "Largest file",
+      quota: "Quota",
       isDefault: "Platform default",
-      used: "Used {{used}} MB",
+      used: "Used {{used}} of {{quota}}",
       loadError: "Failed to load storage.",
+      belowUsed: "Below what is already used, new uploads will be refused.",
       title: "Storage",
     },
     apps: {

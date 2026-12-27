@@ -598,11 +598,12 @@ export const vi = {
     storage: {
       reset: "Dùng mặc định của nền tảng",
       invalid: "Tệp lớn nhất phải nằm trong hạn mức.",
-      maxFile: "Tệp lớn nhất (MB)",
-      quota: "Hạn mức (MB)",
+      maxFile: "Tệp lớn nhất",
+      quota: "Hạn mức",
       isDefault: "Mặc định của nền tảng",
-      used: "Đã dùng {{used}} MB",
+      used: "Đã dùng {{used}} trên {{quota}}",
       loadError: "Không tải được thông tin lưu trữ.",
+      belowUsed: "Thấp hơn dung lượng đã dùng, các lượt tải lên mới sẽ bị từ chối.",
       title: "Lưu trữ",
     },
     apps: {

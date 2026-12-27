@@ -593,11 +593,12 @@ export const zhCN = {
     storage: {
       reset: "使用平台默认值",
       invalid: "最大文件不得超过配额。",
-      maxFile: "最大文件 (MB)",
-      quota: "配额 (MB)",
+      maxFile: "最大文件",
+      quota: "配额",
       isDefault: "平台默认",
-      used: "已使用 {{used}} MB",
+      used: "已用 {{used}}，共 {{quota}}",
       loadError: "加载存储信息失败。",
+      belowUsed: "低于已用空间，新的上传将被拒绝。",
       title: "存储",
     },
     apps: {
