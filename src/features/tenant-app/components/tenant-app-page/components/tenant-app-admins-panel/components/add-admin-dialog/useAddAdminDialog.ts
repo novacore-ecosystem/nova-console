@@ -27,7 +27,7 @@ export function useAddAdminDialog(tenantAppId: string, onDone: () => void) {
 
   const state = check.data ?? null;
   const canCheck = EMAIL_FORMAT.test(email.trim()) && !check.isPending;
-  const canInvite = state === "Available" || state === "Invited";
+  const canInvite = state !== null && state !== "Admin";
 
   return {
     email,

@@ -10,8 +10,8 @@ export const zhCN = {
       check: {
         Admin: "该邮箱已是此应用的管理员。",
         Available: "该邮箱可以邀请。",
-        Invited: "已邀请但尚未接受，可以发送新验证码。",
-        Taken: "该邮箱属于其他账户，请使用其他邮箱。",
+        Invited: "已邀请但尚未接受，可以发送新链接。",
+        Taken: "该邮箱已有账户，邀请后会将其关联到此应用。",
       },
       checkEmail: "检查邮箱",
       description: "管理此应用成员和角色的账户。",

@@ -10,8 +10,8 @@ export const vi = {
       check: {
         Admin: "Email này đã là admin của app.",
         Available: "Email này mời được.",
-        Invited: "Đã mời nhưng chưa nhận lời, có thể gửi mã mới.",
-        Taken: "Email này thuộc tài khoản khác, hãy dùng email khác.",
+        Invited: "Đã mời nhưng chưa nhận lời, có thể gửi link mới.",
+        Taken: "Email này đã có tài khoản, lời mời sẽ liên kết tài khoản với ứng dụng này.",
       },
       checkEmail: "Kiểm tra email",
       description: "Các tài khoản quản lý thành viên và vai trò của app này.",

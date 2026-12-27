@@ -7,8 +7,8 @@ export const en = {
       check: {
         Admin: "This email is already an admin of this app.",
         Available: "This email can be invited.",
-        Invited: "Invited but not accepted yet, you can send a new code.",
-        Taken: "This email belongs to another account, use a different one.",
+        Invited: "Invited but not accepted yet, you can send a new link.",
+        Taken: "This email already has an account, inviting links it to this app.",
       },
       checkEmail: "Check email",
       description: "Accounts that manage the members and roles of this app.",
