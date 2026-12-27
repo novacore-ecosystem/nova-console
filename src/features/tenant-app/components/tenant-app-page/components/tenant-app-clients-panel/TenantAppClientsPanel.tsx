@@ -4,9 +4,6 @@ import {
   Button,
   ConfirmDialog,
   EmptyState,
-  FormField,
-  Input,
-  PageSection,
   SkeletonList,
   StatusBadge,
 } from "@novacore-ecosystem/frontend-next-shadcn";
@@ -14,6 +11,8 @@ import {
 import { LoadUnavailable } from "@/shared/components";
 import { useAppTranslation } from "@/shared/i18n";
 import { useTenantAppClientsPanel } from "./useTenantAppClientsPanel";
+import { SectionCard } from "../../shared";
+import { AddClientDialog } from "./components";
 
 /** Public client keys an app of a tenant sends in `x-tenant-client-key` */
 export function TenantAppClientsPanel({ tenantAppId }: { tenantAppId: string }) {
@@ -24,12 +23,9 @@ export function TenantAppClientsPanel({ tenantAppId }: { tenantAppId: string }) 
     isLoading,
     isError,
     refetch,
-    name,
-    onNameChange,
-    canCreate,
-    isCreating,
-    isCreateError,
-    onCreate,
+    isAdding,
+    onAdd,
+    onCloseAdd,
     revokingId,
     onAskRevoke,
     onCancelRevoke,
@@ -39,7 +35,11 @@ export function TenantAppClientsPanel({ tenantAppId }: { tenantAppId: string }) 
   } = useTenantAppClientsPanel(tenantAppId);
 
   return (
-    <PageSection title={t("tenantApp.clients.title", "Client keys")}>
+    <SectionCard
+      title={t("tenantApp.clients.title", "Client keys")}
+      description={t("tenantApp.clients.description", "Public keys an app sends to say which tenant it serves.")}
+      actions={canManage ? <Button size="sm" onClick={onAdd}>{t("tenantApp.clients.add", "Add key")}</Button> : null}
+    >
       {isLoading ? (
         <SkeletonList rows={2} />
       ) : isError ? (
@@ -68,24 +68,7 @@ export function TenantAppClientsPanel({ tenantAppId }: { tenantAppId: string }) 
           ))}
         </ul>
       )}
-      {canManage ? (
-        <div className="mt-4 grid gap-3 sm:grid-cols-[1fr_auto] sm:items-end">
-          <FormField label={t("tenantApp.clients.name", "Name")} htmlFor="tenant-app-client-name">
-            <Input
-              id="tenant-app-client-name"
-              value={name}
-              placeholder={t("tenantApp.clients.namePlaceholder", "e.g. Admin site")}
-              onChange={(event) => onNameChange(event.target.value)}
-            />
-          </FormField>
-          <Button disabled={!canCreate} onClick={onCreate}>
-            {isCreating ? t("tenantApp.clients.creating", "Creating…") : t("tenantApp.clients.create", "Create key")}
-          </Button>
-        </div>
-      ) : null}
-      {isCreateError ? (
-        <p className="mt-2 text-sm text-destructive">{t("tenantApp.clients.createError", "Could not create the key.")}</p>
-      ) : null}
+      {isAdding ? <AddClientDialog tenantAppId={tenantAppId} onClose={onCloseAdd} /> : null}
       <ConfirmDialog
         open={revokingId !== null}
         onOpenChange={(open) => {
@@ -97,6 +80,6 @@ export function TenantAppClientsPanel({ tenantAppId }: { tenantAppId: string }) 
         confirmVariant="destructive"
         onConfirm={onConfirmRevoke}
       />
-    </PageSection>
+    </SectionCard>
   );
 }

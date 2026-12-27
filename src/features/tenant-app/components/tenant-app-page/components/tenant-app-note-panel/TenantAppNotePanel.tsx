@@ -1,8 +1,9 @@
 "use client";
 
-import { Button, PageSection, Textarea } from "@novacore-ecosystem/frontend-next-shadcn";
+import { Button, Textarea } from "@novacore-ecosystem/frontend-next-shadcn";
 
 import { useAppTranslation } from "@/shared/i18n";
+import { SectionCard } from "../../shared";
 import { useTenantAppNotePanel } from "./useTenantAppNotePanel";
 
 export interface TenantAppNotePanelProps {
@@ -19,7 +20,7 @@ export function TenantAppNotePanel({ tenantAppId, note: storedNote }: TenantAppN
   );
 
   return (
-    <PageSection title={t("tenantApp.note.title", "Note")}>
+    <SectionCard title={t("tenantApp.note.title", "Note")}>
       <Textarea
         rows={3}
         maxLength={500}
@@ -36,6 +37,6 @@ export function TenantAppNotePanel({ tenantAppId, note: storedNote }: TenantAppN
           {isError ? <p className="text-sm text-destructive">{t("tenantApp.note.error", "Could not save the note.")}</p> : null}
         </div>
       ) : null}
-    </PageSection>
+    </SectionCard>
   );
 }

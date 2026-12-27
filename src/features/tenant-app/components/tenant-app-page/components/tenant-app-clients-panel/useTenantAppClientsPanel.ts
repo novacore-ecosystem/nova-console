@@ -5,26 +5,18 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 
 import { usePermissionCheck } from "@/features/auth";
 import { Permissions } from "@/shared/authorization/permissions";
-import { createTenantAppClient, listTenantAppClients, revokeTenantAppClient } from "@/services/tenant-app";
+import { listTenantAppClients, revokeTenantAppClient } from "@/services/tenant-app";
 
 export function useTenantAppClientsPanel(tenantAppId: string) {
   const queryClient = useQueryClient();
   const canManage = usePermissionCheck()(Permissions.Tenant.Manage);
   const key = ["tenant-app-clients", tenantAppId];
-  const [name, setName] = useState("");
+  const [isAdding, setIsAdding] = useState(false);
   const [revokingId, setRevokingId] = useState<string | null>(null);
 
   const query = useQuery({
     queryKey: key,
     queryFn: () => listTenantAppClients(tenantAppId),
-  });
-
-  const createMutation = useMutation({
-    mutationFn: () => createTenantAppClient(tenantAppId, name.trim()),
-    onSuccess: () => {
-      setName("");
-      queryClient.invalidateQueries({ queryKey: key });
-    },
   });
 
   const revokeMutation = useMutation({
@@ -41,12 +33,9 @@ export function useTenantAppClientsPanel(tenantAppId: string) {
     isLoading: query.isLoading,
     isError: query.isError,
     refetch: query.refetch,
-    name,
-    onNameChange: setName,
-    canCreate: name.trim().length > 0 && !createMutation.isPending,
-    isCreating: createMutation.isPending,
-    isCreateError: createMutation.isError,
-    onCreate: () => createMutation.mutate(),
+    isAdding,
+    onAdd: () => setIsAdding(true),
+    onCloseAdd: () => setIsAdding(false),
     revokingId,
     onAskRevoke: setRevokingId,
     onCancelRevoke: () => setRevokingId(null),
