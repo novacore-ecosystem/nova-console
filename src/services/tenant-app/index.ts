@@ -3,7 +3,9 @@ export { listTenantAppClients } from "./listTenantAppClients";
 export { createTenantAppClient } from "./createTenantAppClient";
 export { revokeTenantAppClient } from "./revokeTenantAppClient";
 export { setTenantAppNote } from "./setTenantAppNote";
-export { createTenantAppFirstAdmin } from "./createTenantAppFirstAdmin";
+export { createTenantAppAdmin } from "./createTenantAppAdmin";
+export { listTenantAppAdmins } from "./listTenantAppAdmins";
+export { checkTenantAppAdminEmail } from "./checkTenantAppAdminEmail";
 export { grantTenantApp } from "./grantTenantApp";
 export { setTenantAppStatus } from "./setTenantAppStatus";
 export {
@@ -23,6 +25,8 @@ export type {
   TenantAppListItemDto,
   TenantAppClientListItemDto,
   TenantAppStatus,
+  TenantAppAdminDto,
+  AdminEmailState,
   TenantAppDetailDto,
   ResourceDto,
   RegistrationSettings,

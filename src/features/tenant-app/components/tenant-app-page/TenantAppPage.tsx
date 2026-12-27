@@ -4,8 +4,9 @@ import { AdminBreadcrumb, ErrorState, LoadingState, PageContainer, PageHeader } 
 
 import { useAppTranslation } from "@/shared/i18n";
 import { useTenantAppPage } from "./useTenantAppPage";
+import { SectionCard } from "./shared";
 import { ConfigTabs } from "@/features/tenant-app/components/config-tabs";
-import { TenantAppClientsPanel, TenantAppFirstAdminPanel, TenantAppNotePanel } from "./components";
+import { TenantAppAdminsPanel, TenantAppClientsPanel, TenantAppNotePanel } from "./components";
 
 export function TenantAppPage({ tenantAppId }: { tenantAppId: string }) {
   const { t } = useAppTranslation();
@@ -32,9 +33,11 @@ export function TenantAppPage({ tenantAppId }: { tenantAppId: string }) {
         }
       />
       <TenantAppNotePanel key={tenantApp.note ?? ""} tenantAppId={tenantApp.id} note={tenantApp.note} />
-      <ConfigTabs owner="tenant-apps" id={tenantApp.id} />
+      <SectionCard title={t("tenantApp.config.title", "Configuration")}>
+        <ConfigTabs owner="tenant-apps" id={tenantApp.id} />
+      </SectionCard>
       <TenantAppClientsPanel tenantAppId={tenantApp.id} />
-      <TenantAppFirstAdminPanel tenantAppId={tenantApp.id} isAppActive={tenantApp.status === "Active"} />
+      <TenantAppAdminsPanel tenantAppId={tenantApp.id} isAppActive={tenantApp.status === "Active"} />
     </PageContainer>
   );
 }

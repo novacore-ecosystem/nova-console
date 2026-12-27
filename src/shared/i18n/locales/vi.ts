@@ -4,14 +4,33 @@ import type { en } from "./en";
 /** Vietnamese translation of `en.ts`. */
 export const vi = {
   tenantApp: {
-    firstAdmin: {
-      create: "Tạo quản trị viên",
-      created: "Đã gửi lời mời.",
-      description: "Tạo tài khoản system-admin của ứng dụng này. Vai trò mặc định được tạo trước; quản trị viên nhận email chứa mã để đặt mật khẩu.",
+    admins: {
+      add: "Thêm system admin",
+      addTitle: "Thêm system admin",
+      check: {
+        Admin: "Email này đã là admin của app.",
+        Available: "Email này mời được.",
+        Invited: "Đã mời nhưng chưa nhận lời, có thể gửi mã mới.",
+        Taken: "Email này thuộc tài khoản khác, hãy dùng email khác.",
+      },
+      checkEmail: "Kiểm tra email",
+      description: "Các tài khoản quản lý thành viên và vai trò của app này.",
       email: "Email",
-      inactive: "Hãy kích hoạt ứng dụng trước khi tạo quản trị viên đầu tiên.",
+      empty: "Chưa có system admin.",
+      inactive: "Kích hoạt app trước khi thêm admin.",
+      invite: "Gửi lời mời",
       name: "Tên",
-      title: "Tài khoản quản trị đầu tiên",
+      resend: "Gửi lại lời mời",
+      sent: "Đã gửi lời mời",
+      status: {
+        Active: "Đang hoạt động",
+        Invited: "Đã mời",
+        Disabled: "Đã tắt",
+      },
+      title: "System admin",
+    },
+    config: {
+      title: "Cấu hình",
     },
     note: {
       error: "Không thể lưu ghi chú.",
@@ -23,6 +42,9 @@ export const vi = {
       nav: "Cài đặt backend",
     },
     clients: {
+      add: "Thêm key",
+      addTitle: "Thêm client key",
+      description: "Key công khai app gửi lên để cho biết nó phục vụ tenant nào.",
       copy: "Sao chép",
       create: "Tạo key",
       createError: "Không thể tạo key.",

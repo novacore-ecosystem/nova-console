@@ -4,14 +4,33 @@ import type { en } from "./en";
 /** Simplified Chinese translation of `en.ts`. */
 export const zhCN = {
   tenantApp: {
-    firstAdmin: {
-      create: "创建管理员",
-      created: "邀请已发送。",
-      description: "创建此应用的 system-admin 账号。先创建默认角色；管理员会收到包含设置密码验证码的邮件。",
-      email: "邮箱",
-      inactive: "请先启用应用，再创建首个管理员。",
+    admins: {
+      add: "添加系统管理员",
+      addTitle: "添加系统管理员",
+      check: {
+        Admin: "该邮箱已是此应用的管理员。",
+        Available: "该邮箱可以邀请。",
+        Invited: "已邀请但尚未接受，可以发送新验证码。",
+        Taken: "该邮箱属于其他账户，请使用其他邮箱。",
+      },
+      checkEmail: "检查邮箱",
+      description: "管理此应用成员和角色的账户。",
+      email: "Email",
+      empty: "还没有系统管理员。",
+      inactive: "请先启用应用再添加管理员。",
+      invite: "发送邀请",
       name: "名称",
-      title: "首个管理员账号",
+      resend: "重新发送邀请",
+      sent: "邀请已发送",
+      status: {
+        Active: "已启用",
+        Invited: "已邀请",
+        Disabled: "已停用",
+      },
+      title: "系统管理员",
+    },
+    config: {
+      title: "配置",
     },
     note: {
       error: "无法保存备注。",
@@ -23,6 +42,9 @@ export const zhCN = {
       nav: "后端设置",
     },
     clients: {
+      add: "添加密钥",
+      addTitle: "添加客户端密钥",
+      description: "应用发送的公开密钥，用于表明所服务的租户。",
       copy: "复制",
       create: "创建密钥",
       createError: "无法创建密钥。",

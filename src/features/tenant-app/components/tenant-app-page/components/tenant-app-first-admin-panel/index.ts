@@ -1,1 +1,0 @@
-export { TenantAppFirstAdminPanel } from "./TenantAppFirstAdminPanel";

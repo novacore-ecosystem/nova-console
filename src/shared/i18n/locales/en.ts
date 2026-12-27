@@ -1,14 +1,33 @@
 /** English — the source of truth: `vi`/`zh-CN` are type-checked against this shape, so a missing key is a compile error. */
 export const en = {
   tenantApp: {
-    firstAdmin: {
-      create: "Create admin",
-      created: "Invitation sent.",
-      description: "Creates the system-admin account of this app. The app roles are seeded first; the admin gets an email with a code to set the password.",
+    admins: {
+      add: "Add system admin",
+      addTitle: "Add a system admin",
+      check: {
+        Admin: "This email is already an admin of this app.",
+        Available: "This email can be invited.",
+        Invited: "Invited but not accepted yet, you can send a new code.",
+        Taken: "This email belongs to another account, use a different one.",
+      },
+      checkEmail: "Check email",
+      description: "Accounts that manage the members and roles of this app.",
       email: "Email",
-      inactive: "Activate the app before creating its first admin.",
+      empty: "No system admin yet.",
+      inactive: "Activate the app before adding an admin.",
+      invite: "Send invitation",
       name: "Name",
-      title: "First admin account",
+      resend: "Resend invitation",
+      sent: "Invitation sent",
+      status: {
+        Active: "Active",
+        Invited: "Invited",
+        Disabled: "Disabled",
+      },
+      title: "System admins",
+    },
+    config: {
+      title: "Configuration",
     },
     note: {
       error: "Could not save the note.",
@@ -20,6 +39,9 @@ export const en = {
       nav: "Backend settings",
     },
     clients: {
+      add: "Add key",
+      addTitle: "Add a client key",
+      description: "Public keys an app sends to say which tenant it serves.",
       copy: "Copy",
       create: "Create key",
       createError: "Could not create the key.",

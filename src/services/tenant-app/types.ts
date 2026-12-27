@@ -59,3 +59,13 @@ export interface TenantAppClientListItemDto {
   status: "Active" | "Revoked";
   expiresAt: string | null;
 }
+
+/** Mirrors Tenancy's `TenantAppAdminDto`; `status` is the account status */
+export interface TenantAppAdminDto {
+  id: string;
+  email: string;
+  name: string;
+  status: string;
+}
+
+export type AdminEmailState = "Available" | "Invited" | "Admin" | "Taken";
