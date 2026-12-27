@@ -9,7 +9,9 @@ import { listTenantAppClients, revokeTenantAppClient } from "@/services/tenant-a
 
 export function useTenantAppClientsPanel(tenantAppId: string) {
   const queryClient = useQueryClient();
-  const canManage = usePermissionCheck()(Permissions.Tenant.Manage);
+  const check = usePermissionCheck();
+  const canAdd = check(Permissions.Tenant.CreateClient);
+  const canRevoke = check(Permissions.Tenant.RevokeClient);
   const key = ["tenant-app-clients", tenantAppId];
   const [isAdding, setIsAdding] = useState(false);
   const [revokingId, setRevokingId] = useState<string | null>(null);
@@ -29,7 +31,8 @@ export function useTenantAppClientsPanel(tenantAppId: string) {
 
   return {
     clients: query.data ?? [],
-    canManage,
+    canAdd,
+    canRevoke,
     isLoading: query.isLoading,
     isError: query.isError,
     refetch: query.refetch,

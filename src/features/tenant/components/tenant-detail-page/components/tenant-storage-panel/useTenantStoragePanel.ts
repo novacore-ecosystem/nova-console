@@ -16,7 +16,7 @@ export function useTenantStoragePanel(tenantId: string) {
 
   const query = useQuery({ queryKey: key, queryFn: () => getTenantQuota(tenantId), gcTime: 0, staleTime: 0 });
   const quota = query.data;
-  const canEdit = usePermissionCheck()(Permissions.Tenant.Manage);
+  const canEdit = usePermissionCheck()(Permissions.Tenant.Update);
   const [isEditing, setEditing] = useState(false);
 
   const [quotaBytes, setQuotaBytes] = useState<number | null>(null);

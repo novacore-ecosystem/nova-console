@@ -14,7 +14,7 @@ const TONES = { Active: "success", Suspended: "warning", Revoked: "neutral" } as
 
 export function TenantAppsPanel({ tenantId }: { tenantId: string }) {
   const { t } = useAppTranslation();
-  const { apps, canManage, isLinkOpen, onOpenLink, onLinkOpenChange, isLoading, isError, refetch, setStatus, isChanging } = useTenantAppsPanel(tenantId);
+  const { apps, canLink, canChangeStatus, isLinkOpen, onOpenLink, onLinkOpenChange, isLoading, isError, refetch, setStatus, isChanging } = useTenantAppsPanel(tenantId);
 
   const next = (status: TenantAppStatus): TenantAppStatus => (status === "Active" ? "Suspended" : "Active");
 
@@ -22,7 +22,7 @@ export function TenantAppsPanel({ tenantId }: { tenantId: string }) {
     <PageSection
       title={t("tenant.apps.title", "Apps")}
       actions={
-        canManage ? (
+        canLink ? (
           <Button size="sm" onClick={onOpenLink}>
             <Plus />
             {t("tenant.apps.link", "Link app")}
@@ -58,7 +58,7 @@ export function TenantAppsPanel({ tenantId }: { tenantId: string }) {
                 {t("tenant.apps.roles", "Roles")}
               </Link>
               <StatusBadge label={t(`tenantApp.status.${app.status}`, app.status)} tone={TONES[app.status]} />
-              {canManage && app.status !== "Revoked" ? (
+              {canChangeStatus && app.status !== "Revoked" ? (
                 <Button variant="ghost" size="sm" disabled={isChanging} onClick={() => setStatus(app.id, next(app.status))}>
                   {app.status === "Active"
                     ? t("tenant.apps.suspend", "Suspend")

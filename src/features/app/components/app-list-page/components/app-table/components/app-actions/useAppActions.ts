@@ -7,7 +7,7 @@ import type { AppSummaryDto } from "@/services/app";
 
 export function useAppActions(app: AppSummaryDto) {
   const mutation = useSetAppActiveMutation(app.id);
-  const canManage = usePermissionCheck()(Permissions.App.Manage);
+  const canManage = usePermissionCheck()(Permissions.App.Update);
 
   return {
     canManage,

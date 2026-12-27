@@ -10,7 +10,7 @@ export function useAppListHeader() {
   const [isCreateOpen, setCreateOpen] = useState(false);
 
   return {
-    canCreate: checkPermission(Permissions.App.Manage),
+    canCreate: checkPermission(Permissions.App.Create),
     isCreateOpen,
     onOpenCreate: () => setCreateOpen(true),
     onCreateOpenChange: setCreateOpen,

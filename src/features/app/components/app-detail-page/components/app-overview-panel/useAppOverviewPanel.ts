@@ -10,7 +10,7 @@ export function useAppOverviewPanel() {
   const [isEditing, setEditing] = useState(false);
 
   return {
-    canEdit: checkPermission(Permissions.App.Manage),
+    canEdit: checkPermission(Permissions.App.Update),
     isEditing,
     onToggleEdit: () => setEditing((value) => !value),
     onStopEdit: () => setEditing(false),

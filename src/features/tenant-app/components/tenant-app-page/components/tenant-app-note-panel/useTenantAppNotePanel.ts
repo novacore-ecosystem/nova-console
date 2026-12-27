@@ -9,7 +9,7 @@ import { setTenantAppNote } from "@/services/tenant-app";
 
 export function useTenantAppNotePanel(tenantAppId: string, storedNote: string | null) {
   const queryClient = useQueryClient();
-  const canManage = usePermissionCheck()(Permissions.Tenant.Manage);
+  const canManage = usePermissionCheck()(Permissions.Tenant.Update);
   const stored = storedNote ?? "";
   const [note, setNote] = useState(stored);
 

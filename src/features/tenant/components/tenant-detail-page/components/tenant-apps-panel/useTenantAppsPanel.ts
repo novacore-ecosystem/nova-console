@@ -10,7 +10,9 @@ import { listTenantApps, setTenantAppStatus, type TenantAppStatus } from "@/serv
 /** Not cached across tab switches: every mount reads the server again */
 export function useTenantAppsPanel(tenantId: string) {
   const queryClient = useQueryClient();
-  const canManage = usePermissionCheck()(Permissions.Tenant.Manage);
+  const check = usePermissionCheck();
+  const canLink = check(Permissions.Tenant.Create);
+  const canChangeStatus = check(Permissions.Tenant.Update);
   const [isLinkOpen, setLinkOpen] = useState(false);
   const key = ["tenant-apps", tenantId];
 
@@ -28,7 +30,8 @@ export function useTenantAppsPanel(tenantId: string) {
 
   return {
     apps: query.data ?? [],
-    canManage,
+    canLink,
+    canChangeStatus,
     isLinkOpen,
     onOpenLink: () => setLinkOpen(true),
     onLinkOpenChange: setLinkOpen,

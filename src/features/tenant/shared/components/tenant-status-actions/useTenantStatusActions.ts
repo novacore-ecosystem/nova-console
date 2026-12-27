@@ -12,7 +12,7 @@ export function useTenantStatusActions(tenantId: string) {
   const errorText = useErrorText();
   const [target, setTarget] = useState<TenantStatus | null>(null);
   const mutation = useSetTenantStatusMutation(tenantId);
-  const canManage = usePermissionCheck()(Permissions.Tenant.Manage);
+  const canManage = usePermissionCheck()(Permissions.Tenant.Update);
 
   const request = (status: TenantStatus) => {
     mutation.reset();

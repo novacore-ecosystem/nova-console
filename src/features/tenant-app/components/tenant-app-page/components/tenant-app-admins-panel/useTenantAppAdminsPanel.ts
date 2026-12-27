@@ -10,7 +10,7 @@ import { createTenantAppAdmin, listTenantAppAdmins, type TenantAppAdminDto } fro
 
 export function useTenantAppAdminsPanel(tenantAppId: string) {
   const errorText = useErrorText();
-  const canManage = usePermissionCheck()(Permissions.Tenant.Manage);
+  const canManage = usePermissionCheck()(Permissions.Tenant.InviteAdmin);
   const [isAdding, setIsAdding] = useState(false);
 
   const query = useQuery({

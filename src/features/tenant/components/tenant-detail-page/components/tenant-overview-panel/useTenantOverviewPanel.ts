@@ -10,7 +10,7 @@ export function useTenantOverviewPanel() {
   const [isEditing, setEditing] = useState(false);
 
   return {
-    canEdit: checkPermission(Permissions.Tenant.Manage),
+    canEdit: checkPermission(Permissions.Tenant.Update),
     isEditing,
     onToggleEdit: () => setEditing((value) => !value),
     onStopEdit: () => setEditing(false),

@@ -5,7 +5,7 @@ import { BASE_PATH } from "./_base";
 import type { ConnectionCheckResultDto, ConnectionPartsInput } from "./types";
 
 /**
- * `POST /tenancy/admin/tenants/{id}/connections/check`, `tenant-service:tenants:manage`. Opens a real connection.
+ * `POST /tenancy/admin/tenants/{id}/connections/check`, `tenant-service:tenants:update-connections`. Opens a real connection.
  * With `parts` it tests those values and saves nothing (a missing password falls back to the stored one);
  * without them it tests the saved connection and records the result on it.
  */

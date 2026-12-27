@@ -25,7 +25,7 @@ export async function listAccountPermissions(clientKey: string): Promise<Account
   return unwrapApiResponse(response);
 }
 
-/** `PUT /accounts/admin/roles/{id}/permissions`, `account-service:roles:manage`. Replaces the whole list. */
+/** `PUT /accounts/admin/roles/{id}/permissions`, `account-service:roles:assign-permission`. Replaces the whole list. */
 export async function setRolePermissions(clientKey: string, id: string, permissions: string[]): Promise<void> {
   const response = await httpClient.put<ApiResponse<object>>(
     `${BASE_PATH}/roles/${id}/permissions`,

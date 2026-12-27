@@ -4,7 +4,7 @@ import { AppPage } from "@/features/app";
 
 export default function Page() {
   return (
-    <RequirePermission permission={Permissions.App.Manage}>
+    <RequirePermission permission={Permissions.App.Create}>
       <AppPage />
     </RequirePermission>
   );

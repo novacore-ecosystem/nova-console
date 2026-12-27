@@ -20,7 +20,7 @@ export async function getConfigOwner(owner: ConfigOwner, id: string): Promise<Co
   return unwrapApiResponse(response);
 }
 
-/** `PATCH .../settings/registration`, `tenant-service:tenants:manage`. A null or missing property keeps the stored value. */
+/** `PATCH .../settings/registration`, `tenant-service:tenants:update`. A null or missing property keeps the stored value. */
 export async function patchRegistration(
   owner: ConfigOwner,
   id: string, patch: RegistrationSettings): Promise<void> {
@@ -28,7 +28,7 @@ export async function patchRegistration(
   unwrapApiResponse(response);
 }
 
-/** `DELETE .../settings/registration`, `tenant-service:tenants:manage`. The level above decides again. */
+/** `DELETE .../settings/registration`, `tenant-service:tenants:update`. The level above decides again. */
 export async function resetRegistration(
   owner: ConfigOwner,
   id: string): Promise<void> {
@@ -52,7 +52,7 @@ export async function getResource(
   return unwrapApiResponse(response);
 }
 
-/** `PATCH .../resources/{language}`, `tenant-service:tenants:manage`. `base` targets the shared content; objects merge, a null removes its key. */
+/** `PATCH .../resources/{language}`, `tenant-service:tenants:update`. `base` targets the shared content; objects merge, a null removes its key. */
 export async function mergeResource(
   owner: ConfigOwner,
   id: string,
@@ -63,7 +63,7 @@ export async function mergeResource(
   unwrapApiResponse(response);
 }
 
-/** `PATCH .../settings/language`, `tenant-service:tenants:manage`. A missing property keeps the stored value. */
+/** `PATCH .../settings/language`, `tenant-service:tenants:update`. A missing property keeps the stored value. */
 export async function patchLanguage(
   owner: ConfigOwner,
   id: string, patch: { defaultLanguage?: string | null }): Promise<void> {
@@ -71,7 +71,7 @@ export async function patchLanguage(
   unwrapApiResponse(response);
 }
 
-/** `DELETE .../settings/language`, `tenant-service:tenants:manage`. The app decides again. */
+/** `DELETE .../settings/language`, `tenant-service:tenants:update`. The app decides again. */
 export async function resetLanguage(
   owner: ConfigOwner,
   id: string): Promise<void> {
@@ -79,7 +79,7 @@ export async function resetLanguage(
   unwrapApiResponse(response);
 }
 
-/** `DELETE .../resources/{language}`, `tenant-service:tenants:manage`. Removes the content of one language. */
+/** `DELETE .../resources/{language}`, `tenant-service:tenants:update`. Removes the content of one language. */
 export async function removeResource(
   owner: ConfigOwner,
   id: string,

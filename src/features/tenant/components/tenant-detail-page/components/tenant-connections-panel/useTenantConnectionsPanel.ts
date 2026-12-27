@@ -31,7 +31,7 @@ export function useTenantConnectionsPanel(tenantId: string) {
   const { t } = useAppTranslation();
   const errorText = useErrorText();
   const queryClient = useQueryClient();
-  const canManage = usePermissionCheck()(Permissions.Tenant.Manage);
+  const canManage = usePermissionCheck()(Permissions.Tenant.UpdateConnections);
   const key = ["tenant-connections", tenantId];
 
   const [dialog, setDialog] = useState<DialogTarget>(null);

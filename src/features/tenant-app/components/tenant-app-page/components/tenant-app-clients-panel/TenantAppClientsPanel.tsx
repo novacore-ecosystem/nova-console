@@ -19,7 +19,8 @@ export function TenantAppClientsPanel({ tenantAppId }: { tenantAppId: string }) 
   const { t } = useAppTranslation();
   const {
     clients,
-    canManage,
+    canAdd,
+    canRevoke,
     isLoading,
     isError,
     refetch,
@@ -38,7 +39,7 @@ export function TenantAppClientsPanel({ tenantAppId }: { tenantAppId: string }) 
     <SectionCard
       title={t("tenantApp.clients.title", "Client keys")}
       description={t("tenantApp.clients.description", "Public keys an app sends to say which tenant it serves.")}
-      actions={canManage ? <Button size="sm" onClick={onAdd}>{t("tenantApp.clients.add", "Add key")}</Button> : null}
+      actions={canAdd ? <Button size="sm" onClick={onAdd}>{t("tenantApp.clients.add", "Add key")}</Button> : null}
     >
       {isLoading ? (
         <SkeletonList rows={2} />
@@ -59,7 +60,7 @@ export function TenantAppClientsPanel({ tenantAppId }: { tenantAppId: string }) 
               <Button variant="ghost" size="sm" onClick={() => onCopy(client.publicKey)}>
                 {t("tenantApp.clients.copy", "Copy")}
               </Button>
-              {canManage && client.status === "Active" ? (
+              {canRevoke && client.status === "Active" ? (
                 <Button variant="ghost" size="sm" onClick={() => onAskRevoke(client.id)}>
                   {t("tenantApp.clients.revoke", "Revoke")}
                 </Button>

@@ -13,7 +13,7 @@ export async function listRoleHolders(clientKey: string, roleId: string): Promis
   return unwrapApiResponse(response);
 }
 
-/** `POST /accounts/admin/accounts/invitations`, `account-service:accounts:manage`. Emails a code to set a password. */
+/** `POST /accounts/admin/accounts/invitations`, `account-service:accounts:invite`. Emails an invitation link. */
 export async function inviteMember(
   clientKey: string,
   member: { email: string; name: string | null; roleIds: string[] },
@@ -35,7 +35,7 @@ export async function searchMembers(clientKey: string, search: string): Promise<
   return unwrapApiResponse(response);
 }
 
-/** `PUT /accounts/admin/members/{id}/roles`, `account-service:accounts:manage`. Applies a delta of role ids. */
+/** `PUT /accounts/admin/members/{id}/roles`, `account-service:accounts:assign-role`. Applies a delta of role ids. */
 export async function changeMemberRoles(
   clientKey: string,
   memberId: string,

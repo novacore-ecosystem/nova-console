@@ -10,7 +10,7 @@ export function useTenantListHeader() {
   const [isCreateOpen, setCreateOpen] = useState(false);
 
   return {
-    canCreate: checkPermission(Permissions.Tenant.Manage),
+    canCreate: checkPermission(Permissions.Tenant.Create),
     isCreateOpen,
     onOpenCreate: () => setCreateOpen(true),
     onCreateOpenChange: setCreateOpen,

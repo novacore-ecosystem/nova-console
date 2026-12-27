@@ -4,7 +4,7 @@ import { httpClient, unwrapApiResponse } from "@/shared/lib/api/client";
 
 /**
  * Permission scope of one tenant app grant. Backs `GET/PUT /tenancy/admin/tenant-apps/{id}/permissions`
- * and `PUT /tenancy/admin/tenant-apps/{id}/permission-boundary` (`tenant-service:tenants:view` / `:manage`).
+ * and `PUT /tenancy/admin/tenant-apps/{id}/permission-boundary` (`tenant-service:tenants:view` / `:assign-permission`).
  * The id is the tenant app grant id, not the tenant id.
  */
 
