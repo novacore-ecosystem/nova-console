@@ -6,7 +6,7 @@ import { AppWindow, Database, HardDrive } from "lucide-react";
 import { LoadUnavailable } from "@/shared/components";
 import { useAppTranslation } from "@/shared/i18n";
 import { usePlatformCapacity } from "@/features/dashboard/components/dashboard-page/usePlatformCapacity";
-import { formatBytes } from "@/features/dashboard/components/dashboard-page/formatBytes";
+import { formatBytes } from "@/shared/components/size-input";
 
 export function PlatformCapacityPanel() {
   const { t } = useAppTranslation();

@@ -7,7 +7,7 @@ import { LoadUnavailable } from "@/shared/components";
 import { useAppTranslation } from "@/shared/i18n";
 import { usePlatformCapacity } from "@/features/dashboard/components/dashboard-page/usePlatformCapacity";
 import { TenantStatusBadge } from "@/features/tenant/components/tenant-status-badge";
-import { formatBytes } from "@/features/dashboard/components/dashboard-page/formatBytes";
+import { formatBytes } from "@/shared/components/size-input";
 
 const MAX_ROWS = 10;
 
