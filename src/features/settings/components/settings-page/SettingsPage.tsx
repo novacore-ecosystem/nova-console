@@ -17,6 +17,7 @@ import {
 
 import { useAppTranslation } from "@/shared/i18n";
 import type { ThemeChoice } from "@/shared/theme";
+import { MailSettings } from "./components/mail-settings";
 import { useSettingsPage } from "./useSettingsPage";
 
 export function SettingsPage() {
@@ -39,6 +40,7 @@ export function SettingsPage() {
         <TabsList>
           <TabsTrigger value="appearance">{t("settings.tabAppearance", "Appearance")}</TabsTrigger>
           <TabsTrigger value="language">{t("settings.tabLanguage", "Language")}</TabsTrigger>
+          <TabsTrigger value="email">{t("settings.tabEmail", "Email")}</TabsTrigger>
         </TabsList>
 
         <TabsContent value="appearance">
@@ -71,6 +73,10 @@ export function SettingsPage() {
               <Link href="/localization">{t("settings.language.goTo", "Open Console Language")}</Link>
             </Button>
           </FormSection>
+        </TabsContent>
+
+        <TabsContent value="email">
+          <MailSettings />
         </TabsContent>
       </Tabs>
     </PageContainer>
