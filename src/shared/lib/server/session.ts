@@ -1,22 +1,23 @@
-/** Cookie holding the operator access token; httpOnly, so only server code reads it */
-export const SESSION_COOKIE = "AccessToken";
+import {
+  createAppSession,
+  type CookieReader,
+} from "@novacore-ecosystem/frontend-next/session";
 
-/** Reads the `exp` claim (ms epoch) without verifying; the gateway verifies the signature */
-export function tokenExpiry(token: string): number | null {
-  const payload = token.split(".")[1];
-  if (!payload) return null;
+import { serverApiOrigin } from "@/shared/lib/env";
 
-  try {
-    const json = Buffer.from(payload.replace(/-/g, "+").replace(/_/g, "/"), "base64").toString("utf8");
-    const exp = (JSON.parse(json) as { exp?: number }).exp;
-    return typeof exp === "number" ? exp * 1000 : null;
-  } catch {
-    return null;
-  }
-}
+/** Operator session; `AccessToken` is only a copy for the realtime hubs */
+export const appSession = createAppSession({
+  gatewayUrl: serverApiOrigin(),
+  authPath: "/api/accounts",
+  sessionCookie: "NovaConsoleSession",
+  refreshCookie: "NovaConsoleRefresh",
+  mirrorCookie: "AccessToken",
+  clientKey: process.env.NEXT_PUBLIC_ROOT_CLIENT_KEY?.trim(),
+  secureCookies: process.env.NODE_ENV === "production",
+});
 
-export function isTokenLive(token: string | undefined): token is string {
-  if (!token) return false;
-  const expiry = tokenExpiry(token);
-  return expiry !== null && expiry > Date.now();
+export function cookieReader(jar: {
+  get(name: string): { value: string } | undefined;
+}): CookieReader {
+  return name => jar.get(name)?.value;
 }

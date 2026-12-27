@@ -1,10 +1,16 @@
-import { cookies } from "next/headers";
+import { type NextRequest } from "next/server";
 
-import { SESSION_COOKIE, isTokenLive } from "@/shared/lib/server/session";
+import { appSession, cookieReader } from "@/shared/lib/server/session";
 
-/** Session probe: 200 while the cookie holds an unexpired token, 401 otherwise */
-export async function POST(): Promise<Response> {
-  const token = (await cookies()).get(SESSION_COOKIE)?.value;
-  if (!isTokenLive(token)) return Response.json({ success: false }, { status: 401 });
-  return Response.json({ success: true, data: {} });
+/** Session probe: 200 while signed in, renewing an expired access token */
+export async function POST(request: NextRequest): Promise<Response> {
+  const session = await appSession.resolve(
+    cookieReader(request.cookies),
+    request.headers);
+  const response = session.accessToken
+    ? Response.json({ success: true, data: {} })
+    : Response.json({ success: false }, { status: 401 });
+  for (const cookie of session.cookies)
+    response.headers.append("set-cookie", cookie);
+  return response;
 }

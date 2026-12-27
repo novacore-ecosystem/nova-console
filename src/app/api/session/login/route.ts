@@ -1,15 +1,15 @@
 import { type NextRequest } from "next/server";
 
 import { serverApiOrigin } from "@/shared/lib/env";
-import { SESSION_COOKIE, tokenExpiry } from "@/shared/lib/server/session";
+import { appSession } from "@/shared/lib/server/session";
 
 interface LoginEnvelope {
   success?: boolean;
   message?: string;
-  data?: { accessToken?: string };
+  data?: unknown;
 }
 
-/** Exchanges operator credentials with the account service and stores the token in an httpOnly cookie */
+/** Exchanges operator credentials with the account service and stores the tokens in httpOnly cookies */
 export async function POST(request: NextRequest): Promise<Response> {
   const origin = serverApiOrigin();
   if (!origin)
@@ -46,27 +46,15 @@ export async function POST(request: NextRequest): Promise<Response> {
   }
 
   const envelope = (await upstream.json().catch(() => null)) as LoginEnvelope | null;
-  const token = envelope?.data?.accessToken;
-  if (!upstream.ok || !token) {
+  const cookies = upstream.ok ? appSession.signIn(envelope?.data) : null;
+  if (!cookies) {
     return Response.json(envelope ?? { success: false }, {
       status: upstream.ok ? 401 : upstream.status,
     });
   }
 
-  const expiry = tokenExpiry(token);
   const response = Response.json({ success: true, data: {} });
-  response.headers.append(
-    "set-cookie",
-    [
-      `${SESSION_COOKIE}=${token}`,
-      "Path=/",
-      "HttpOnly",
-      "SameSite=Lax",
-      process.env.NODE_ENV === "production" ? "Secure" : "",
-      expiry ? `Expires=${new Date(expiry).toUTCString()}` : "",
-    ]
-      .filter(Boolean)
-      .join("; "),
-  );
+  for (const cookie of cookies)
+    response.headers.append("set-cookie", cookie);
   return response;
 }
